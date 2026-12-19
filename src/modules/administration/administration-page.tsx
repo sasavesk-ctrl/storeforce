@@ -2,11 +2,13 @@ import { getTranslations } from "next-intl/server";
 import { Eye } from "lucide-react";
 import { PageHeader } from "@/components/layout/page-header";
 import { StatusBadge } from "@/components/status-badge";
-import { requireCompanyAdminContext } from "@/lib/auth/session";
+import { getRoleLabels, requireCompanyAdminContext } from "@/lib/auth/session";
+import { ROLES } from "@/lib/auth/roles";
 import { createClient } from "@/lib/supabase/server";
 import { formatDateTime } from "@/lib/format";
 import { logoUrl } from "@/lib/logo";
 import { CompanyNameForm, GrantSupportForm, LogoForm, RevokeSupportButton } from "./admin-forms";
+import { LevelTypesForm, RoleLabelsForm } from "./structure-forms";
 
 function Section({ title, description, children }: { title: string; description?: string; children: React.ReactNode }) {
   return (
@@ -23,7 +25,7 @@ export async function AdministrationPage() {
   const t = await getTranslations();
   const supabase = await createClient();
 
-  const [{ data: grants }, { data: sessions }, url] = await Promise.all([
+  const [{ data: grants }, { data: sessions }, url, { data: levelTypes }, labels] = await Promise.all([
     supabase
       .from("support_grants")
       .select("id, valid_from, valid_until, reason, revoked_at, granted_by:profiles!support_grants_granted_by_fkey(full_name)")
@@ -37,6 +39,8 @@ export async function AdministrationPage() {
       .order("started_at", { ascending: false })
       .limit(20),
     logoUrl(ctx.logoPath),
+    supabase.from("level_types").select("id, name, active").eq("company_id", ctx.companyId).order("sort"),
+    getRoleLabels(ctx.companyId),
   ]);
 
   const now = new Date();
@@ -107,6 +111,17 @@ export async function AdministrationPage() {
               ))}
             </ol>
           )}
+        </Section>
+
+        <Section title={t("administration.levelTypes.title")} description={t("administration.levelTypes.description")}>
+          <LevelTypesForm items={levelTypes ?? []} readOnly={ctx.readOnly} />
+        </Section>
+
+        <Section title={t("administration.roleLabels.title")} description={t("administration.roleLabels.description")}>
+          <RoleLabelsForm
+            roles={ROLES.map((role) => ({ role, label: labels[role] ?? "", fallback: t(`roles.${role}`) }))}
+            readOnly={ctx.readOnly}
+          />
         </Section>
 
         <Section title={t("administration.more.title")}>

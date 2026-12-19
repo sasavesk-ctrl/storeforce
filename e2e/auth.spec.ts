@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { accounts, expectOnPath, login } from "./helpers";
+import { accounts, expectOnPath, expectSignedInHome, login } from "./helpers";
 
 test("ohne Anmeldung führt jede Seite zur Anmeldung", async ({ page }) => {
   await page.goto("/planung");
@@ -76,10 +76,11 @@ test("Passwort vergessen: E-Mail kommt an, neues Passwort funktioniert", async (
   await page.getByLabel("Neues Passwort").fill(newPassword);
   await page.getByLabel("Passwort wiederholen").fill(newPassword);
   await page.getByRole("button", { name: "Passwort speichern" }).click();
-  await expectOnPath(page, "/dashboard");
+  // Startseite je nach Rolle (Block 5); Hauptsache angemeldet und nicht mehr beim Passwort
+  await expectSignedInHome(page);
 
   await page.getByRole("button", { name: "Konto" }).click();
   await page.getByRole("menuitem", { name: "Abmelden" }).click();
   await login(page, accounts.reset.email, newPassword);
-  await expectOnPath(page, "/dashboard");
+  await expectSignedInHome(page);
 });

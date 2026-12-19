@@ -1,12 +1,13 @@
 import { Suspense } from "react";
-import { requireCompanyContext, requirePlatformAdmin } from "@/lib/auth/session";
+import { requireModule, requirePlatformAdmin } from "@/lib/auth/session";
+import { companyModules } from "@/modules/registry";
 import { ModulePlaceholder } from "./module-placeholder";
 import { PageSkeleton } from "./page-skeleton";
 
 async function Guarded({ moduleId, area }: { moduleId: string; area: "company" | "platform" }) {
-  // Berechtigung pro Seite prüfen (feinere Rechte pro Modul ab Etappe 2)
+  // Berechtigung pro Seite prüfen (Modulrecht aus dem Register)
   if (area === "platform") await requirePlatformAdmin();
-  else await requireCompanyContext();
+  else await requireModule(companyModules.find((m) => m.id === moduleId)?.permission ?? "settings.manage");
   return <ModulePlaceholder moduleId={moduleId} />;
 }
 

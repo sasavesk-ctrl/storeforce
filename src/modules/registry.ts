@@ -1,3 +1,4 @@
+import type { ModulePermission } from "@/lib/auth/roles";
 import {
   Building2,
   CalendarCheck,
@@ -15,8 +16,8 @@ import {
  * Navigationseinträge an. Neue Module (Ferien, Absenzen, Zeiterfassung …) kommen
  * als weiterer Eintrag dazu, ohne bestehende Module zu ändern.
  *
- * `permission` ist das Recht, das ein Benutzer für den Eintrag braucht. Die Prüfung
- * gegen Rolle × Knoten folgt in Etappe 2; bis dahin sehen Mandanten-Benutzer alle Einträge.
+ * `permission` ist das Recht, das ein Benutzer für den Eintrag braucht (Rolle × Knoten,
+ * siehe canSeeModule). Jede Seite prüft es zusätzlich selbst, die Datenbank sowieso.
  */
 export type ModuleEntry = {
   id: string;
@@ -25,7 +26,7 @@ export type ModuleEntry = {
   shortLabelKey?: string;
   href: string;
   icon: LucideIcon;
-  permission: string;
+  permission: ModulePermission;
   /** Erscheint in der Tab-Leiste auf dem Smartphone (max. 4 + „Mehr“). */
   mobile?: boolean;
   /** Gruppe in der Seitenleiste */
@@ -33,13 +34,13 @@ export type ModuleEntry = {
 };
 
 export const companyModules: ModuleEntry[] = [
-  { id: "dashboard", labelKey: "dashboard", href: "/dashboard", icon: LayoutDashboard, permission: "dashboard.view", mobile: true, group: "main" },
-  { id: "planung", labelKey: "planning", shortLabelKey: "planningShort", href: "/planung", icon: CalendarRange, permission: "planning.view", mobile: true, group: "main" },
-  { id: "meine-schichten", labelKey: "myShifts", shortLabelKey: "myShiftsShort", href: "/meine-schichten", icon: CalendarCheck, permission: "own_shifts.view", mobile: true, group: "main" },
-  { id: "mitarbeiter", labelKey: "employees", shortLabelKey: "employeesShort", href: "/mitarbeiter", icon: Users, permission: "employees.view", mobile: true, group: "main" },
-  { id: "standorte", labelKey: "locations", href: "/standorte", icon: Store, permission: "locations.view", group: "manage" },
-  { id: "organisation", labelKey: "organisation", href: "/organisation", icon: Network, permission: "organisation.view", group: "manage" },
-  { id: "administration", labelKey: "administration", href: "/administration", icon: Settings, permission: "company.admin", group: "manage" },
+  { id: "dashboard", labelKey: "dashboard", href: "/dashboard", icon: LayoutDashboard, permission: "lead", mobile: true, group: "main" },
+  { id: "planung", labelKey: "planning", shortLabelKey: "planningShort", href: "/planung", icon: CalendarRange, permission: "lead", mobile: true, group: "main" },
+  { id: "meine-schichten", labelKey: "myShifts", shortLabelKey: "myShiftsShort", href: "/meine-schichten", icon: CalendarCheck, permission: "always", mobile: true, group: "main" },
+  { id: "mitarbeiter", labelKey: "employees", shortLabelKey: "employeesShort", href: "/mitarbeiter", icon: Users, permission: "lead", mobile: true, group: "main" },
+  { id: "standorte", labelKey: "locations", href: "/standorte", icon: Store, permission: "lead", group: "manage" },
+  { id: "organisation", labelKey: "organisation", href: "/organisation", icon: Network, permission: "org.view", group: "manage" },
+  { id: "administration", labelKey: "administration", href: "/administration", icon: Settings, permission: "settings.manage", group: "manage" },
 ];
 
 export const platformModules: ModuleEntry[] = [

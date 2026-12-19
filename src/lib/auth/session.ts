@@ -2,6 +2,7 @@ import "server-only";
 import { cache } from "react";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { canSeeModule, highestRole, ROLES, type Assignment, type ModulePermission, type Role } from "./roles";
 
 export type SupportAccess = {
   sessionId: string;
@@ -23,6 +24,10 @@ export type SessionUser = {
   mustChangePassword: boolean;
   /** Laufender Support-Zugriff des Platform Admins (nur lesen, E55) */
   support: SupportAccess | null;
+  /** Aktive Zuständigkeiten (Rolle × Knoten), höchste Rolle zuerst */
+  assignments: Assignment[];
+  /** Gewählter Bereich (Knoten-ID) aus dem Bereichswähler */
+  scopeNodeId: string | null;
 };
 
 type SessionState =
@@ -68,7 +73,7 @@ export const getSessionState = cache(async (): Promise<SessionState> => {
   const { data: profile } = await supabase
     .from("profiles")
     .select(
-      "id, email, full_name, status, is_platform_admin, company_id, must_change_password, companies(name, status, logo_path), role_assignments!role_assignments_profile_id_fkey(role, deleted_at, valid_from, valid_until)",
+      "id, email, full_name, status, is_platform_admin, company_id, must_change_password, scope_unit_id, scope_location_id, companies(name, status, logo_path)",
     )
     .eq("id", user.id)
     .maybeSingle();
@@ -81,14 +86,20 @@ export const getSessionState = cache(async (): Promise<SessionState> => {
     !profile.is_platform_admin && !profile.must_change_password && (!company || company.status !== "active");
   if (profile.status !== "active" || companyBlocked) return { kind: "blocked", reason: "deactivated" };
 
-  const now = Date.now();
-  const isCompanyAdmin = (profile.role_assignments ?? []).some(
-    (r) =>
-      r.role === "company_admin" &&
-      !r.deleted_at &&
-      new Date(r.valid_from).getTime() <= now &&
-      (!r.valid_until || new Date(r.valid_until).getTime() > now),
-  );
+  // Zuständigkeiten (nur Mandanten-Benutzer mit freigeschaltetem Konto)
+  let assignments: Assignment[] = [];
+  if (!profile.is_platform_admin && !profile.must_change_password) {
+    const { data } = await supabase.rpc("my_role_nodes");
+    assignments = (data ?? []).map((r) => ({
+      id: r.id,
+      role: r.role as Role,
+      kind: r.kind as Assignment["kind"],
+      nodeId: r.node_id,
+      nodeName: r.node_name,
+      path: r.path,
+    }));
+  }
+  const isCompanyAdmin = assignments.some((a) => a.role === "company_admin");
 
   return {
     kind: "ok",
@@ -103,15 +114,28 @@ export const getSessionState = cache(async (): Promise<SessionState> => {
       logoPath: company?.logo_path ?? null,
       mustChangePassword: profile.must_change_password,
       support: profile.is_platform_admin ? await loadSupport(supabase, profile.id) : null,
+      assignments,
+      scopeNodeId: profile.scope_location_id ?? profile.scope_unit_id ?? null,
     },
   };
 });
 
-/** Startseite nach dem Login (E32). Rollenabhängige Startseiten folgen mit Etappe 7. */
-export function homePathFor(user: Pick<SessionUser, "isPlatformAdmin" | "mustChangePassword">) {
+/** Startseite nach dem Login je nach höchster Rolle (Block 5, E32). */
+export function homePathFor(user: Pick<SessionUser, "isPlatformAdmin" | "mustChangePassword" | "assignments">) {
   if (user.mustChangePassword) return "/passwort-setzen";
-  return user.isPlatformAdmin ? "/plattform" : "/dashboard";
+  if (user.isPlatformAdmin) return "/plattform";
+  const role = highestRole(user.assignments);
+  if (role === "shop_manager") return "/planung";
+  if (!role || role === "shop_employee") return "/meine-schichten";
+  return "/dashboard";
 }
+
+/** Eigene Rollenbezeichnungen des Unternehmens (E9); fehlende = Standard aus den Texten. */
+export const getRoleLabels = cache(async (companyId: string): Promise<Partial<Record<Role, string>>> => {
+  const supabase = await createClient();
+  const { data } = await supabase.from("role_labels").select("role, label").eq("company_id", companyId);
+  return Object.fromEntries((data ?? []).filter((r) => ROLES.includes(r.role as Role)).map((r) => [r.role, r.label]));
+});
 
 /**
  * Für alle geschützten Seiten und Server Actions.
@@ -134,6 +158,7 @@ export type CompanyContext = {
   isCompanyAdmin: boolean;
   /** Support-Zugriff: alles sehen, nichts ändern (E55) */
   readOnly: boolean;
+  assignments: Assignment[];
 };
 
 /**
@@ -150,6 +175,7 @@ export async function requireCompanyContext(): Promise<CompanyContext> {
       logoPath: user.support.logoPath,
       isCompanyAdmin: false,
       readOnly: true,
+      assignments: [],
     };
   }
   return {
@@ -159,7 +185,15 @@ export async function requireCompanyContext(): Promise<CompanyContext> {
     logoPath: user.logoPath,
     isCompanyAdmin: user.isCompanyAdmin,
     readOnly: false,
+    assignments: user.assignments,
   };
+}
+
+/** Mandanten-Seite mit Modulrecht (Block 5): ohne Recht → „Kein Zugriff“. */
+export async function requireModule(permission: ModulePermission) {
+  const ctx = await requireCompanyContext();
+  if (!canSeeModule(permission, ctx.assignments, ctx.readOnly)) redirect("/kein-zugriff");
+  return ctx;
 }
 
 /** Administration: Company Admin oder Support (nur lesen). */

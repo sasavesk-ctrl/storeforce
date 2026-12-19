@@ -13,12 +13,12 @@ import type { Area } from "./app-sidebar";
 const tabClass = "flex h-16 flex-col items-center justify-center gap-1 text-xs font-medium";
 
 /** Tab-Leiste unten auf dem Smartphone (Block 5, E30): max. 4 Einträge + „Mehr“. */
-export function MobileNav({ area }: { area: Area }) {
+export function MobileNav({ area, allowed }: { area: Area; allowed: string[] }) {
   const t = useTranslations("nav");
   const pathname = usePathname();
   const [moreOpen, setMoreOpen] = useState(false);
 
-  const modules = area === "platform" ? platformModules : companyModules;
+  const modules = (area === "platform" ? platformModules : companyModules).filter((m) => allowed.includes(m.id));
   const tabs = modules.filter((m) => m.mobile).slice(0, 4);
   const more = modules.filter((m) => !tabs.includes(m));
   const moreActive = more.some((m) => isActive(pathname, m.href));

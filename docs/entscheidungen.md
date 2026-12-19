@@ -355,3 +355,40 @@ Support-Freigabe (E6) umgehen.
 **Datum:** 2026-12-19 · **Etappe:** 1
 **Entscheidung:** Logos als PNG, JPG oder WebP bis 1 MB, im privaten Speicher pro Unternehmen.
 **Begründung:** SVG-Dateien können Skripte enthalten.
+
+### E60 – Schlanke Standorte ab Etappe 2
+**Datum:** 2026-12-19 · **Etappe:** 2
+**Entscheidung:** Standorte entstehen in Etappe 2 mit Name, Kürzel, Einheit und aktiv/inaktiv,
+damit Shopleiter-Rollen von Anfang an echt sind. Etappe 4 ergänzt Stammdaten, Öffnungszeiten
+und Feiertage.
+**Verworfen:** Standorte erst in Etappe 4.
+
+### E61 – Zuständige am Knoten ab Etappe 2
+**Datum:** 2026-12-19 · **Etappe:** 2
+**Entscheidung:** Rollen werden an Einheiten und Standorten an bestehende Konten vergeben und
+entzogen. „Konto anlegen mit Rolle“ folgt in Etappe 3.
+**Verworfen:** Rollenvergabe erst mit den Konten in Etappe 3.
+
+### E62 – Verschieben per Dialog
+**Datum:** 2026-12-19 · **Etappe:** 2
+**Entscheidung:** Einheiten und Standorte werden über einen Dialog „Verschieben nach …“ mit
+Vorschau der Folgen verschoben.
+**Verworfen:** Ziehen und Ablegen im Baum (fehleranfällig, schwierig auf Touch-Geräten).
+
+### E63 – Deaktivieren nur ohne Aktives darunter
+**Datum:** 2026-12-19 · **Etappe:** 2
+**Entscheidung:** Eine Einheit lässt sich nur deaktivieren, wenn darunter keine aktiven
+Einheiten oder Standorte mehr hängen.
+**Verworfen:** alles darunter mitdeaktivieren.
+
+### E64 – Rolle passt zur Knotenart
+**Datum:** 2026-12-19 · **Etappe:** 2
+**Entscheidung:** Company Admin an der Wurzel; Verkaufsleiter an Wurzel oder Einheit; Regionaler
+Verkaufsleiter an einer Einheit; Shopleiter und Shop-Mitarbeiter an einem Standort.
+
+### E65 – Wurzel-Einheit pro Unternehmen
+**Datum:** 2026-12-19 · **Etappe:** 2
+**Entscheidung:** Jedes Unternehmen hat genau eine Wurzel-Einheit, die automatisch entsteht.
+Damit ist jeder Knoten eine Einheit oder ein Standort, und die Rechteprüfung bleibt einheitlich.
+**Hinweis:** Zuständigkeiten werden per Pfadvergleich (`ltree` mit Index) geprüft statt
+vorberechnet. Eine Zwischenspeicherung folgt nur, wenn der Lasttest (Etappe 8) sie verlangt.

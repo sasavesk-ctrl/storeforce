@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { homePathFor, requireUser } from "@/lib/auth/session";
+import { requireUser } from "@/lib/auth/session";
 import { writeAudit } from "@/lib/audit";
 import { safeInternalPath } from "@/lib/safe-redirect";
 import { MIN_PASSWORD_LENGTH } from "@/lib/auth/password";
@@ -55,9 +55,8 @@ export async function signIn(_prev: FormState, formData: FormData): Promise<Form
   });
   // Mit temporärem Passwort führt jeder Weg zuerst zum eigenen Passwort (E18).
   if (profile.must_change_password) redirect("/passwort-setzen");
-  redirect(
-    safeInternalPath(formData.get("weiter"), homePathFor({ isPlatformAdmin: profile.is_platform_admin, mustChangePassword: false })),
-  );
+  // „/“ leitet je nach Rolle zur passenden Startseite weiter.
+  redirect(safeInternalPath(formData.get("weiter"), "/"));
 }
 
 export async function signOut() {
@@ -117,5 +116,5 @@ export async function setNewPassword(_prev: FormState, formData: FormData): Prom
     targetId: user.id,
   });
 
-  redirect(homePathFor({ ...user, mustChangePassword: false }));
+  redirect("/");
 }

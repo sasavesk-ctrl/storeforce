@@ -5,6 +5,18 @@ export const accounts = {
   platform: { email: "plattform@storeforce.test", password: "Plattform-Demo-2026" },
   companyAdmin: { email: "admin@muster-retail.test", password: "Admin-Demo-2026" },
   reset: { email: "reset@muster-retail.test" },
+  salesManager: { email: "verkaufsleiter@muster-retail.test", password: "Verkauf-Demo-2026" },
+  regionalManager: { email: "region-ost@muster-retail.test", password: "Region-Demo-2026" },
+  shopManager: { email: "shopleiter@muster-retail.test", password: "Shop-Demo-2026" },
+  shopEmployee: { email: "mitarbeiter@muster-retail.test", password: "Team-Demo-2026" },
+};
+
+// Feste Knoten aus seed.sql
+export const nodes = {
+  regionOst: "00000000-0000-4000-c000-000000000001",
+  regionWest: "00000000-0000-4000-c000-000000000003",
+  teamZuerich: "00000000-0000-4000-c000-000000000011",
+  zhAltstetten: "00000000-0000-4000-d000-000000000003",
 };
 
 export async function login(page: Page, email: string, password: string) {
@@ -17,4 +29,15 @@ export async function login(page: Page, email: string, password: string) {
 
 export async function expectOnPath(page: Page, path: string) {
   await expect(page).toHaveURL((url) => url.pathname === path);
+}
+
+export async function signOutVia(page: Page) {
+  await page.getByRole("button", { name: "Konto" }).click();
+  await page.getByRole("menuitem", { name: "Abmelden" }).click();
+  await expectOnPath(page, "/login");
+}
+
+/** Auf einer der rollenabhängigen Startseiten angekommen */
+export async function expectSignedInHome(page: Page) {
+  await expect(page).toHaveURL((url) => ["/dashboard", "/planung", "/meine-schichten"].includes(url.pathname));
 }

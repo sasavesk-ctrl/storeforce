@@ -81,12 +81,16 @@
     "note": "Das Grundgerüst steht. Hier entsteht das Modul gemäss Konzept."
   },
   "roles": {
-    "platformAdmin": "Platform Admin"
+    "platformAdmin": "Platform Admin",
+    "company_admin": "Company Admin",
+    "sales_manager": "Verkaufsleiter",
+    "regional_manager": "Regionaler Verkaufsleiter",
+    "shop_manager": "Shopleiter",
+    "shop_employee": "Shop-Mitarbeiter"
   },
   "topBar": {
     "platform": "Plattformbereich",
-    "scopeAll": "{company} · ganzes Unternehmen",
-    "scopeSoon": "Der Bereichswähler folgt mit Etappe 2."
+    "scopeAll": "{company} · ganzes Unternehmen"
   },
   "noAccess": {
     "title": "Kein Zugriff",
@@ -239,7 +243,115 @@
     },
     "more": {
       "title": "Weitere Einstellungen",
-      "text": "Rollenbezeichnungen, Sollarbeitszeit und das Audit-Log folgen in den nächsten Etappen."
+      "text": "Sollarbeitszeit und das Audit-Log folgen in den nächsten Etappen."
+    },
+    "levelTypes": {
+      "title": "Ebenentypen",
+      "description": "Bezeichnungen für die Ebenen deiner Organisation, z. B. Region oder Team.",
+      "name": "Name des Ebenentyps",
+      "none": "Noch keine Ebenentypen.",
+      "new": "Neuer Ebenentyp",
+      "placeholder": "z. B. Bezirk",
+      "add": "Hinzufügen",
+      "added": "Ebenentyp hinzugefügt.",
+      "taken": "Diesen Ebenentyp gibt es bereits.",
+      "invalid": "Bitte einen Namen mit höchstens 60 Zeichen eingeben.",
+      "up": "{name} nach oben",
+      "down": "{name} nach unten",
+      "deactivate": "{name} deaktivieren",
+      "reactivate": "{name} reaktivieren",
+      "deactivated": "Ebenentyp deaktiviert. Bestehende Einheiten behalten ihn.",
+      "reactivated": "Ebenentyp reaktiviert."
+    },
+    "roleLabels": {
+      "title": "Rollenbezeichnungen",
+      "description": "Eigene Namen für die Rollen, z. B. „Filialleiter“ statt „Shopleiter“. Leer lassen für die Standardbezeichnung.",
+      "tooLong": "Höchstens 60 Zeichen pro Bezeichnung."
+    }
+  },
+  "scope": {
+    "title": "Bereich wählen",
+    "choose": "Bereich wählen",
+    "failed": "Der Bereich konnte nicht gewechselt werden.",
+    "invalid": "Dieser Bereich gehört nicht zu deinen Zuständigkeiten."
+  },
+  "organisation": {
+    "description": "Einheiten, Standorte und Zuständigkeiten deines Unternehmens.",
+    "empty": "Für dich ist noch kein Teil der Organisation sichtbar.",
+    "treeTitle": "Organisationsbaum",
+    "path": "Pfad",
+    "showInactive": "Inaktive zeigen",
+    "hideInactive": "Inaktive ausblenden",
+    "expand": "{name} aufklappen",
+    "collapse": "{name} zuklappen",
+    "company": "Unternehmen",
+    "unit": "Einheit",
+    "location": "Standort",
+    "active": "Aktiv",
+    "inactive": "Inaktiv",
+    "contents": "Darunter",
+    "noContents": "Noch keine Einheiten oder Standorte.",
+    "newUnit": "Neue Einheit",
+    "newUnitTitle": "Neue Einheit unter {parent}",
+    "unitName": "Name der Einheit",
+    "levelType": "Ebenentyp",
+    "noLevelType": "Ohne Ebenentyp",
+    "newLocation": "Neuer Standort",
+    "newLocationTitle": "Neuer Standort unter {parent}",
+    "locationName": "Name des Standorts",
+    "shortCode": "Kürzel",
+    "shortCodeHint": "Eindeutig im Unternehmen, z. B. ZH-BHF (Buchstaben, Ziffern, Bindestrich).",
+    "create": "Anlegen",
+    "edit": "Bearbeiten",
+    "editTitle": "{name} bearbeiten",
+    "move": "Verschieben",
+    "moveTitle": "{name} verschieben",
+    "moveSubmit": "Verschieben",
+    "moveTarget": "Verschieben nach",
+    "moveChoose": "Ziel wählen",
+    "movePreview": "Mit wandern: {units, plural, =0 {keine Einheiten} one {# Einheit} other {# Einheiten}}, {locations, plural, =0 {keine Standorte} one {# Standort} other {# Standorte}} und {assignments, plural, =0 {keine Zuständigkeiten} one {# Zuständigkeit} other {# Zuständigkeiten}}. Wer oberhalb zuständig ist, ändert sich entsprechend.",
+    "movePreviewLocation": "Der Standort wechselt die Einheit. Seine Zuständigen bleiben, die Zuständigen oberhalb ändern sich entsprechend.",
+    "noTargets": "Es gibt kein Ziel, auf das du verschieben darfst.",
+    "deactivate": "Deaktivieren",
+    "reactivate": "Reaktivieren",
+    "deactivateBlocked": "Darunter hängt noch Aktives.",
+    "deactivateBlockedList": "Deaktivieren ist erst möglich, wenn darunter nichts Aktives mehr hängt: {names}.",
+    "unitCreated": "Einheit angelegt.",
+    "locationCreated": "Standort angelegt.",
+    "moved": "Verschoben.",
+    "deactivated": "Deaktiviert.",
+    "reactivated": "Reaktiviert.",
+    "errors": {
+      "invalid": "Bitte die Eingaben prüfen.",
+      "readOnly": "Im Support-Zugriff kann nichts geändert werden.",
+      "forbidden": "Dafür fehlen dir die Berechtigungen.",
+      "hasActiveChildren": "Darunter hängen noch aktive Einheiten oder Standorte.",
+      "cycle": "Eine Einheit kann nicht in ihren eigenen Ast verschoben werden.",
+      "parentInactive": "Die übergeordnete Einheit ist inaktiv.",
+      "codeTaken": "Dieses Kürzel ist bereits vergeben.",
+      "wrongNode": "Diese Rolle passt nicht zu dieser Art von Knoten.",
+      "rank": "Diese Rolle darfst du nicht vergeben oder entziehen.",
+      "exists": "Diese Zuständigkeit besteht bereits.",
+      "lastAdmin": "Der letzte Company Admin kann nicht entfernt werden.",
+      "root": "Die oberste Ebene ist das Unternehmen selbst und lässt sich hier nicht ändern."
+    },
+    "assignees": {
+      "title": "Zuständige",
+      "description": "Zuständigkeiten gelten für diesen Knoten und alles darunter.",
+      "direct": "Hier zugewiesen",
+      "inherited": "Von oben zuständig",
+      "none": "Hier ist niemand direkt zugewiesen.",
+      "via": "über {node}",
+      "revoke": "Rolle von {name} entziehen",
+      "assignTitle": "Rolle vergeben",
+      "person": "Person",
+      "choosePerson": "Person wählen",
+      "role": "Rolle",
+      "chooseRole": "Rolle wählen",
+      "assign": "Vergeben",
+      "assignHint": "Du vergibst nur Rollen unterhalb deiner eigenen. Neue Konten folgen mit dem Modul Mitarbeiter.",
+      "assigned": "Rolle vergeben.",
+      "revoked": "Rolle entzogen."
     }
   }
 }

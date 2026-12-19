@@ -36,7 +36,18 @@ function NavLink({ item, collapsed }: { item: ModuleEntry; collapsed: boolean })
 }
 
 /** Seitenleiste für Desktop und Tablet (Block 5, E30). Einklappbar auf Symbole. */
-export function AppSidebar({ area, companyName, logoUrl }: { area: Area; companyName?: string | null; logoUrl?: string | null }) {
+export function AppSidebar({
+  area,
+  allowed,
+  companyName,
+  logoUrl,
+}: {
+  area: Area;
+  /** Module, die der Benutzer sehen darf (serverseitig bestimmt) */
+  allowed: string[];
+  companyName?: string | null;
+  logoUrl?: string | null;
+}) {
   const t = useTranslations("nav");
   const [collapsed, setCollapsed] = useState(false);
 
@@ -53,7 +64,7 @@ export function AppSidebar({ area, companyName, logoUrl }: { area: Area; company
     });
   }
 
-  const modules = area === "platform" ? platformModules : companyModules;
+  const modules = (area === "platform" ? platformModules : companyModules).filter((m) => allowed.includes(m.id));
   const main = modules.filter((m) => m.group === "main");
   const manage = modules.filter((m) => m.group === "manage");
 

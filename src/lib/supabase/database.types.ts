@@ -51,16 +51,94 @@ export type Database = {
                   Relationships: [
                     
                   ]
-                },"profiles": {
+                },"level_types": {
                   Row: {
-                    "company_id": string | null,"created_at": string,"email": string,"full_name": string,"id": string,"is_platform_admin": boolean,"locale": string,"must_change_password": boolean,"status": Database["public"]['Enums']["account_status"],"temp_password_expires_at": string | null,"updated_at": string
+                    "active": boolean,"company_id": string,"created_at": string,"id": string,"name": string,"sort": number,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "company_id"?: string | null,"created_at"?: string,"email": string,"full_name": string,"id": string,"is_platform_admin"?: boolean,"locale"?: string,"must_change_password"?: boolean,"status"?: Database["public"]['Enums']["account_status"],"temp_password_expires_at"?: string | null,"updated_at"?: string
+                    "active"?: boolean,"company_id": string,"created_at"?: string,"id"?: string,"name": string,"sort"?: number,"updated_at"?: string
                   }
                   Update: {
-                    "company_id"?: string | null,"created_at"?: string,"email"?: string,"full_name"?: string,"id"?: string,"is_platform_admin"?: boolean,"locale"?: string,"must_change_password"?: boolean,"status"?: Database["public"]['Enums']["account_status"],"temp_password_expires_at"?: string | null,"updated_at"?: string
+                    "active"?: boolean,"company_id"?: string,"created_at"?: string,"id"?: string,"name"?: string,"sort"?: number,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "level_types_company_id_fkey"
+      columns: ["company_id"]
+isOneToOne: false
+      referencedRelation: "companies"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"locations": {
+                  Row: {
+                    "active": boolean,"company_id": string,"created_at": string,"id": string,"name": string,"org_unit_id": string,"short_code": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "active"?: boolean,"company_id": string,"created_at"?: string,"id"?: string,"name": string,"org_unit_id": string,"short_code": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "active"?: boolean,"company_id"?: string,"created_at"?: string,"id"?: string,"name"?: string,"org_unit_id"?: string,"short_code"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "locations_company_id_fkey"
+      columns: ["company_id"]
+isOneToOne: false
+      referencedRelation: "companies"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "locations_org_unit_id_fkey"
+      columns: ["org_unit_id"]
+isOneToOne: false
+      referencedRelation: "org_units"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"org_units": {
+                  Row: {
+                    "active": boolean,"company_id": string,"created_at": string,"id": string,"level_type_id": string | null,"name": string,"parent_id": string | null,"path": unknown,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "active"?: boolean,"company_id": string,"created_at"?: string,"id"?: string,"level_type_id"?: string | null,"name": string,"parent_id"?: string | null,"path": unknown,"updated_at"?: string
+                  }
+                  Update: {
+                    "active"?: boolean,"company_id"?: string,"created_at"?: string,"id"?: string,"level_type_id"?: string | null,"name"?: string,"parent_id"?: string | null,"path"?: unknown,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "org_units_company_id_fkey"
+      columns: ["company_id"]
+isOneToOne: false
+      referencedRelation: "companies"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "org_units_level_type_id_fkey"
+      columns: ["level_type_id"]
+isOneToOne: false
+      referencedRelation: "level_types"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "org_units_parent_id_fkey"
+      columns: ["parent_id"]
+isOneToOne: false
+      referencedRelation: "org_units"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"profiles": {
+                  Row: {
+                    "company_id": string | null,"created_at": string,"email": string,"full_name": string,"id": string,"is_platform_admin": boolean,"locale": string,"must_change_password": boolean,"scope_location_id": string | null,"scope_unit_id": string | null,"status": Database["public"]['Enums']["account_status"],"temp_password_expires_at": string | null,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "company_id"?: string | null,"created_at"?: string,"email": string,"full_name": string,"id": string,"is_platform_admin"?: boolean,"locale"?: string,"must_change_password"?: boolean,"scope_location_id"?: string | null,"scope_unit_id"?: string | null,"status"?: Database["public"]['Enums']["account_status"],"temp_password_expires_at"?: string | null,"updated_at"?: string
+                  }
+                  Update: {
+                    "company_id"?: string | null,"created_at"?: string,"email"?: string,"full_name"?: string,"id"?: string,"is_platform_admin"?: boolean,"locale"?: string,"must_change_password"?: boolean,"scope_location_id"?: string | null,"scope_unit_id"?: string | null,"status"?: Database["public"]['Enums']["account_status"],"temp_password_expires_at"?: string | null,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -69,18 +147,30 @@ export type Database = {
 isOneToOne: false
       referencedRelation: "companies"
       referencedColumns: ["id"]
+    },{
+      foreignKeyName: "profiles_scope_location_id_fkey"
+      columns: ["scope_location_id"]
+isOneToOne: false
+      referencedRelation: "locations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "profiles_scope_unit_id_fkey"
+      columns: ["scope_unit_id"]
+isOneToOne: false
+      referencedRelation: "org_units"
+      referencedColumns: ["id"]
     }
                   ]
                 },"role_assignments": {
                   Row: {
-                    "company_id": string,"created_at": string,"created_by": string | null,"deleted_at": string | null,"id": string,"profile_id": string,"role": Database["public"]['Enums']["app_role"],"updated_at": string,"valid_from": string,"valid_until": string | null
+                    "company_id": string,"created_at": string,"created_by": string | null,"deleted_at": string | null,"id": string,"location_id": string | null,"org_unit_id": string | null,"profile_id": string,"role": Database["public"]['Enums']["app_role"],"updated_at": string,"valid_from": string,"valid_until": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "company_id": string,"created_at"?: string,"created_by"?: string | null,"deleted_at"?: string | null,"id"?: string,"profile_id": string,"role": Database["public"]['Enums']["app_role"],"updated_at"?: string,"valid_from"?: string,"valid_until"?: string | null
+                    "company_id": string,"created_at"?: string,"created_by"?: string | null,"deleted_at"?: string | null,"id"?: string,"location_id"?: string | null,"org_unit_id"?: string | null,"profile_id": string,"role": Database["public"]['Enums']["app_role"],"updated_at"?: string,"valid_from"?: string,"valid_until"?: string | null
                   }
                   Update: {
-                    "company_id"?: string,"created_at"?: string,"created_by"?: string | null,"deleted_at"?: string | null,"id"?: string,"profile_id"?: string,"role"?: Database["public"]['Enums']["app_role"],"updated_at"?: string,"valid_from"?: string,"valid_until"?: string | null
+                    "company_id"?: string,"created_at"?: string,"created_by"?: string | null,"deleted_at"?: string | null,"id"?: string,"location_id"?: string | null,"org_unit_id"?: string | null,"profile_id"?: string,"role"?: Database["public"]['Enums']["app_role"],"updated_at"?: string,"valid_from"?: string,"valid_until"?: string | null
                   }
                   Relationships: [
                     {
@@ -96,10 +186,42 @@ isOneToOne: false
       referencedRelation: "profiles"
       referencedColumns: ["id"]
     },{
+      foreignKeyName: "role_assignments_location_id_fkey"
+      columns: ["location_id"]
+isOneToOne: false
+      referencedRelation: "locations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "role_assignments_org_unit_id_fkey"
+      columns: ["org_unit_id"]
+isOneToOne: false
+      referencedRelation: "org_units"
+      referencedColumns: ["id"]
+    },{
       foreignKeyName: "role_assignments_profile_id_fkey"
       columns: ["profile_id"]
 isOneToOne: false
       referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"role_labels": {
+                  Row: {
+                    "company_id": string,"label": string,"role": Database["public"]['Enums']["app_role"],"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "company_id": string,"label": string,"role": Database["public"]['Enums']["app_role"],"updated_at"?: string
+                  }
+                  Update: {
+                    "company_id"?: string,"label"?: string,"role"?: Database["public"]['Enums']["app_role"],"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "role_labels_company_id_fkey"
+      columns: ["company_id"]
+isOneToOne: false
+      referencedRelation: "companies"
       referencedColumns: ["id"]
     }
                   ]
@@ -173,7 +295,63 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "end_support_session":
+            "assign_role":
+{ Args: { "p_location"?: string,"p_profile": string,"p_role": Database["public"]['Enums']["app_role"],"p_unit"?: string }; Returns: {
+              "company_id": string,
+"created_at": string,
+"created_by": string | null,
+"deleted_at": string | null,
+"id": string,
+"location_id": string | null,
+"org_unit_id": string | null,
+"profile_id": string,
+"role": Database["public"]['Enums']["app_role"],
+"updated_at": string,
+"valid_from": string,
+"valid_until": string | null
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "role_assignments"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
+"create_location":
+{ Args: { "p_name": string,"p_short_code": string,"p_unit": string }; Returns: {
+              "active": boolean,
+"company_id": string,
+"created_at": string,
+"id": string,
+"name": string,
+"org_unit_id": string,
+"short_code": string,
+"updated_at": string
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "locations"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
+"create_org_unit":
+{ Args: { "p_level_type"?: string,"p_name": string,"p_parent": string }; Returns: {
+              "active": boolean,
+"company_id": string,
+"created_at": string,
+"id": string,
+"level_type_id": string | null,
+"name": string,
+"parent_id": string | null,
+"path": unknown,
+"updated_at": string
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "org_units"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
+"end_support_session":
 { Args: Record<PropertyKey, never>; Returns: undefined
                            },
 "grant_support_access":
@@ -194,8 +372,31 @@ isOneToOne: false
         isOneToOne: true
         isSetofReturn: false
       } },
+"move_location":
+{ Args: { "p_location": string,"p_new_unit": string }; Returns: undefined
+                           },
+"move_org_unit":
+{ Args: { "p_new_parent": string,"p_unit": string }; Returns: undefined
+                           },
+"my_role_nodes":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "id": string,"kind": string,"node_id": string,"node_name": string,"path": string,"role": Database["public"]['Enums']["app_role"]
+            }[]
+                           },
+"revoke_role":
+{ Args: { "p_assignment": string }; Returns: undefined
+                           },
 "revoke_support_grant":
 { Args: { "p_grant": string }; Returns: undefined
+                           },
+"set_location_active":
+{ Args: { "p_active": boolean,"p_location": string }; Returns: undefined
+                           },
+"set_my_scope":
+{ Args: { "p_location"?: string,"p_unit"?: string }; Returns: undefined
+                           },
+"set_org_unit_active":
+{ Args: { "p_active": boolean,"p_unit": string }; Returns: undefined
                            },
 "start_support_session":
 { Args: { "p_company": string }; Returns: {
@@ -220,10 +421,16 @@ isOneToOne: false
                            },
 "svc_mark_temp_password":
 { Args: { "p_actor": string,"p_profile": string }; Returns: undefined
+                           },
+"update_location":
+{ Args: { "p_location": string,"p_name": string,"p_short_code": string }; Returns: undefined
+                           },
+"update_org_unit":
+{ Args: { "p_level_type"?: string,"p_name": string,"p_unit": string }; Returns: undefined
                            }
           }
           Enums: {
-            "account_status": "active"|"deactivated","app_role": "company_admin","company_status": "active"|"suspended"
+            "account_status": "active"|"deactivated","app_role": "company_admin"|"sales_manager"|"regional_manager"|"shop_manager"|"shop_employee","company_status": "active"|"suspended"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -343,7 +550,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "account_status": ["active", "deactivated"],"app_role": ["company_admin"],"company_status": ["active", "suspended"]
+            "account_status": ["active", "deactivated"],"app_role": ["company_admin", "sales_manager", "regional_manager", "shop_manager", "shop_employee"],"company_status": ["active", "suspended"]
           }
         }
 } as const
