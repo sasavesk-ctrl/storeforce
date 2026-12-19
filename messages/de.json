@@ -1,0 +1,101 @@
+{
+  "common": {
+    "unexpectedError": "Etwas ist schiefgelaufen. Bitte versuche es nochmals."
+  },
+  "auth": {
+    "invalidEmail": "Bitte eine gültige E-Mail-Adresse eingeben.",
+    "login": {
+      "title": "Anmelden",
+      "description": "Melde dich mit deiner E-Mail-Adresse und deinem Passwort an.",
+      "email": "E-Mail",
+      "password": "Passwort",
+      "forgot": "Passwort vergessen?",
+      "submit": "Anmelden",
+      "invalid": "E-Mail oder Passwort ist falsch.",
+      "noProfile": "Für dieses Konto ist kein Zugang eingerichtet. Bitte wende dich an deine Führungskraft.",
+      "deactivated": "Dieser Zugang ist deaktiviert. Bitte wende dich an deine Führungskraft.",
+      "signedOut": "Du bist abgemeldet.",
+      "passwordChanged": "Dein Passwort wurde geändert.",
+      "linkInvalid": "Der Link ist ungültig oder abgelaufen. Bitte fordere einen neuen an."
+    },
+    "forgot": {
+      "title": "Passwort vergessen",
+      "description": "Gib deine E-Mail-Adresse ein. Du erhältst einen Link, mit dem du ein neues Passwort setzen kannst.",
+      "submit": "Link senden",
+      "backToLogin": "Zurück zur Anmeldung",
+      "sent": "Falls ein Konto mit dieser Adresse besteht, haben wir dir einen Link geschickt. Bitte prüfe dein Postfach.",
+      "rateLimited": "Zu viele Anfragen. Bitte warte einen Moment und versuche es dann nochmals."
+    },
+    "setPassword": {
+      "title": "Neues Passwort",
+      "description": "Lege ein neues Passwort für dein Konto fest.",
+      "newPassword": "Neues Passwort",
+      "hint": "Mindestens {min} Zeichen.",
+      "confirm": "Passwort wiederholen",
+      "submit": "Passwort speichern",
+      "tooShort": "Das Passwort muss mindestens {min} Zeichen lang sein.",
+      "mismatch": "Die beiden Passwörter stimmen nicht überein.",
+      "same": "Das neue Passwort muss sich vom bisherigen unterscheiden.",
+      "weak": "Dieses Passwort ist zu unsicher. Bitte wähle ein anderes."
+    }
+  },
+  "nav": {
+    "main": "Hauptnavigation",
+    "manage": "Verwaltung",
+    "account": "Konto",
+    "profile": "Profil",
+    "signOut": "Abmelden",
+    "more": "Mehr",
+    "expand": "Seitenleiste ausklappen",
+    "collapse": "Einklappen",
+    "platformArea": "Plattform",
+    "dashboard": "Dashboard",
+    "planning": "Einsatzplanung",
+    "planningShort": "Planung",
+    "myShifts": "Meine Schichten",
+    "myShiftsShort": "Schichten",
+    "employees": "Mitarbeiter",
+    "employeesShort": "Team",
+    "locations": "Verkaufsstandorte",
+    "organisation": "Organisation",
+    "administration": "Administration",
+    "companies": "Mandanten"
+  },
+  "modules": {
+    "dashboard": "Warnungen und Kennzahlen deines Bereichs auf einen Blick.",
+    "planning": "Wochenpläne pro Filiale erstellen, prüfen und veröffentlichen.",
+    "myShifts": "Deine veröffentlichten Schichten und der Plan deiner Filiale.",
+    "employees": "Mitarbeiter, Anstellung, Pensum und Benutzerkonten.",
+    "locations": "Filialen mit Stammdaten, Öffnungszeiten und Feiertagen.",
+    "organisation": "Organisationsbaum mit Regionen, Teams und Zuständigkeiten.",
+    "administration": "Einstellungen des Unternehmens, Rollenbezeichnungen und Audit-Log.",
+    "companies": "Unternehmen auf der Plattform verwalten."
+  },
+  "placeholder": {
+    "comingIn": "Dieses Modul folgt in Etappe {stage}.",
+    "note": "Das Grundgerüst steht. Hier entsteht das Modul gemäss Konzept."
+  },
+  "roles": {
+    "platformAdmin": "Platform Admin"
+  },
+  "topBar": {
+    "platform": "Plattformbereich",
+    "scopeAll": "{company} · ganzes Unternehmen",
+    "scopeSoon": "Der Bereichswähler folgt mit Etappe 2."
+  },
+  "noAccess": {
+    "title": "Kein Zugriff",
+    "description": "Für diese Seite fehlen dir die Berechtigungen.",
+    "home": "Zur Startseite"
+  },
+  "notFound": {
+    "title": "Seite nicht gefunden",
+    "description": "Diese Seite gibt es nicht oder nicht mehr.",
+    "home": "Zur Startseite"
+  },
+  "errorPage": {
+    "title": "Etwas ist schiefgelaufen",
+    "description": "Die Seite konnte nicht geladen werden. Bitte versuche es nochmals.",
+    "retry": "Nochmals versuchen"
+  }
+}
