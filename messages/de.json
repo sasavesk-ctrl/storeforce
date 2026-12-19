@@ -1,6 +1,8 @@
 {
   "common": {
-    "unexpectedError": "Etwas ist schiefgelaufen. Bitte versuche es nochmals."
+    "unexpectedError": "Etwas ist schiefgelaufen. Bitte versuche es nochmals.",
+    "cancel": "Abbrechen",
+    "saved": "Gespeichert."
   },
   "auth": {
     "invalidEmail": "Bitte eine gültige E-Mail-Adresse eingeben.",
@@ -16,7 +18,8 @@
       "deactivated": "Dieser Zugang ist deaktiviert. Bitte wende dich an deine Führungskraft.",
       "signedOut": "Du bist abgemeldet.",
       "passwordChanged": "Dein Passwort wurde geändert.",
-      "linkInvalid": "Der Link ist ungültig oder abgelaufen. Bitte fordere einen neuen an."
+      "linkInvalid": "Der Link ist ungültig oder abgelaufen. Bitte fordere einen neuen an.",
+      "tempExpired": "Das temporäre Passwort ist abgelaufen. Bitte lass dir ein neues geben."
     },
     "forgot": {
       "title": "Passwort vergessen",
@@ -36,7 +39,9 @@
       "tooShort": "Das Passwort muss mindestens {min} Zeichen lang sein.",
       "mismatch": "Die beiden Passwörter stimmen nicht überein.",
       "same": "Das neue Passwort muss sich vom bisherigen unterscheiden.",
-      "weak": "Dieses Passwort ist zu unsicher. Bitte wähle ein anderes."
+      "weak": "Dieses Passwort ist zu unsicher. Bitte wähle ein anderes.",
+      "firstLogin": "Willkommen bei storeforce. Bitte lege jetzt dein eigenes Passwort fest. Das temporäre Passwort ist danach ungültig.",
+      "signOut": "Abbrechen und abmelden"
     }
   },
   "nav": {
@@ -97,5 +102,144 @@
     "title": "Etwas ist schiefgelaufen",
     "description": "Die Seite konnte nicht geladen werden. Bitte versuche es nochmals.",
     "retry": "Nochmals versuchen"
+  },
+  "platform": {
+    "list": {
+      "title": "Mandanten",
+      "description": "Unternehmen auf der Plattform, ihr Status und laufende Support-Freigaben.",
+      "search": "Unternehmen suchen",
+      "filter": "Nach Status filtern",
+      "filters": {
+        "alle": "Alle",
+        "aktiv": "Aktiv",
+        "gesperrt": "Gesperrt"
+      },
+      "emptyAll": "Noch keine Unternehmen. Lege das erste an.",
+      "empty": "Keine Unternehmen gefunden.",
+      "columns": {
+        "name": "Unternehmen",
+        "status": "Status",
+        "users": "Aktive Benutzer",
+        "admin": "Erster Company Admin",
+        "support": "Support-Freigabe",
+        "created": "Erstellt"
+      },
+      "status": {
+        "active": "Aktiv",
+        "suspended": "Gesperrt"
+      },
+      "grantUntil": "Freigabe bis {until}"
+    },
+    "create": {
+      "open": "Unternehmen anlegen",
+      "title": "Unternehmen anlegen",
+      "description": "Lege das Unternehmen und seinen ersten Company Admin an. Er erhält ein temporäres Passwort.",
+      "companyName": "Firmenname",
+      "firstAdmin": "Erster Company Admin",
+      "firstName": "Vorname",
+      "lastName": "Nachname",
+      "email": "E-Mail",
+      "emailHint": "Mit dieser Adresse meldet sich der Company Admin an.",
+      "submit": "Anlegen",
+      "invalid": "Bitte alle Felder korrekt ausfüllen.",
+      "emailExists": "Für diese E-Mail-Adresse besteht bereits ein Konto.",
+      "done": "Unternehmen angelegt.",
+      "doneTitle": "Unternehmen angelegt",
+      "doneDescription": "Gib das temporäre Passwort persönlich an den Company Admin weiter, z. B. am Telefon.",
+      "close": "Schliessen",
+      "toCompany": "Zum Unternehmen"
+    },
+    "tempPassword": {
+      "intro": "Temporäres Passwort für {email}:",
+      "copy": "Kopieren",
+      "copied": "Kopiert",
+      "note": "Es wird nur jetzt angezeigt und ist 7 Tage gültig. Beim ersten Login muss ein eigenes Passwort festgelegt werden."
+    },
+    "detail": {
+      "back": "Alle Mandanten",
+      "meta": "Erstellt am {created} · {users, plural, one {# aktiver Benutzer} other {# aktive Benutzer}}",
+      "master": "Stammdaten",
+      "name": "Firmenname",
+      "save": "Speichern",
+      "nameInvalid": "Bitte einen Firmennamen eingeben (max. 200 Zeichen).",
+      "supportText": "Auf die Daten des Unternehmens greifst du nur mit Freigabe des Company Admins zu, und nur lesend.",
+      "noGrant": "Keine aktive Freigabe. Der Company Admin kann sie in der Administration erteilen.",
+      "admins": "Company Admins",
+      "adminsText": "Ein neues temporäres Passwort ist nur möglich, solange sich der Company Admin noch nie angemeldet hat.",
+      "lastSignIn": "Letzte Anmeldung {at}",
+      "neverSignedIn": "Noch nie angemeldet",
+      "tempExpires": "Temporäres Passwort gültig bis {at}",
+      "renew": "Neues temporäres Passwort",
+      "renewNotAllowed": "Nicht mehr möglich: Der Company Admin hat sich bereits angemeldet.",
+      "renewed": "Neues temporäres Passwort erstellt.",
+      "suspend": "Sperren",
+      "reactivate": "Freischalten",
+      "suspendTitle": "{name} sperren?",
+      "reactivateTitle": "{name} freischalten?",
+      "suspendText": "Alle Benutzer verlieren sofort den Zugang. Die Daten bleiben erhalten, und du kannst das Unternehmen jederzeit wieder freischalten.",
+      "reactivateText": "Die Benutzer können sich danach wieder anmelden.",
+      "suspendConfirm": "Jetzt sperren",
+      "reactivateConfirm": "Freischalten",
+      "suspended": "Unternehmen gesperrt.",
+      "reactivated": "Unternehmen freigeschaltet."
+    }
+  },
+  "support": {
+    "title": "Support-Freigabe",
+    "start": "Support-Zugriff starten",
+    "noGrant": "Es besteht keine aktive Freigabe mehr.",
+    "reason": "Grund",
+    "reasonHint": "Optional, z. B. Ticket-Nummer oder kurze Beschreibung.",
+    "history": "Verlauf der Support-Zugriffe",
+    "noHistory": "Noch keine Freigaben oder Zugriffe.",
+    "events": {
+      "granted": "Freigabe durch {who}, gültig bis {until}",
+      "revoked": "Freigabe widerrufen",
+      "session": "Support-Zugriff durch {who}, beendet {end}",
+      "sessionOpen": "Support-Zugriff durch {who}, läuft"
+    },
+    "platformTeam": "storeforce-Support",
+    "readOnlyHint": "Support-Zugriff: Du siehst die Einstellungen, kannst aber nichts ändern.",
+    "explain": "Erlaubt dem storeforce-Support, eure Daten für eine begrenzte Zeit zu sehen, nur lesend. Jeder Zugriff wird protokolliert.",
+    "activeUntil": "Freigabe aktiv bis {until}",
+    "duration": "Dauer",
+    "durations": {
+      "1": "1 Stunde",
+      "24": "1 Tag",
+      "168": "7 Tage"
+    },
+    "grant": "Freigabe erteilen",
+    "revoke": "Freigabe widerrufen",
+    "granted": "Freigabe erteilt.",
+    "revoked": "Freigabe widerrufen. Der Support hat keinen Zugriff mehr.",
+    "alreadyActive": "Es besteht bereits eine aktive Freigabe.",
+    "invalidDuration": "Bitte eine Dauer wählen.",
+    "banner": "Support-Zugriff auf {company} · nur lesen · bis {until}",
+    "openCompany": "Zur Ansicht des Unternehmens",
+    "end": "Beenden"
+  },
+  "administration": {
+    "company": {
+      "title": "Unternehmen",
+      "name": "Firmenname"
+    },
+    "logo": {
+      "title": "Logo",
+      "current": "Aktuelles Logo",
+      "none": "Kein Logo",
+      "choose": "Logo hochladen",
+      "replace": "Logo ersetzen",
+      "remove": "Entfernen",
+      "hint": "PNG, JPG oder WebP, höchstens 1 MB. Das Logo erscheint in der Seitenleiste.",
+      "missing": "Bitte eine Datei wählen.",
+      "tooLarge": "Die Datei ist grösser als 1 MB.",
+      "wrongType": "Bitte ein Bild im Format PNG, JPG oder WebP wählen.",
+      "uploaded": "Logo gespeichert.",
+      "removed": "Logo entfernt."
+    },
+    "more": {
+      "title": "Weitere Einstellungen",
+      "text": "Rollenbezeichnungen, Sollarbeitszeit und das Audit-Log folgen in den nächsten Etappen."
+    }
   }
 }

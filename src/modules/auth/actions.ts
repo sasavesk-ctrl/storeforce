@@ -9,6 +9,7 @@ import { homePathFor, requireUser } from "@/lib/auth/session";
 import { writeAudit } from "@/lib/audit";
 import { safeInternalPath } from "@/lib/safe-redirect";
 import { MIN_PASSWORD_LENGTH } from "@/lib/auth/password";
+import { isTempPasswordExpired } from "@/lib/auth/temp-password";
 
 export type FormState = { error?: string; success?: string; email?: string } | undefined;
 
@@ -29,7 +30,7 @@ export async function signIn(_prev: FormState, formData: FormData): Promise<Form
   // Zugang prüfen: Profil vorhanden, Konto und Mandant aktiv.
   const { data: profile } = await createAdminClient()
     .from("profiles")
-    .select("status, is_platform_admin, company_id, companies(status)")
+    .select("status, is_platform_admin, company_id, must_change_password, temp_password_expires_at, companies(status)")
     .eq("id", data.user.id)
     .maybeSingle();
 
@@ -37,9 +38,11 @@ export async function signIn(_prev: FormState, formData: FormData): Promise<Form
   if (!profile) blocked = "auth.login.noProfile";
   else if (profile.status !== "active" || (!profile.is_platform_admin && profile.companies?.status !== "active"))
     blocked = "auth.login.deactivated";
+  else if (profile.must_change_password && isTempPasswordExpired(profile.temp_password_expires_at))
+    blocked = "auth.login.tempExpired";
 
   if (blocked || !profile) {
-    await supabase.auth.signOut();
+    await supabase.auth.signOut({ scope: "local" });
     return { error: blocked ?? "auth.login.noProfile", email };
   }
 
@@ -50,12 +53,16 @@ export async function signIn(_prev: FormState, formData: FormData): Promise<Form
     targetTable: "profiles",
     targetId: data.user.id,
   });
-  redirect(safeInternalPath(formData.get("weiter"), homePathFor({ isPlatformAdmin: profile.is_platform_admin })));
+  // Mit temporärem Passwort führt jeder Weg zuerst zum eigenen Passwort (E18).
+  if (profile.must_change_password) redirect("/passwort-setzen");
+  redirect(
+    safeInternalPath(formData.get("weiter"), homePathFor({ isPlatformAdmin: profile.is_platform_admin, mustChangePassword: false })),
+  );
 }
 
 export async function signOut() {
   const supabase = await createClient();
-  await supabase.auth.signOut();
+  await supabase.auth.signOut({ scope: "local" });
   redirect("/login?grund=abgemeldet");
 }
 
@@ -81,7 +88,7 @@ export async function requestPasswordReset(_prev: FormState, formData: FormData)
 }
 
 export async function setNewPassword(_prev: FormState, formData: FormData): Promise<FormState> {
-  const user = await requireUser();
+  const user = await requireUser({ allowPasswordChange: true });
   const password = String(formData.get("password") ?? "");
   const confirm = String(formData.get("confirm") ?? "");
 
@@ -97,10 +104,11 @@ export async function setNewPassword(_prev: FormState, formData: FormData): Prom
     return { error: "common.unexpectedError" };
   }
 
-  await createAdminClient()
-    .from("profiles")
-    .update({ must_change_password: false, temp_password_expires_at: null })
-    .eq("id", user.id);
+  const { error: clearError } = await createAdminClient().rpc("svc_clear_temp_password", { p_profile: user.id });
+  if (clearError) {
+    console.error("Änderungszwang aufheben fehlgeschlagen", clearError.message);
+    return { error: "common.unexpectedError" };
+  }
   await writeAudit({
     action: "auth.password_changed",
     actorId: user.id,
@@ -109,5 +117,5 @@ export async function setNewPassword(_prev: FormState, formData: FormData): Prom
     targetId: user.id,
   });
 
-  redirect(homePathFor(user));
+  redirect(homePathFor({ ...user, mustChangePassword: false }));
 }

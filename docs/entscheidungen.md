@@ -323,3 +323,35 @@ dann die Abnahme durch den Nutzer. Erst danach wird committet und die nächste E
 **Datum:** 2026-12-19 · **Block:** 9
 **Entscheidung:** Der Code liegt in einem privaten GitHub-Repository, mit CI über GitHub Actions
 und späterem Deployment über Vercel.
+
+### E55 – Support-Zugriff nur lesend
+**Datum:** 2026-12-19 · **Etappe:** 1
+**Entscheidung:** Während einer Support-Freigabe sieht der Platform Admin die Daten des
+Unternehmens wie ein Company Admin, kann aber nichts ändern. Die Datenbank verweigert jede
+Änderung.
+**Verworfen:** lesen und ändern; Wahl pro Freigabe.
+
+### E56 – Feste Freigabedauer
+**Datum:** 2026-12-19 · **Etappe:** 1
+**Entscheidung:** Eine Support-Freigabe dauert 1 Stunde, 1 Tag oder 7 Tage und ist jederzeit
+widerrufbar.
+**Verworfen:** freies Enddatum bis 30 Tage.
+
+### E57 – Rollen-Tabelle ab Etappe 1
+**Datum:** 2026-12-19 · **Etappe:** 1
+**Entscheidung:** `role_assignments` entsteht in Etappe 1 mit der Rolle Company Admin und wird in
+Etappe 2 um Organisationsknoten und weitere Rollen erweitert.
+**Verworfen:** vorläufiges Merkmal im Profil (hätte eine spätere Überführung gebraucht).
+
+### E58 – Platform Admin nur fürs Onboarding
+**Datum:** 2026-12-19 · **Etappe:** 1
+**Entscheidung:** Der Platform Admin legt den ersten Company Admin an und kann dessen temporäres
+Passwort nur bis zur ersten Anmeldung erneuern. Weitere Company Admins legt das Unternehmen
+selbst an. Ein Notfallablauf folgt später als eigener, protokollierter Prozess.
+**Begründung:** Sonst könnte sich der Platform Admin selbst Zugang verschaffen und die
+Support-Freigabe (E6) umgehen.
+
+### E59 – Logo ohne SVG
+**Datum:** 2026-12-19 · **Etappe:** 1
+**Entscheidung:** Logos als PNG, JPG oder WebP bis 1 MB, im privaten Speicher pro Unternehmen.
+**Begründung:** SVG-Dateien können Skripte enthalten.

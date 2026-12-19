@@ -38,3 +38,7 @@ insert into public.profiles (id, company_id, is_platform_admin, full_name, email
 select pg_temp.seed_user('00000000-0000-4000-b000-000000000003', 'reset@muster-retail.test', 'Reset-Demo-2026', 'Rita Reset');
 insert into public.profiles (id, company_id, full_name, email)
 values ('00000000-0000-4000-b000-000000000003', '00000000-0000-4000-a000-000000000001', 'Rita Reset', 'reset@muster-retail.test');
+
+-- Rollen (Etappe 1): Andrea Admin ist Company Admin der Muster Retail AG
+insert into public.role_assignments (company_id, profile_id, role) values
+  ('00000000-0000-4000-a000-000000000001', '00000000-0000-4000-b000-000000000002', 'company_admin');

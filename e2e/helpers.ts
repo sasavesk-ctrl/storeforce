@@ -9,6 +9,7 @@ export const accounts = {
 
 export async function login(page: Page, email: string, password: string) {
   await page.goto("/login");
+  await page.waitForLoadState("networkidle"); // erst nach dem Laden der Seite tippen (Hydration)
   await page.getByLabel("E-Mail").fill(email);
   await page.getByLabel("Passwort", { exact: true }).fill(password);
   await page.getByRole("button", { name: "Anmelden" }).click();

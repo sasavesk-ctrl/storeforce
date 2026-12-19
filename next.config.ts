@@ -16,6 +16,8 @@ const nextConfig: NextConfig = {
   // Nur Entwicklung: Test auf dem Handy im gleichen WLAN (http://<IP des Macs>:3000)
   allowedDevOrigins: ["192.168.*.*", "*.local"],
   devIndicators: { position: "top-right" },
+  // Logo-Upload bis 1 MB (E59) plus Formular-Overhead
+  experimental: { serverActions: { bodySizeLimit: "2mb" } },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

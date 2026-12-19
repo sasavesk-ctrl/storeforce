@@ -71,16 +71,159 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"role_assignments": {
+                  Row: {
+                    "company_id": string,"created_at": string,"created_by": string | null,"deleted_at": string | null,"id": string,"profile_id": string,"role": Database["public"]['Enums']["app_role"],"updated_at": string,"valid_from": string,"valid_until": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "company_id": string,"created_at"?: string,"created_by"?: string | null,"deleted_at"?: string | null,"id"?: string,"profile_id": string,"role": Database["public"]['Enums']["app_role"],"updated_at"?: string,"valid_from"?: string,"valid_until"?: string | null
+                  }
+                  Update: {
+                    "company_id"?: string,"created_at"?: string,"created_by"?: string | null,"deleted_at"?: string | null,"id"?: string,"profile_id"?: string,"role"?: Database["public"]['Enums']["app_role"],"updated_at"?: string,"valid_from"?: string,"valid_until"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "role_assignments_company_id_fkey"
+      columns: ["company_id"]
+isOneToOne: false
+      referencedRelation: "companies"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "role_assignments_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "role_assignments_profile_id_fkey"
+      columns: ["profile_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"support_grants": {
+                  Row: {
+                    "company_id": string,"created_at": string,"granted_by": string,"id": string,"reason": string | null,"revoked_at": string | null,"revoked_by": string | null,"valid_from": string,"valid_until": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "company_id": string,"created_at"?: string,"granted_by": string,"id"?: string,"reason"?: string | null,"revoked_at"?: string | null,"revoked_by"?: string | null,"valid_from"?: string,"valid_until": string
+                  }
+                  Update: {
+                    "company_id"?: string,"created_at"?: string,"granted_by"?: string,"id"?: string,"reason"?: string | null,"revoked_at"?: string | null,"revoked_by"?: string | null,"valid_from"?: string,"valid_until"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "support_grants_company_id_fkey"
+      columns: ["company_id"]
+isOneToOne: false
+      referencedRelation: "companies"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "support_grants_granted_by_fkey"
+      columns: ["granted_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "support_grants_revoked_by_fkey"
+      columns: ["revoked_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"support_sessions": {
+                  Row: {
+                    "company_id": string,"ended_at": string | null,"grant_id": string,"id": string,"platform_admin_id": string,"started_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "company_id": string,"ended_at"?: string | null,"grant_id": string,"id"?: string,"platform_admin_id": string,"started_at"?: string
+                  }
+                  Update: {
+                    "company_id"?: string,"ended_at"?: string | null,"grant_id"?: string,"id"?: string,"platform_admin_id"?: string,"started_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "support_sessions_company_id_fkey"
+      columns: ["company_id"]
+isOneToOne: false
+      referencedRelation: "companies"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "support_sessions_grant_id_fkey"
+      columns: ["grant_id"]
+isOneToOne: false
+      referencedRelation: "support_grants"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "support_sessions_platform_admin_id_fkey"
+      columns: ["platform_admin_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 }
           }
           Views: {
             [_ in never]: never
           }
           Functions: {
-            [_ in never]: never
+            "end_support_session":
+{ Args: Record<PropertyKey, never>; Returns: undefined
+                           },
+"grant_support_access":
+{ Args: { "p_hours": number,"p_reason"?: string }; Returns: {
+              "company_id": string,
+"created_at": string,
+"granted_by": string,
+"id": string,
+"reason": string | null,
+"revoked_at": string | null,
+"revoked_by": string | null,
+"valid_from": string,
+"valid_until": string
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "support_grants"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
+"revoke_support_grant":
+{ Args: { "p_grant": string }; Returns: undefined
+                           },
+"start_support_session":
+{ Args: { "p_company": string }; Returns: {
+              "company_id": string,
+"ended_at": string | null,
+"grant_id": string,
+"id": string,
+"platform_admin_id": string,
+"started_at": string
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "support_sessions"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
+"svc_clear_temp_password":
+{ Args: { "p_profile": string }; Returns: undefined
+                           },
+"svc_create_company":
+{ Args: { "p_actor": string,"p_admin_email": string,"p_admin_id": string,"p_admin_name": string,"p_name": string }; Returns: string
+                           },
+"svc_mark_temp_password":
+{ Args: { "p_actor": string,"p_profile": string }; Returns: undefined
+                           }
           }
           Enums: {
-            "account_status": "active"|"deactivated","company_status": "active"|"suspended"
+            "account_status": "active"|"deactivated","app_role": "company_admin","company_status": "active"|"suspended"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -200,7 +343,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "account_status": ["active", "deactivated"],"company_status": ["active", "suspended"]
+            "account_status": ["active", "deactivated"],"app_role": ["company_admin"],"company_status": ["active", "suspended"]
           }
         }
 } as const

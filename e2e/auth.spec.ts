@@ -21,7 +21,7 @@ test("Company Admin: Anmelden, App-Rahmen, kein Plattformbereich, Abmelden", asy
   for (const label of ["Dashboard", "Einsatzplanung", "Meine Schichten", "Mitarbeiter", "Verkaufsstandorte", "Organisation", "Administration"]) {
     await expect(nav.getByRole("link", { name: label })).toBeVisible();
   }
-  await expect(page.getByText("Muster Retail AG · ganzes Unternehmen")).toBeVisible();
+  await expect(page.getByText(/ · ganzes Unternehmen$/)).toBeVisible();
 
   await nav.getByRole("link", { name: "Einsatzplanung" }).click();
   await expectOnPath(page, "/planung");

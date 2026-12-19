@@ -36,7 +36,7 @@ function NavLink({ item, collapsed }: { item: ModuleEntry; collapsed: boolean })
 }
 
 /** Seitenleiste für Desktop und Tablet (Block 5, E30). Einklappbar auf Symbole. */
-export function AppSidebar({ area, companyName }: { area: Area; companyName?: string | null }) {
+export function AppSidebar({ area, companyName, logoUrl }: { area: Area; companyName?: string | null; logoUrl?: string | null }) {
   const t = useTranslations("nav");
   const [collapsed, setCollapsed] = useState(false);
 
@@ -71,10 +71,15 @@ export function AppSidebar({ area, companyName }: { area: Area; companyName?: st
         </Link>
       </div>
 
-      {/* Platz für das Kundenlogo (Upload ab Etappe 1) */}
+      {/* Kundenlogo (E48), sonst der Firmenname */}
       {area === "company" && companyName && !collapsed ? (
         <div className="border-b border-line px-4 py-3">
-          <span className="block truncate text-sm font-semibold text-ink">{companyName}</span>
+          {logoUrl ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={logoUrl} alt={companyName} className="h-9 max-w-full object-contain object-left" />
+          ) : (
+            <span className="block truncate text-sm font-semibold text-ink">{companyName}</span>
+          )}
         </div>
       ) : null}
       {area === "platform" && !collapsed ? (
