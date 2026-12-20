@@ -34,6 +34,12 @@ Mittagspause). Luzern hat Winterzeiten ab 01.11.2026. Ausnahmen: Inventur in Zü
 (04.01.2027), Sonntagsverkauf in Bern Westside (20.12.2026). Zürich Bahnhofstrasse ist am
 Stephanstag 2026 von 10 bis 17 Uhr geöffnet.
 
+Planung (Etappe 5): Unternehmensvorlagen Früh, Mittel, Spät und Ganztag, dazu die Filialvorlage
+„Sonntag“ in Zürich Bahnhofstrasse. Schichten für Zürich Bahnhofstrasse und Zürich Oerlikon in
+KW 51 und KW 52/2026, alles als Entwurf. Absichtlich enthalten sind offene Schichten, eine zu
+kurze Ruhezeit (Elias Fischer, 22./23.12.), eine Schicht an Weihnachten (Sandra Shop) und eine
+Person deutlich über dem Soll (Samuel Wyss, 40 %).
+
 Die Domain `.test` ist reserviert und kann keine echten E-Mails empfangen. Mails erscheinen im
 Testpostfach.
 

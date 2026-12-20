@@ -245,7 +245,7 @@
     },
     "more": {
       "title": "Weitere Einstellungen",
-      "text": "Sollarbeitszeit und das Audit-Log folgen in den nächsten Etappen."
+      "text": "Das Audit-Log folgt in einer der nächsten Etappen."
     },
     "levelTypes": {
       "title": "Ebenentypen",
@@ -274,6 +274,16 @@
       "label": "Sollarbeitszeit pro Woche (100 %)",
       "hint": "In Stunden, z. B. 42. Daraus ergibt sich die Sollzeit pro Mitarbeiter (Pensum × Sollarbeitszeit).",
       "invalid": "Bitte eine Zahl zwischen 1 und 60 eingeben."
+    },
+    "planningRules": {
+      "title": "Planungsregeln",
+      "description": "Grenzwerte der Konfliktprüfung. Sie sind eine Planungshilfe nach Arbeitsgesetz (vereinfacht) und keine Rechtsberatung.",
+      "restHours": "Ruhezeit zwischen zwei Arbeitstagen (Stunden)",
+      "maxDays": "Arbeitstage am Stück (höchstens)",
+      "maxWeeklyHours": "Wöchentliche Höchstarbeitszeit (Stunden)",
+      "deviationPct": "Schwelle für Stundenabweichung (%)",
+      "deviationHint": "Ab dieser Abweichung vom Soll werden die geplanten Stunden markiert.",
+      "invalid": "Bitte gültige Werte angeben: Ruhezeit 8–24 h, Arbeitstage 1–13, Höchstarbeitszeit 1–80 h, Schwelle 0–100 %."
     }
   },
   "scope": {
@@ -753,5 +763,150 @@
       "overlap": "An diesen Tagen besteht bereits eine Ausnahme.",
       "noHoliday": "An diesem Tag ist kein Feiertag."
     }
+  },
+  "planning": {
+    "description": "Wochenplan pro Filiale: Schichten anlegen, prüfen und Stunden im Blick behalten.",
+    "location": "Filiale",
+    "noLocations": "Dir ist keine Filiale zum Planen zugewiesen.",
+    "week": "KW {week} · {from} – {to}",
+    "previousWeek": "Vorherige Woche",
+    "nextWeek": "Nächste Woche",
+    "thisWeek": "Heute",
+    "weekView": "Woche",
+    "dayView": "Tagesansicht",
+    "daysNav": "Tage der Woche",
+    "status": {
+      "draft": "Entwurf",
+      "published": "Veröffentlicht",
+      "changed": "Änderungen offen"
+    },
+    "draftHint": "Alles ist ein Entwurf. Veröffentlichen folgt mit der nächsten Etappe; bis dahin sehen Mitarbeiter keine Schichten.",
+    "warnings": "{count, plural, =0 {Keine Warnungen} one {# Warnung} other {# Warnungen}}",
+    "hints": "{count, plural, one {# Hinweis} other {# Hinweise}}",
+    "manageTemplates": "Vorlagen verwalten",
+    "readOnly": "Nur lesen",
+    "columns": {
+      "employee": "Mitarbeiter",
+      "hours": "Stunden"
+    },
+    "sections": {
+      "own": "Eigene Mitarbeiter",
+      "borrowed": "Ausgeliehen",
+      "open": "Offene Schichten"
+    },
+    "noEmployees": "Dieser Filiale sind in dieser Woche keine Mitarbeiter zugeordnet.",
+    "closed": "Geschlossen",
+    "noHours": "Keine Öffnungszeiten",
+    "addShift": "Schicht hinzufügen",
+    "addShiftFor": "Schicht für {name} am {day} hinzufügen",
+    "addOpenShift": "Offene Schicht am {day} hinzufügen",
+    "editShift": "Schicht {time} bearbeiten",
+    "open": "Offen",
+    "break": "Pause {minutes} min",
+    "hoursWeek": "{planned} / {target} h",
+    "hoursWeekHourly": "{planned} h",
+    "hoursMonth": "{month}: {planned} / {target} h",
+    "hoursOver": "über Soll",
+    "hoursUnder": "unter Soll",
+    "pensum": "{pct} %",
+    "hourly": "Stundenlohn",
+    "noShifts": "Keine Schichten",
+    "day": {
+      "title": "{weekday}, {date}",
+      "coverage": "Anwesend",
+      "coverageHint": "Personen pro halbe Stunde. Markiert sind Lücken während der Öffnungszeit.",
+      "gap": "Lücke",
+      "gaps": "{count, plural, =0 {Keine Lücken während der Öffnungszeit} one {# Lücke während der Öffnungszeit} other {# Lücken während der Öffnungszeit}}",
+      "persons": "{count, plural, one {# Person} other {# Personen}}",
+      "empty": "An diesem Tag sind keine Schichten geplant."
+    },
+    "shift": {
+      "new": "Schicht hinzufügen",
+      "edit": "Schicht bearbeiten",
+      "template": "Vorlage",
+      "noTemplate": "Keine Vorlage",
+      "day": "Tag",
+      "starts": "Beginn",
+      "ends": "Ende",
+      "endsHint": "00:00 bedeutet Mitternacht. Schichten gehen nicht über Mitternacht.",
+      "break": "Pause (Minuten)",
+      "breakSuggested": "Vorschlag nach Arbeitsgesetz: {minutes} min",
+      "work": "{duration} Arbeitszeit",
+      "employee": "Mitarbeiter",
+      "openOption": "Offen (nicht besetzt)",
+      "checking": "Wird geprüft …",
+      "noConflicts": "Keine Konflikte gefunden.",
+      "blocked": "So kann die Schicht nicht gespeichert werden.",
+      "warningsSave": "Du kannst trotzdem speichern. Die Schicht trägt dann ein Warnzeichen.",
+      "save": "Schicht speichern",
+      "delete": "Schicht löschen",
+      "deleteConfirm": "Diese Schicht wirklich löschen?",
+      "created": "Schicht gespeichert.",
+      "updated": "Schicht geändert.",
+      "deleted": "Schicht gelöscht."
+    },
+    "conflicts": {
+      "title": "Prüfung",
+      "double_booking": "Bereits eingeplant von {starts} bis {ends}",
+      "double_booking_other": "Bereits an einer anderen Filiale eingeplant",
+      "rest_short": "Ruhezeit nur {hours} h (mindestens {required} h)",
+      "consecutive_days": "{days} Arbeitstage am Stück (höchstens {max})",
+      "weekly_max": "{hours} h in dieser Woche (höchstens {max} h)",
+      "break_short": "Pause zu kurz (mindestens {required} min)",
+      "employment_inactive": "Mitarbeiter ist deaktiviert",
+      "employment_before_entry": "Vor dem Eintritt",
+      "employment_after_exit": "Nach dem Austritt",
+      "closed_day": "Filiale geschlossen",
+      "closed_day_label": "Filiale geschlossen: {label}",
+      "outside_hours": "Ausserhalb der Öffnungszeit ({from}–{to})",
+      "hours_over_week": "{hours} h geplant, Soll {target} h",
+      "hours_over_month": "{hours} h im Monat, höchstens {target} h",
+      "unknown": "Bitte prüfen",
+      "severity": {
+        "block": "Gesperrt",
+        "warning": "Warnung",
+        "info": "Hinweis"
+      }
+    },
+    "templates": {
+      "title": "Schichtvorlagen",
+      "description": "Vorlagen sind Schnellwahlen beim Planen. Unternehmensvorlagen gelten in allen Filialen.",
+      "companyTitle": "Unternehmensvorlagen",
+      "companyHint": "Unternehmensvorlagen pflegt der Company Admin unter Administration.",
+      "locationTitle": "Vorlagen dieser Filiale",
+      "none": "Noch keine Vorlagen.",
+      "inactive": "{count, plural, one {# deaktivierte Vorlage} other {# deaktivierte Vorlagen}}",
+      "add": "Vorlage hinzufügen",
+      "edit": "Vorlage bearbeiten",
+      "editOf": "Vorlage {name} bearbeiten",
+      "name": "Name",
+      "nameHint": "Zum Beispiel Früh, Spät oder Inventur.",
+      "active": "Aktiv",
+      "activeHint": "Deaktivierte Vorlagen erscheinen nicht mehr in der Auswahl. Bestehende Schichten bleiben.",
+      "inactiveBadge": "Deaktiviert",
+      "save": "Vorlage speichern",
+      "created": "Vorlage gespeichert.",
+      "updated": "Vorlage geändert.",
+      "backToPlan": "Zurück zum Wochenplan"
+    },
+    "errors": {
+      "forbidden": "Dazu fehlt dir die Berechtigung.",
+      "invalid": "Die Angaben sind ungültig.",
+      "doubleBooking": "Die Person ist zu dieser Zeit bereits eingeplant.",
+      "stale": "Die Schicht wurde inzwischen geändert. Der Plan wurde neu geladen, bitte prüfe sie nochmals.",
+      "notFound": "Die Schicht gibt es nicht mehr. Der Plan wurde neu geladen.",
+      "shiftTime": "Bitte Beginn und Ende als Uhrzeit angeben.",
+      "shiftOrder": "Das Ende muss nach dem Beginn liegen (am selben Tag).",
+      "shiftGrid": "Bitte Zeiten im 5-Minuten-Raster angeben.",
+      "breakInvalid": "Die Pause muss kürzer sein als die Schicht (höchstens 180 Minuten).",
+      "dayRange": "Das Datum liegt ausserhalb des Planungszeitraums.",
+      "employeeNotPlanable": "Diese Person kann in dieser Filiale nicht eingeplant werden.",
+      "templateInvalid": "Die Vorlage gibt es nicht oder sie gilt hier nicht.",
+      "templateInvalidForm": "Bitte Name, Beginn, Ende und Pause angeben.",
+      "templateNameTaken": "Eine aktive Vorlage mit diesem Namen gibt es schon."
+    },
+    "hoursMonthHourlyPlanned": "{month}: {planned} h",
+    "hoursMin": "Min. {hours} h",
+    "hoursMax": "Max. {hours} h"
   }
 }

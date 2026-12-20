@@ -26,7 +26,7 @@ test("Company Admin: Anmelden, App-Rahmen, kein Plattformbereich, Abmelden", asy
   await nav.getByRole("link", { name: "Einsatzplanung" }).click();
   await expectOnPath(page, "/planung");
   await expect(page.getByRole("heading", { name: "Einsatzplanung" })).toBeVisible();
-  await expect(page.getByText("Dieses Modul folgt in Etappe 5.")).toBeVisible();
+  await expect(page.getByTestId("week-plan")).toBeVisible();
 
   await page.goto("/plattform");
   await expectOnPath(page, "/kein-zugriff");

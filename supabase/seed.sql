@@ -228,3 +228,76 @@ insert into public.location_exceptions (id, company_id, location_id, date_from, 
   ('00000000-0000-4000-9000-000000000002', '00000000-0000-4000-a000-000000000001', '00000000-0000-4000-d000-000000000001', '2026-12-26', '2026-12-26', 'hours', 'Stephanstag', true, 'stephanstag');
 insert into public.location_exception_hours (company_id, exception_id, starts, ends) values
   ('00000000-0000-4000-a000-000000000001', '00000000-0000-4000-9000-000000000002', '10:00', '17:00');
+
+-- Planung (Etappe 5, frei erfunden) --------------------------------------------------------
+-- Unternehmensvorlagen (Pausen nach Arbeitsgesetz) und eine Filialvorlage
+insert into public.shift_templates (id, company_id, location_id, name, starts, ends, break_minutes, sort) values
+  ('00000000-0000-4000-8000-000000000001', '00000000-0000-4000-a000-000000000001', null, 'Früh', '08:00', '14:00', 15, 480),
+  ('00000000-0000-4000-8000-000000000002', '00000000-0000-4000-a000-000000000001', null, 'Mittel', '10:00', '16:00', 15, 600),
+  ('00000000-0000-4000-8000-000000000003', '00000000-0000-4000-a000-000000000001', null, 'Spät', '13:00', '19:30', 15, 780),
+  ('00000000-0000-4000-8000-000000000004', '00000000-0000-4000-a000-000000000001', null, 'Ganztag', '09:00', '18:30', 30, 540),
+  ('00000000-0000-4000-8000-000000000005', '00000000-0000-4000-a000-000000000001', '00000000-0000-4000-d000-000000000001', 'Sonntag', '10:00', '18:00', 30, 600);
+
+-- Schicht anlegen: Vorlage (F/M/S/G/SO) oder eigene Zeiten; Mitarbeiter-Nr. (null = offen)
+create function pg_temp.seed_shift(p_location integer, p_employee integer, p_day date, p_template text,
+  p_starts time default null, p_ends time default null, p_break integer default null) returns void
+language plpgsql as $$
+declare
+  v_tpl public.shift_templates;
+begin
+  if p_template is not null then
+    select * into v_tpl from public.shift_templates
+    where id = ('00000000-0000-4000-8000-' || lpad(case p_template when 'F' then 1 when 'M' then 2 when 'S' then 3 when 'G' then 4 else 5 end::text, 12, '0'))::uuid;
+  end if;
+  insert into public.shifts (company_id, location_id, plan_week_id, day, starts, ends, break_minutes, employee_id, template_id)
+  values ('00000000-0000-4000-a000-000000000001',
+          ('00000000-0000-4000-d000-' || lpad(p_location::text, 12, '0'))::uuid,
+          '00000000-0000-0000-0000-000000000000',  -- setzt der Trigger
+          p_day, coalesce(p_starts, v_tpl.starts), coalesce(p_ends, v_tpl.ends), coalesce(p_break, v_tpl.break_minutes),
+          case when p_employee is null then null else ('00000000-0000-4000-f000-' || lpad(p_employee::text, 12, '0'))::uuid end,
+          v_tpl.id);
+end $$;
+
+-- Zürich Bahnhofstrasse (1): Sandra 901, Mia 902, Mitarbeiter 1–5
+-- KW 51 (14.–20.12.2026): normale Woche
+select pg_temp.seed_shift(1, x.emp, x.day::date, x.tpl) from (values
+  (901, '2026-12-14', 'G'), (901, '2026-12-15', 'G'), (901, '2026-12-16', 'G'), (901, '2026-12-17', 'G'), (901, '2026-12-18', 'F'),
+  (902, '2026-12-14', 'S'), (902, '2026-12-16', 'S'), (902, '2026-12-18', 'S'), (902, '2026-12-19', 'M'),
+  (1, '2026-12-14', 'F'), (1, '2026-12-15', 'F'), (1, '2026-12-17', 'S'), (1, '2026-12-18', 'G'), (1, '2026-12-19', 'F'),
+  (2, '2026-12-15', 'S'), (2, '2026-12-16', 'F'), (2, '2026-12-17', 'F'), (2, '2026-12-19', 'S'),
+  (3, '2026-12-14', 'M'), (3, '2026-12-15', 'M'), (3, '2026-12-16', 'G'), (3, '2026-12-18', 'G'), (3, '2026-12-19', 'G'),
+  (4, '2026-12-17', 'M'), (4, '2026-12-20', 'SO'),
+  (5, '2026-12-16', 'M'), (5, '2026-12-19', 'M')
+) as x(emp, day, tpl);
+-- KW 52 (21.–27.12.2026): Weihnachten geschlossen, Stephanstag verkürzt geöffnet
+select pg_temp.seed_shift(1, x.emp, x.day::date, x.tpl) from (values
+  (901, '2026-12-21', 'G'), (901, '2026-12-22', 'G'), (901, '2026-12-23', 'G'), (901, '2026-12-24', 'F'),
+  (902, '2026-12-21', 'S'), (902, '2026-12-23', 'S'), (902, '2026-12-24', 'M'),
+  (1, '2026-12-21', 'F'), (1, '2026-12-24', 'F'),
+  (2, '2026-12-21', 'M'), (2, '2026-12-22', 'S'), (2, '2026-12-24', 'S'),
+  (3, '2026-12-21', 'S'), (3, '2026-12-22', 'M'), (3, '2026-12-23', 'M'), (3, '2026-12-24', 'G'),
+  (4, '2026-12-23', 'F'), (4, '2026-12-27', 'SO'),
+  -- Mitarbeiter 5 (40 %) deutlich über dem Soll
+  (5, '2026-12-21', 'G'), (5, '2026-12-22', 'G'), (5, '2026-12-23', 'G'), (5, '2026-12-24', 'F'),
+  -- offene Schichten
+  (null, '2026-12-21', 'S'), (null, '2026-12-24', 'M')
+) as x(emp, day, tpl);
+-- Zu kurze Ruhezeit: Dienstag bis 20:30, Mittwoch ab 07:00 (10,5 h)
+select pg_temp.seed_shift(1, 1, '2026-12-22', null, '14:30', '20:30', 15);
+select pg_temp.seed_shift(1, 1, '2026-12-23', null, '07:00', '12:00', 0);
+-- Schicht am Feiertag (Weihnachten, Filiale geschlossen)
+select pg_temp.seed_shift(1, 901, '2026-12-25', null, '10:00', '16:00', 15);
+-- Stephanstag: eine besetzt, eine offen
+select pg_temp.seed_shift(1, 3, '2026-12-26', null, '10:00', '17:00', 15);
+select pg_temp.seed_shift(1, null, '2026-12-26', null, '10:00', '17:00', 15);
+
+-- Zürich Oerlikon (2): Mitarbeiter 6–10
+select pg_temp.seed_shift(2, x.emp, x.day::date, x.tpl) from (values
+  (6, '2026-12-14', 'G'), (7, '2026-12-15', 'G'), (9, '2026-12-16', 'S'), (10, '2026-12-17', 'M'), (8, '2026-12-19', 'M'),
+  (6, '2026-12-21', 'G'), (6, '2026-12-22', 'G'), (6, '2026-12-23', 'M'),
+  (7, '2026-12-21', 'M'), (7, '2026-12-22', 'S'), (7, '2026-12-23', 'G'), (7, '2026-12-24', 'G'),
+  (8, '2026-12-24', 'M'),
+  (9, '2026-12-21', 'S'), (9, '2026-12-23', 'S'), (9, '2026-12-24', 'S'),
+  (10, '2026-12-22', 'M'), (10, '2026-12-24', 'M'),
+  (null, '2026-12-23', 'S')
+) as x(emp, day, tpl);

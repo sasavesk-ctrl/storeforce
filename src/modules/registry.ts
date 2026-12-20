@@ -36,7 +36,7 @@ export type ModuleEntry = {
 
 export const companyModules: ModuleEntry[] = [
   { id: "dashboard", labelKey: "dashboard", href: "/dashboard", icon: LayoutDashboard, permission: "lead", mobile: true, group: "main" },
-  { id: "planung", labelKey: "planning", shortLabelKey: "planningShort", href: "/planung", icon: CalendarRange, permission: "lead", mobile: true, group: "main" },
+  { id: "planung", labelKey: "planning", shortLabelKey: "planningShort", href: "/planung", icon: CalendarRange, permission: "plan.view", mobile: true, group: "main" },
   { id: "meine-schichten", labelKey: "myShifts", shortLabelKey: "myShiftsShort", href: "/meine-schichten", icon: CalendarCheck, permission: "always", mobile: true, group: "main" },
   { id: "mitarbeiter", labelKey: "employees", shortLabelKey: "employeesShort", href: "/mitarbeiter", icon: Users, permission: "employee.view", mobile: true, group: "main" },
   { id: "standorte", labelKey: "locations", href: "/standorte", icon: Store, permission: "location.view", group: "manage" },
