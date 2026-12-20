@@ -36,7 +36,7 @@ select isnt_empty($$select 1 from public.org_units where parent_id is null$$, 'R
 select is_empty($$select 1 from public.org_units where id = '00000000-0000-4000-c000-000000000002'$$, 'Regionalleiter sieht Region Mitte nicht');
 select throws_ok($$select public.create_org_unit('00000000-0000-4000-c000-000000000001', 'Neues Team')$$, '42501', null,
   'Regionalleiter legt keine Einheiten an');
-select throws_ok($$select public.create_location('00000000-0000-4000-c000-000000000011', 'Neu', 'ZH-NEU')$$, '42501', null,
+select throws_ok($$select public.create_location('00000000-0000-4000-c000-000000000011', 'Neu', 'ZH-NEU', 'ZH')$$, '42501', null,
   'Regionalleiter legt keine Standorte an');
 select lives_ok($$select public.assign_role('00000000-0000-4000-b000-000000000008', 'shop_manager', null, '00000000-0000-4000-d000-000000000003')$$,
   'Regionalleiter vergibt Shopleiter im eigenen Ast');
@@ -100,10 +100,10 @@ select throws_ok($$insert into public.level_types (company_id, name) values ('00
   '42501', null, 'Verkaufsleiter legt keine Ebenentypen an');
 select lives_ok($$select public.create_org_unit((select id from public.org_units where parent_id is null and company_id = '00000000-0000-4000-a000-000000000001'), 'Region Süd', '00000000-0000-4000-e000-000000000001')$$,
   'Verkaufsleiter legt eine Region an');
-select lives_ok($$select public.create_location('00000000-0000-4000-c000-000000000002', 'Aarau Bahnhof', 'ag-bhf')$$,
+select lives_ok($$select public.create_location('00000000-0000-4000-c000-000000000002', 'Aarau Bahnhof', 'ag-bhf', 'AG')$$,
   'Verkaufsleiter legt einen Standort an');
 select results_eq($$select short_code from public.locations where name = 'Aarau Bahnhof'$$, $$values ('AG-BHF'::text)$$, 'Kürzel wird gross geschrieben');
-select throws_ok($$select public.create_location('00000000-0000-4000-c000-000000000002', 'Doppelt', 'ZH-BHF')$$, 'P0001', null,
+select throws_ok($$select public.create_location('00000000-0000-4000-c000-000000000002', 'Doppelt', 'ZH-BHF', 'ZH')$$, 'P0001', null,
   'doppeltes Kürzel wird abgelehnt');
 select throws_ok($$select public.move_org_unit('00000000-0000-4000-c000-000000000001', '00000000-0000-4000-c000-000000000012')$$, 'P0001', null,
   'Einheit kann nicht in den eigenen Ast verschoben werden');

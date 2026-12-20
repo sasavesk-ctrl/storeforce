@@ -39,7 +39,7 @@ export const companyModules: ModuleEntry[] = [
   { id: "planung", labelKey: "planning", shortLabelKey: "planningShort", href: "/planung", icon: CalendarRange, permission: "lead", mobile: true, group: "main" },
   { id: "meine-schichten", labelKey: "myShifts", shortLabelKey: "myShiftsShort", href: "/meine-schichten", icon: CalendarCheck, permission: "always", mobile: true, group: "main" },
   { id: "mitarbeiter", labelKey: "employees", shortLabelKey: "employeesShort", href: "/mitarbeiter", icon: Users, permission: "employee.view", mobile: true, group: "main" },
-  { id: "standorte", labelKey: "locations", href: "/standorte", icon: Store, permission: "lead", group: "manage" },
+  { id: "standorte", labelKey: "locations", href: "/standorte", icon: Store, permission: "location.view", group: "manage" },
   { id: "organisation", labelKey: "organisation", href: "/organisation", icon: Network, permission: "org.view", group: "manage" },
   { id: "administration", labelKey: "administration", href: "/administration", icon: Settings, permission: "settings.manage", group: "manage" },
   { id: "profil", labelKey: "profile", href: "/profil", icon: UserRound, permission: "always", mobile: true, group: "manage" },

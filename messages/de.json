@@ -340,7 +340,8 @@
       "rank": "Diese Rolle darfst du nicht vergeben oder entziehen.",
       "exists": "Diese Zuständigkeit besteht bereits.",
       "lastAdmin": "Der letzte Company Admin kann nicht entfernt werden.",
-      "root": "Die oberste Ebene ist das Unternehmen selbst und lässt sich hier nicht ändern."
+      "root": "Die oberste Ebene ist das Unternehmen selbst und lässt sich hier nicht ändern.",
+      "canton": "Bitte wähle einen Kanton."
     },
     "assignees": {
       "title": "Zuständige",
@@ -359,7 +360,9 @@
       "assignHint": "Du vergibst nur Rollen unterhalb deiner eigenen. Neue Konten folgen mit dem Modul Mitarbeiter.",
       "assigned": "Rolle vergeben.",
       "revoked": "Rolle entzogen."
-    }
+    },
+    "canton": "Kanton",
+    "editLocationDetails": "Öffnungszeiten und Stammdaten"
   },
   "employees": {
     "description": "Mitarbeiter und Benutzerkonten deines Bereichs.",
@@ -544,6 +547,211 @@
       "submit": "Passwort ändern",
       "changed": "Dein Passwort wurde geändert.",
       "currentWrong": "Das bisherige Passwort stimmt nicht."
+    },
+    "myLocation": "Meine Filiale",
+    "nextDays": "Öffnungszeiten der nächsten 7 Tage"
+  },
+  "cantons": {
+    "AG": "Aargau",
+    "AI": "Appenzell Innerrhoden",
+    "AR": "Appenzell Ausserrhoden",
+    "BE": "Bern",
+    "BL": "Basel-Landschaft",
+    "BS": "Basel-Stadt",
+    "FR": "Freiburg",
+    "GE": "Genf",
+    "GL": "Glarus",
+    "GR": "Graubünden",
+    "JU": "Jura",
+    "LU": "Luzern",
+    "NE": "Neuenburg",
+    "NW": "Nidwalden",
+    "OW": "Obwalden",
+    "SG": "St. Gallen",
+    "SH": "Schaffhausen",
+    "SO": "Solothurn",
+    "SZ": "Schwyz",
+    "TG": "Thurgau",
+    "TI": "Tessin",
+    "UR": "Uri",
+    "VD": "Waadt",
+    "VS": "Wallis",
+    "ZG": "Zug",
+    "ZH": "Zürich"
+  },
+  "locations": {
+    "description": "Stammdaten, Öffnungszeiten, Ausnahmen und Feiertage deiner Filialen.",
+    "new": "Neuer Standort",
+    "newHint": "Neue Standorte legst du in der Organisation an der passenden Einheit an.",
+    "count": "{count, plural, one {# Standort} other {# Standorte}}",
+    "empty": "Keine Standorte gefunden.",
+    "backToList": "Zur Standortliste",
+    "openInOrganisation": "In der Organisation öffnen",
+    "inUnit": "Einheit: {unit}",
+    "closedWith": "Geschlossen · {label}",
+    "saveDetails": "Stammdaten speichern",
+    "columns": {
+      "code": "Kürzel",
+      "name": "Name",
+      "place": "Ort",
+      "unit": "Einheit",
+      "today": "Heute",
+      "status": "Status"
+    },
+    "filter": {
+      "search": "Name, Kürzel oder Ort",
+      "status": "Status",
+      "statusActive": "Aktive Standorte",
+      "statusInactive": "Deaktivierte Standorte",
+      "apply": "Suchen"
+    },
+    "sections": {
+      "details": "Stammdaten",
+      "hours": "Öffnungszeiten",
+      "exceptions": "Ausnahmen",
+      "holidays": "Feiertage"
+    },
+    "fields": {
+      "name": "Name",
+      "shortCode": "Kürzel",
+      "street": "Strasse",
+      "postalCode": "PLZ",
+      "city": "Ort",
+      "canton": "Kanton",
+      "cantonHint": "Bestimmt die vorgeschlagenen Feiertage.",
+      "leadMinutes": "Vorlaufzeit (Min.)",
+      "trailMinutes": "Nachlaufzeit (Min.)",
+      "leadHint": "So früh vor der Öffnung dürfen Schichten beginnen.",
+      "trailHint": "So spät nach der Schliessung dürfen Schichten enden."
+    },
+    "weekdays": {
+      "short": {
+        "1": "Mo",
+        "2": "Di",
+        "3": "Mi",
+        "4": "Do",
+        "5": "Fr",
+        "6": "Sa",
+        "7": "So"
+      },
+      "long": {
+        "1": "Montag",
+        "2": "Dienstag",
+        "3": "Mittwoch",
+        "4": "Donnerstag",
+        "5": "Freitag",
+        "6": "Samstag",
+        "7": "Sonntag"
+      }
+    },
+    "preview": {
+      "title": "Nächste 14 Tage",
+      "description": "So sieht die Planung die Filiale: reguläre Zeiten, Ausnahmen und Feiertage zusammen.",
+      "closed": "Geschlossen",
+      "noHours": "Keine Zeiten erfasst"
+    },
+    "hours": {
+      "description": "Neue Zeiten gelten ab einem Datum. Nur der jüngste Satz lässt sich korrigieren.",
+      "none": "Noch keine Öffnungszeiten erfasst.",
+      "since": "Ab {from}",
+      "range": "{from} bis {until}",
+      "current": "Aktuell",
+      "planned": "Geplant",
+      "locked": "Gesperrt",
+      "lockedHint": "Ältere Öffnungszeiten bleiben als Historie erhalten.",
+      "edit": "Öffnungszeiten korrigieren",
+      "add": "Neue Öffnungszeiten ab Datum",
+      "addHint": "Z. B. Winterzeiten. Die bisherigen Zeiten gelten bis zum Vortag.",
+      "save": "Speichern",
+      "validFrom": "Gültig ab",
+      "closed": "Geschlossen",
+      "copyMonday": "Montag auf Mo–Fr übernehmen",
+      "addSpan": "Zeitspanne",
+      "addFirstSpan": "Öffnen",
+      "removeSpan": "Zeitspanne entfernen",
+      "from": "Von",
+      "to": "Bis",
+      "fromOf": "{day} von",
+      "toOf": "{day} bis",
+      "delete": "Öffnungszeiten löschen",
+      "deleteConfirm": "Diese Öffnungszeiten löschen?",
+      "saved": "Öffnungszeiten gespeichert.",
+      "deleted": "Öffnungszeiten gelöscht."
+    },
+    "exceptions": {
+      "description": "Geschlossene Tage oder abweichende Zeiten, z. B. Inventur oder Sonntagsverkauf. Sie gehen den regulären Zeiten vor.",
+      "none": "Keine kommenden Ausnahmen.",
+      "past": "{count, plural, one {# vergangene Ausnahme} other {# vergangene Ausnahmen}}",
+      "add": "Ausnahme erfassen",
+      "addHint": "Für einen Tag oder einen Zeitraum (höchstens ein Jahr).",
+      "edit": "Ausnahme bearbeiten",
+      "editOf": "{label} bearbeiten",
+      "deleteOf": "{label} löschen",
+      "deleteConfirm": "Ausnahme „{label}“ löschen?",
+      "save": "Speichern",
+      "label": "Bezeichnung",
+      "labelHint": "Erscheint im Plan, z. B. „Inventur“.",
+      "dateFrom": "Datum",
+      "dateTo": "Bis (optional)",
+      "dateToHint": "Leer lassen für einen einzelnen Tag.",
+      "kind": "Art",
+      "kinds": {
+        "closed": "Geschlossen",
+        "hours": "Abweichende Zeiten"
+      },
+      "hours": "Zeiten",
+      "isHoliday": "Lokaler Feiertag",
+      "isHolidayHint": "Z. B. Sechseläuten-Nachmittag. Wird als Feiertag markiert.",
+      "holidayBadge": "Feiertag",
+      "created": "Ausnahme erfasst.",
+      "deleted": "Ausnahme gelöscht."
+    },
+    "holidays": {
+      "intro": "Feiertage im Kanton {canton}. Sie gelten automatisch als geschlossen.",
+      "yearNav": "Jahr wählen",
+      "prevYear": "Vorheriges Jahr",
+      "nextYear": "Nächstes Jahr",
+      "autoClosed": "Geschlossen · automatisch",
+      "openHours": "Geöffnet {hours}",
+      "regular": "Reguläre Zeiten",
+      "coveredBy": "Ausnahme: {label}",
+      "editOf": "{name} ändern",
+      "editTitle": "{name}, {date}",
+      "editHint": "Gilt nur für dieses Datum. Im nächsten Jahr ist der Feiertag wieder geschlossen.",
+      "choice": "Was gilt an diesem Tag?",
+      "choices": {
+        "closed": "Geschlossen",
+        "hours": "Geöffnet mit abweichenden Zeiten",
+        "regular": "Reguläre Öffnungszeiten"
+      },
+      "choiceHints": {
+        "closed": "Standard für Feiertage.",
+        "hours": "Z. B. verkürzt von 10 bis 16 Uhr.",
+        "regular": "Der Feiertag gilt an dieser Filiale nicht."
+      },
+      "save": "Speichern",
+      "saved": "Feiertag gespeichert.",
+      "suggestionHint": "Die Liste ist ein Vorschlag und kann je nach Gemeinde abweichen. Lokale Feiertage erfasst du als Ausnahme."
+    },
+    "errors": {
+      "forbidden": "Dafür fehlt dir die Berechtigung.",
+      "readOnly": "Im Support-Zugriff kannst du nichts ändern.",
+      "invalid": "Bitte prüfe die Eingaben.",
+      "canton": "Bitte wähle einen Kanton.",
+      "postalCode": "Die PLZ hat vier Ziffern.",
+      "minutes": "Vor- und Nachlaufzeit: 0 bis 240 Minuten.",
+      "setLocked": "Ältere Öffnungszeiten sind gesperrt. Erfasse neue Zeiten ab einem Datum.",
+      "setNotLatest": "Neue Öffnungszeiten müssen nach den letzten beginnen.",
+      "spansInvalid": "Bitte prüfe die Zeiten.",
+      "spanOrder": "Eine Zeitspanne endet vor ihrem Beginn.",
+      "spanGrid": "Zeiten bitte im 5-Minuten-Raster (z. B. 09:05).",
+      "spanOverlap": "Zeitspannen eines Tages dürfen sich nicht überschneiden.",
+      "spansTooMany": "Höchstens drei Zeitspannen pro Tag.",
+      "spansRequired": "Bitte gib mindestens eine Zeitspanne an.",
+      "dateOrder": "Das Enddatum liegt vor dem Startdatum.",
+      "range": "Ein Zeitraum darf höchstens ein Jahr umfassen.",
+      "overlap": "An diesen Tagen besteht bereits eine Ausnahme.",
+      "noHoliday": "An diesem Tag ist kein Feiertag."
     }
   }
 }

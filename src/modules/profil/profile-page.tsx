@@ -7,6 +7,9 @@ import { formatDate } from "@/lib/format";
 import { createClient } from "@/lib/supabase/server";
 import { currentTerm, weeklyTarget, type EmploymentKind } from "@/modules/mitarbeiter/people";
 import { todayZurich } from "@/modules/mitarbeiter/queries";
+import { DaysPreview } from "@/modules/standorte/days-preview";
+import { addDays } from "@/modules/standorte/hours";
+import { dayNamesFrom, loadLocationDays } from "@/modules/standorte/queries";
 import { ChangePasswordForm } from "./change-password-form";
 
 function Row({ label, value, testId }: { label: string; value: React.ReactNode; testId?: string }) {
@@ -30,7 +33,7 @@ export async function ProfilePage() {
   const [{ data: employee }, labels, { data: company }] = await Promise.all([
     db
       .from("employees")
-      .select("id, first_name, last_name, personnel_number, email, phone, entry_date, exit_date, location_id, org_unit_id, locations(name, short_code), org_units(name), employment_terms(id, valid_from, kind, pensum_pct, min_hours_month, max_hours_month)")
+      .select("id, first_name, last_name, personnel_number, email, phone, entry_date, exit_date, location_id, org_unit_id, locations(name, short_code, street, postal_code, city), org_units(name), employment_terms(id, valid_from, kind, pensum_pct, min_hours_month, max_hours_month)")
       .eq("profile_id", user.id)
       .maybeSingle(),
     getRoleLabels(ctx.companyId),
@@ -57,6 +60,12 @@ export async function ProfilePage() {
       ? t("employees.poolAt", { name: employee.org_units.name })
       : "–";
   const weeklyHours = Number(company?.weekly_hours ?? 42);
+  // Meine Filiale: Adresse und Öffnungszeiten der nächsten 7 Tage (nur mit Hauptstandort)
+  const today = todayZurich();
+  const myDays = employee?.location_id ? await loadLocationDays(db, employee.location_id, today, addDays(today, 6)) : [];
+  const address = employee?.locations
+    ? [employee.locations.street, [employee.locations.postal_code, employee.locations.city].filter(Boolean).join(" ")].filter(Boolean).join(", ")
+    : "";
   const roles = [...new Set(ctx.assignments.map((a) => a.role))].map((r: Role) => labels[r] ?? t(`roles.${r}`));
 
   return (
@@ -97,6 +106,15 @@ export async function ProfilePage() {
           </dl>
           <p className="mt-4 text-xs text-ink-muted">{t("profile.changeHint")}</p>
         </section>
+        {employee?.locations ? (
+          <section className="rounded-lg border border-line bg-surface-raised p-5 shadow-raised" data-testid="my-location">
+            <h2 className="text-base font-semibold text-ink">{t("profile.myLocation")}</h2>
+            <p className="mt-1 text-sm text-ink">{anchorLabel}</p>
+            {address ? <p className="text-sm text-ink-muted">{address}</p> : null}
+            <h3 className="mt-4 mb-2 text-sm font-medium text-ink">{t("profile.nextDays")}</h3>
+            <DaysPreview days={myDays} dayNames={dayNamesFrom(t)} today={today} />
+          </section>
+        ) : null}
         {ctx.readOnly ? null : (
           <section className="rounded-lg border border-line bg-surface-raised p-5 shadow-raised">
             <h2 className="text-base font-semibold text-ink">{t("profile.password.title")}</h2>

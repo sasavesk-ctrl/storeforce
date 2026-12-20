@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Field } from "@/components/field";
 import { NativeSelect } from "@/components/native-select";
 import type { NodeKind } from "@/lib/auth/roles";
+import { CANTONS } from "@/modules/standorte/cantons";
 import { createLocation, createUnit, moveNode, setNodeActive, updateLocation, updateUnit } from "./actions";
 import { FormDialog } from "@/components/form-dialog";
 
@@ -30,8 +31,9 @@ function LevelTypeSelect({ levelTypes, value }: { levelTypes: { id: string; name
   );
 }
 
-function LocationFields({ name, code }: { name?: string; code?: string | null }) {
+function LocationFields({ name, code, withCanton }: { name?: string; code?: string | null; withCanton?: boolean }) {
   const t = useTranslations("organisation");
+  const tc = useTranslations("cantons");
   return (
     <>
       <Field label={t("locationName")} htmlFor="name" required>
@@ -40,6 +42,20 @@ function LocationFields({ name, code }: { name?: string; code?: string | null })
       <Field label={t("shortCode")} htmlFor="code" required hint={t("shortCodeHint")}>
         <Input id="code" name="code" required maxLength={16} pattern="[A-Za-z0-9][A-Za-z0-9\-]{0,15}" defaultValue={code ?? ""} className="h-10 uppercase" />
       </Field>
+      {withCanton ? (
+        <Field label={t("canton")} htmlFor="canton" required>
+          <NativeSelect id="canton" name="canton" required defaultValue="">
+            <option value="" disabled>
+              –
+            </option>
+            {CANTONS.map((c) => (
+              <option key={c} value={c}>
+                {tc(c)}
+              </option>
+            ))}
+          </NativeSelect>
+        </Field>
+      ) : null}
     </>
   );
 }
@@ -95,7 +111,7 @@ export function NodeActions({
       {canAddLocation && node.active ? (
         <FormDialog trigger={<><Store />{t("newLocation")}</>} title={t("newLocationTitle", { parent: node.name })} submit={t("create")} action={createLocation}>
           <input type="hidden" name="unit" value={node.id} />
-          <LocationFields />
+          <LocationFields withCanton />
         </FormDialog>
       ) : null}
       {canManage && !isRoot ? (

@@ -4,7 +4,7 @@ import { ChevronRight, Network, Store } from "lucide-react";
 import { PageHeader } from "@/components/layout/page-header";
 import { StatusBadge } from "@/components/status-badge";
 import { getRoleLabels, requireModule } from "@/lib/auth/session";
-import { assignableRoles, can, isWithin, nodeLabel, type Role } from "@/lib/auth/roles";
+import { assignableRoles, can, canSeeModule, isWithin, nodeLabel, type Role } from "@/lib/auth/roles";
 import { createClient } from "@/lib/supabase/server";
 import { scopeOptions, selectedScope } from "@/modules/scope/scope";
 import { Assignees, type AssigneeRow } from "./assignees";
@@ -158,10 +158,15 @@ export async function OrganisationPage({ searchParams }: { searchParams: Promise
                 <h2 className="mt-1 text-lg font-semibold text-ink" data-testid="node-title">
                   {selected.name}
                 </h2>
-                <div className="mt-2">
+                <div className="mt-2 flex flex-wrap items-center gap-3">
                   <StatusBadge tone={selected.active ? "success" : "neutral"}>
                     {selected.active ? t("organisation.active") : t("organisation.inactive")}
                   </StatusBadge>
+                  {selected.kind === "location" && canSeeModule("location.view", ctx.assignments, ctx.readOnly) ? (
+                    <Link href={`/standorte/${selected.id}`} className="text-sm font-medium text-brand hover:underline" data-testid="location-details-link">
+                      {t("organisation.editLocationDetails")}
+                    </Link>
+                  ) : null}
                 </div>
               </div>
               <NodeActions

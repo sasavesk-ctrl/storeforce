@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
+import { CANTONS } from "@/modules/standorte/cantons";
 import { requireCompanyContext } from "@/lib/auth/session";
 import { ROLES } from "@/lib/auth/roles";
 import { createClient } from "@/lib/supabase/server";
@@ -30,6 +31,7 @@ const HINTS: Record<string, string> = {
   cycle: "organisation.errors.cycle",
   parent_inactive: "organisation.errors.parentInactive",
   code_taken: "organisation.errors.codeTaken",
+  canton: "organisation.errors.canton",
   wrong_node: "organisation.errors.wrongNode",
   rank: "organisation.errors.rank",
   exists: "organisation.errors.exists",
@@ -84,11 +86,14 @@ export async function updateUnit(_prev: OrgFormState, formData: FormData): Promi
 
 export async function createLocation(_prev: OrgFormState, formData: FormData): Promise<OrgFormState> {
   const parsed = z
-    .object({ unit: id, name, code: shortCode })
-    .safeParse({ unit: formData.get("unit"), name: formData.get("name"), code: formData.get("code") });
-  if (!parsed.success) return invalid;
-  const { unit, name: n, code } = parsed.data;
-  return run((db) => db.rpc("create_location", { p_unit: unit, p_name: n, p_short_code: code }), "organisation.locationCreated");
+    .object({ unit: id, name, code: shortCode, canton: z.enum(CANTONS) })
+    .safeParse({ unit: formData.get("unit"), name: formData.get("name"), code: formData.get("code"), canton: formData.get("canton") });
+  if (!parsed.success) return parsed.error.issues.some((i) => i.path[0] === "canton") ? { error: "organisation.errors.canton" } : invalid;
+  const { unit, name: n, code, canton } = parsed.data;
+  return run(
+    (db) => db.rpc("create_location", { p_unit: unit, p_name: n, p_short_code: code, p_canton: canton }),
+    "organisation.locationCreated",
+  );
 }
 
 export async function updateLocation(_prev: OrgFormState, formData: FormData): Promise<OrgFormState> {
