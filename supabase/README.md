@@ -19,7 +19,14 @@ Diese Konten gibt es nur in der lokalen Datenbank. Sie werden mit `seed.sql` erz
 | Regionaler Verkaufsleiter (Region Ost) | region-ost@muster-retail.test | Region-Demo-2026 |
 | Shopleiter (Zürich Bahnhofstrasse + Oerlikon) | shopleiter@muster-retail.test | Shop-Demo-2026 |
 | Shop-Mitarbeiterin (Zürich Bahnhofstrasse) | mitarbeiter@muster-retail.test | Team-Demo-2026 |
-| Konto ohne Rolle (zum Vergeben) | neu@muster-retail.test | Neu-Demo-2026 |
+| Pool-Mitarbeiter Region Ost, ohne Rolle (zum Vergeben) | neu@muster-retail.test | Neu-Demo-2026 |
+| Ausgetreten am 30.11.2026 (Login gesperrt) | ausgetreten@muster-retail.test | Weg-Demo-2026 |
+
+Ausserdem gibt es `reset@muster-retail.test` (Pool-Mitarbeiterin Region Mitte, ohne Rolle) für den
+Test „Passwort vergessen“; ihr Passwort wird von den Tests geändert.
+
+Dazu kommen 80 Mitarbeiter ohne Konto (5 pro Filiale, einige im Pool), teils im Stundenlohn und
+teils mit einer Pensumänderung per 01.03.2026.
 
 Die Domain `.test` ist reserviert und kann keine echten E-Mails empfangen. Mails erscheinen im
 Testpostfach.

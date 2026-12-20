@@ -10,7 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Field } from "@/components/field";
 import { FormMessage } from "@/components/form-message";
 import { SubmitButton } from "@/components/submit-button";
-import { grantSupport, removeLogo, revokeSupport, updateCompanyName, uploadLogo } from "./actions";
+import { grantSupport, removeLogo, revokeSupport, saveWeeklyHours, updateCompanyName, uploadLogo } from "./actions";
 
 export function CompanyNameForm({ name, readOnly }: { name: string; readOnly: boolean }) {
   const t = useTranslations();
@@ -21,6 +21,22 @@ export function CompanyNameForm({ name, readOnly }: { name: string; readOnly: bo
       <Field label={t("administration.company.name")} htmlFor="companyName">
         <div className="flex gap-2">
           <Input id="companyName" name="name" defaultValue={name} required maxLength={200} disabled={readOnly} className="h-10" />
+          {readOnly ? null : <SubmitButton variant="outline">{t("platform.detail.save")}</SubmitButton>}
+        </div>
+      </Field>
+    </form>
+  );
+}
+
+export function WeeklyHoursForm({ hours, readOnly }: { hours: number; readOnly: boolean }) {
+  const t = useTranslations();
+  const [state, action] = useActionState(saveWeeklyHours, undefined);
+  return (
+    <form action={action} className="grid gap-3" data-testid="weekly-hours">
+      <FormMessage error={state?.error} success={state?.success} />
+      <Field label={t("administration.weeklyHours.label")} htmlFor="weeklyHours" hint={t("administration.weeklyHours.hint")}>
+        <div className="flex gap-2">
+          <Input id="weeklyHours" name="hours" inputMode="decimal" defaultValue={String(hours)} required disabled={readOnly} className="h-10 w-28" />
           {readOnly ? null : <SubmitButton variant="outline">{t("platform.detail.save")}</SubmitButton>}
         </div>
       </Field>

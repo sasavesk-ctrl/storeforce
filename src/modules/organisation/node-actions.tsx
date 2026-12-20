@@ -10,7 +10,7 @@ import { Field } from "@/components/field";
 import { NativeSelect } from "@/components/native-select";
 import type { NodeKind } from "@/lib/auth/roles";
 import { createLocation, createUnit, moveNode, setNodeActive, updateLocation, updateUnit } from "./actions";
-import { FormDialog } from "./form-dialog";
+import { FormDialog } from "@/components/form-dialog";
 
 type Node = { id: string; kind: NodeKind; name: string; active: boolean; levelTypeId: string | null; shortCode: string | null };
 

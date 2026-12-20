@@ -88,7 +88,8 @@ test("Regionalleiter liest seinen Ast und vergibt die Rolle Shopleiter", async (
   const panel = page.getByTestId("assignees");
   await expect(panel.getByText("Rolf Region", { exact: true })).toBeVisible(); // von oben zuständig
   const role = panel.getByLabel("Rolle");
-  await expect(role.locator("option")).toHaveText(["Rolle wählen", "Shopleiter", "Shop-Mitarbeiter"]);
+  // Shop-Mitarbeiter kommt nur automatisch aus der Verankerung (E66)
+  await expect(role.locator("option")).toHaveText(["Shopleiter"]); // einzige Wahl ist vorausgewählt
   await panel.getByLabel("Person").selectOption({ label: "Nico Neu · neu@muster-retail.test" });
   await role.selectOption({ label: "Shopleiter" });
   await panel.getByRole("button", { name: "Vergeben" }).click();

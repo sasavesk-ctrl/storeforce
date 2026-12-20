@@ -7,9 +7,8 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { FormMessage } from "@/components/form-message";
 import { SubmitButton } from "@/components/submit-button";
-import type { OrgFormState } from "./actions";
-
-type Action = (prev: OrgFormState, formData: FormData) => Promise<OrgFormState>;
+export type DialogFormState = { error?: string; success?: string } | undefined;
+type Action = (prev: DialogFormState, formData: FormData) => Promise<DialogFormState>;
 
 /** Dialog mit Formular: schliesst nach Erfolg und meldet es per Hinweis. */
 export function FormDialog({
@@ -20,6 +19,8 @@ export function FormDialog({
   action,
   children,
   variant = "outline",
+  size = "lg",
+  wide,
 }: {
   trigger: React.ReactNode;
   title: string;
@@ -28,6 +29,8 @@ export function FormDialog({
   action: Action;
   children: React.ReactNode;
   variant?: React.ComponentProps<typeof Button>["variant"];
+  size?: React.ComponentProps<typeof Button>["size"];
+  wide?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const [formKey, setFormKey] = useState(0);
@@ -39,8 +42,8 @@ export function FormDialog({
         if (!next) setFormKey((k) => k + 1);
       }}
     >
-      <DialogTrigger render={<Button variant={variant} size="lg" />}>{trigger}</DialogTrigger>
-      <DialogContent className="sm:max-w-lg">
+      <DialogTrigger render={<Button variant={variant} size={size} />}>{trigger}</DialogTrigger>
+      <DialogContent className={wide ? "sm:max-w-2xl" : "sm:max-w-lg"}>
         <DialogForm key={formKey} title={title} description={description} submit={submit} action={action} onDone={() => setOpen(false)}>
           {children}
         </DialogForm>

@@ -27,6 +27,24 @@ export async function updateCompanyName(_prev: AdminFormState, formData: FormDat
   return { success: "common.saved" };
 }
 
+/** Sollarbeitszeit pro Woche für 100 % (Block 3), Grundlage der Sollzeit pro Mitarbeiter */
+export async function saveWeeklyHours(_prev: AdminFormState, formData: FormData): Promise<AdminFormState> {
+  await requireCompanyAdmin();
+  const parsed = z
+    .string()
+    .trim()
+    .transform((v) => Number(v.replace(",", ".")))
+    .pipe(z.number().min(1).max(60).multipleOf(0.1))
+    .safeParse(formData.get("hours"));
+  if (!parsed.success) return { error: "administration.weeklyHours.invalid" };
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("set_weekly_hours", { p_hours: parsed.data });
+  if (error) return { error: error.code === "42501" ? "employees.errors.forbidden" : "common.unexpectedError" };
+  revalidatePath("/administration");
+  revalidatePath("/mitarbeiter", "layout");
+  return { success: "common.saved" };
+}
+
 export async function uploadLogo(_prev: AdminFormState, formData: FormData): Promise<AdminFormState> {
   const user = await requireCompanyAdmin();
   const file = formData.get("logo");

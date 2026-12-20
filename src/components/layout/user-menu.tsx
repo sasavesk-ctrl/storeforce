@@ -1,6 +1,7 @@
 "use client";
 
 import { useTransition } from "react";
+import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { LogOut, UserRound } from "lucide-react";
 import {
@@ -62,10 +63,12 @@ export function UserMenu({ user }: { user: UserSummary }) {
           </DropdownMenuLabel>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
-        <DropdownMenuItem disabled>
-          <UserRound />
-          {t("nav.profile")}
-        </DropdownMenuItem>
+        {user.isPlatformAdmin ? null : (
+          <DropdownMenuItem render={<Link href="/profil" />}>
+            <UserRound />
+            {t("nav.profile")}
+          </DropdownMenuItem>
+        )}
         <DropdownMenuItem disabled={pending} onClick={() => startTransition(() => signOut())}>
           <LogOut />
           {t("nav.signOut")}

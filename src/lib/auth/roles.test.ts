@@ -50,7 +50,8 @@ describe("Rechte", () => {
 describe("Rollen vergeben", () => {
   it("nur unterhalb der eigenen Rolle und passend zur Knotenart", () => {
     const rvl = [a("regional_manager", ost)];
-    expect(assignableRoles(rvl, bhf, "location")).toEqual(["shop_manager", "shop_employee"]);
+    // Shop-Mitarbeiter kommt nur automatisch aus der Verankerung (E66)
+    expect(assignableRoles(rvl, bhf, "location")).toEqual(["shop_manager"]);
     expect(assignableRoles(rvl, zh, "unit")).toEqual([]);
     expect(assignableRoles(rvl, bern, "location")).toEqual([]);
   });

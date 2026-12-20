@@ -53,7 +53,7 @@ set local role authenticated;
 select pg_temp.als('000000000006');
 select results_eq('select count(*)::int from public.locations', array[2], 'Shopleiter sieht nur seine 2 Filialen');
 select results_eq('select count(*)::int from public.org_units', array[3], 'Shopleiter sieht den Pfad: Team Zürich, Region Ost, Wurzel');
-select throws_ok($$select public.assign_role('00000000-0000-4000-b000-000000000008', 'shop_employee', null, '00000000-0000-4000-d000-000000000001')$$,
+select throws_ok($$select public.assign_role('00000000-0000-4000-b000-000000000008', 'shop_manager', null, '00000000-0000-4000-d000-000000000001')$$,
   '42501', null, 'Shopleiter vergibt keine Rollen');
 select throws_ok($$select public.set_location_active('00000000-0000-4000-d000-000000000001', false)$$, '42501', null,
   'Shopleiter deaktiviert seinen Standort nicht');
