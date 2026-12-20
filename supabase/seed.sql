@@ -63,22 +63,22 @@ insert into public.org_units (id, company_id, parent_id, level_type_id, name, pa
   ('00000000-0000-4000-c000-000000000031', '00000000-0000-4000-a000-000000000001', '00000000-0000-4000-c000-000000000003', '00000000-0000-4000-e000-000000000002', 'Team Romandie', 'x');
 
 -- 15 Standorte (frei erfunden)
-insert into public.locations (id, company_id, org_unit_id, name, short_code) values
-  ('00000000-0000-4000-d000-000000000001', '00000000-0000-4000-a000-000000000001', '00000000-0000-4000-c000-000000000011', 'Zürich Bahnhofstrasse', 'ZH-BHF'),
-  ('00000000-0000-4000-d000-000000000002', '00000000-0000-4000-a000-000000000001', '00000000-0000-4000-c000-000000000011', 'Zürich Oerlikon', 'ZH-OER'),
-  ('00000000-0000-4000-d000-000000000003', '00000000-0000-4000-a000-000000000001', '00000000-0000-4000-c000-000000000011', 'Zürich Altstetten', 'ZH-ALT'),
-  ('00000000-0000-4000-d000-000000000004', '00000000-0000-4000-a000-000000000001', '00000000-0000-4000-c000-000000000012', 'St. Gallen Marktplatz', 'SG-MKT'),
-  ('00000000-0000-4000-d000-000000000005', '00000000-0000-4000-a000-000000000001', '00000000-0000-4000-c000-000000000012', 'Frauenfeld', 'TG-FRF'),
-  ('00000000-0000-4000-d000-000000000006', '00000000-0000-4000-a000-000000000001', '00000000-0000-4000-c000-000000000001', 'Winterthur Stadt', 'WI-STA'),
-  ('00000000-0000-4000-d000-000000000007', '00000000-0000-4000-a000-000000000001', '00000000-0000-4000-c000-000000000021', 'Bern Bahnhof', 'BE-BHF'),
-  ('00000000-0000-4000-d000-000000000008', '00000000-0000-4000-a000-000000000001', '00000000-0000-4000-c000-000000000021', 'Bern Westside', 'BE-WES'),
-  ('00000000-0000-4000-d000-000000000009', '00000000-0000-4000-a000-000000000001', '00000000-0000-4000-c000-000000000021', 'Biel Zentrum', 'BI-ZEN'),
-  ('00000000-0000-4000-d000-000000000010', '00000000-0000-4000-a000-000000000001', '00000000-0000-4000-c000-000000000022', 'Luzern Schwanenplatz', 'LU-SCH'),
-  ('00000000-0000-4000-d000-000000000011', '00000000-0000-4000-a000-000000000001', '00000000-0000-4000-c000-000000000022', 'Zug Metalli', 'ZG-MET'),
-  ('00000000-0000-4000-d000-000000000012', '00000000-0000-4000-a000-000000000001', '00000000-0000-4000-c000-000000000031', 'Lausanne Flon', 'LS-FLO'),
-  ('00000000-0000-4000-d000-000000000013', '00000000-0000-4000-a000-000000000001', '00000000-0000-4000-c000-000000000031', 'Genève Rive', 'GE-RIV'),
-  ('00000000-0000-4000-d000-000000000014', '00000000-0000-4000-a000-000000000001', '00000000-0000-4000-c000-000000000031', 'Fribourg Pérolles', 'FR-PER'),
-  ('00000000-0000-4000-d000-000000000015', '00000000-0000-4000-a000-000000000001', '00000000-0000-4000-c000-000000000031', 'Neuchâtel Centre', 'NE-CEN');
+insert into public.locations (id, company_id, org_unit_id, name, short_code, canton, street, postal_code, city) values
+  ('00000000-0000-4000-d000-000000000001', '00000000-0000-4000-a000-000000000001', '00000000-0000-4000-c000-000000000011', 'Zürich Bahnhofstrasse', 'ZH-BHF', 'ZH', 'Bahnhofstrasse 41', '8001', 'Zürich'),
+  ('00000000-0000-4000-d000-000000000002', '00000000-0000-4000-a000-000000000001', '00000000-0000-4000-c000-000000000011', 'Zürich Oerlikon', 'ZH-OER', 'ZH', 'Schaffhauserstrasse 355', '8050', 'Zürich'),
+  ('00000000-0000-4000-d000-000000000003', '00000000-0000-4000-a000-000000000001', '00000000-0000-4000-c000-000000000011', 'Zürich Altstetten', 'ZH-ALT', 'ZH', 'Badenerstrasse 571', '8048', 'Zürich'),
+  ('00000000-0000-4000-d000-000000000004', '00000000-0000-4000-a000-000000000001', '00000000-0000-4000-c000-000000000012', 'St. Gallen Marktplatz', 'SG-MKT', 'SG', 'Marktplatz 12', '9000', 'St. Gallen'),
+  ('00000000-0000-4000-d000-000000000005', '00000000-0000-4000-a000-000000000001', '00000000-0000-4000-c000-000000000012', 'Frauenfeld', 'TG-FRF', 'TG', 'Zürcherstrasse 180', '8500', 'Frauenfeld'),
+  ('00000000-0000-4000-d000-000000000006', '00000000-0000-4000-a000-000000000001', '00000000-0000-4000-c000-000000000001', 'Winterthur Stadt', 'WI-STA', 'ZH', 'Marktgasse 30', '8400', 'Winterthur'),
+  ('00000000-0000-4000-d000-000000000007', '00000000-0000-4000-a000-000000000001', '00000000-0000-4000-c000-000000000021', 'Bern Bahnhof', 'BE-BHF', 'BE', 'Bahnhofplatz 10', '3011', 'Bern'),
+  ('00000000-0000-4000-d000-000000000008', '00000000-0000-4000-a000-000000000001', '00000000-0000-4000-c000-000000000021', 'Bern Westside', 'BE-WES', 'BE', 'Riedbachstrasse 100', '3027', 'Bern'),
+  ('00000000-0000-4000-d000-000000000009', '00000000-0000-4000-a000-000000000001', '00000000-0000-4000-c000-000000000021', 'Biel Zentrum', 'BI-ZEN', 'BE', 'Nidaugasse 50', '2502', 'Biel/Bienne'),
+  ('00000000-0000-4000-d000-000000000010', '00000000-0000-4000-a000-000000000001', '00000000-0000-4000-c000-000000000022', 'Luzern Schwanenplatz', 'LU-SCH', 'LU', 'Schwanenplatz 5', '6004', 'Luzern'),
+  ('00000000-0000-4000-d000-000000000011', '00000000-0000-4000-a000-000000000001', '00000000-0000-4000-c000-000000000022', 'Zug Metalli', 'ZG-MET', 'ZG', 'Industriestrasse 15', '6300', 'Zug'),
+  ('00000000-0000-4000-d000-000000000012', '00000000-0000-4000-a000-000000000001', '00000000-0000-4000-c000-000000000031', 'Lausanne Flon', 'LS-FLO', 'VD', 'Place de l''Europe 8', '1003', 'Lausanne'),
+  ('00000000-0000-4000-d000-000000000013', '00000000-0000-4000-a000-000000000001', '00000000-0000-4000-c000-000000000031', 'Genève Rive', 'GE-RIV', 'GE', 'Rue de Rive 20', '1204', 'Genève'),
+  ('00000000-0000-4000-d000-000000000014', '00000000-0000-4000-a000-000000000001', '00000000-0000-4000-c000-000000000031', 'Fribourg Pérolles', 'FR-PER', 'FR', 'Boulevard de Pérolles 25', '1700', 'Fribourg'),
+  ('00000000-0000-4000-d000-000000000015', '00000000-0000-4000-a000-000000000001', '00000000-0000-4000-c000-000000000031', 'Neuchâtel Centre', 'NE-CEN', 'NE', 'Rue du Seyon 10', '2000', 'Neuchâtel');
 
 -- Demo-Konten pro Rolle -------------------------------------------------------------
 select pg_temp.seed_user('00000000-0000-4000-b000-000000000004', 'verkaufsleiter@muster-retail.test', 'Verkauf-Demo-2026', 'Vera Verkauf');
@@ -178,3 +178,53 @@ insert into public.employment_terms (company_id, employee_id, valid_from, kind, 
   ('00000000-0000-4000-a000-000000000001', '00000000-0000-4000-f000-000000000905', '2020-05-01', 'salaried', 100, null);
 insert into public.employment_terms (company_id, employee_id, valid_from, kind, max_hours_month) values
   ('00000000-0000-4000-a000-000000000001', '00000000-0000-4000-f000-000000000903', '2026-11-01', 'hourly', 60);
+
+-- Standorte (Etappe 4, frei erfunden) ---------------------------------------------------
+-- Öffnungszeiten: Wochentag → Zeitspannen; fehlender Tag = geschlossen
+create function pg_temp.seed_hours(p_location uuid, p_from date, p_week jsonb) returns void language plpgsql as $$
+declare
+  v_set uuid;
+  v_day integer;
+begin
+  insert into public.opening_hour_sets (company_id, location_id, valid_from)
+  values ('00000000-0000-4000-a000-000000000001', p_location, p_from) returning id into v_set;
+  for v_day in 1..7 loop
+    insert into public.opening_hours (company_id, set_id, weekday, starts, ends)
+    select '00000000-0000-4000-a000-000000000001', v_set, v_day, (x ->> 0)::time, (x ->> 1)::time
+    from jsonb_array_elements(coalesce(p_week -> v_day::text, '[]'::jsonb)) x;
+  end loop;
+end $$;
+
+-- Standard: Mo–Fr 09:00–19:00, Sa 09:00–17:00
+select pg_temp.seed_hours(l.id, '2026-01-01',
+  '{"1":[["09:00","19:00"]],"2":[["09:00","19:00"]],"3":[["09:00","19:00"]],"4":[["09:00","19:00"]],"5":[["09:00","19:00"]],"6":[["09:00","17:00"]]}')
+from public.locations l
+where l.short_code not in ('ZH-BHF', 'BE-BHF', 'TG-FRF');
+
+-- Bahnhof-Filialen zusätzlich sonntags
+select pg_temp.seed_hours(l.id, '2026-01-01',
+  '{"1":[["08:00","20:00"]],"2":[["08:00","20:00"]],"3":[["08:00","20:00"]],"4":[["08:00","20:00"]],"5":[["08:00","20:00"]],"6":[["08:00","18:00"]],"7":[["10:00","18:00"]]}')
+from public.locations l
+where l.short_code in ('ZH-BHF', 'BE-BHF');
+
+-- Frauenfeld: Mittagspause, Mittwochnachmittag geschlossen
+select pg_temp.seed_hours('00000000-0000-4000-d000-000000000005', '2026-01-01',
+  '{"1":[["09:00","12:00"],["13:30","18:30"]],"2":[["09:00","12:00"],["13:30","18:30"]],"3":[["09:00","12:00"]],"4":[["09:00","12:00"],["13:30","18:30"]],"5":[["09:00","12:00"],["13:30","18:30"]],"6":[["09:00","16:00"]]}');
+
+-- Luzern Schwanenplatz: Winterzeiten ab 1.11.2026 (Historie)
+select pg_temp.seed_hours('00000000-0000-4000-d000-000000000010', '2026-11-01',
+  '{"1":[["09:30","18:30"]],"2":[["09:30","18:30"]],"3":[["09:30","18:30"]],"4":[["09:30","18:30"]],"5":[["09:30","18:30"]],"6":[["09:00","16:00"]]}');
+
+-- Ausnahmen
+insert into public.location_exceptions (company_id, location_id, date_from, date_to, kind, label) values
+  ('00000000-0000-4000-a000-000000000001', '00000000-0000-4000-d000-000000000002', '2027-01-04', '2027-01-04', 'closed', 'Inventur');
+insert into public.location_exceptions (id, company_id, location_id, date_from, date_to, kind, label) values
+  ('00000000-0000-4000-9000-000000000001', '00000000-0000-4000-a000-000000000001', '00000000-0000-4000-d000-000000000008', '2026-12-20', '2026-12-20', 'hours', 'Sonntagsverkauf');
+insert into public.location_exception_hours (company_id, exception_id, starts, ends) values
+  ('00000000-0000-4000-a000-000000000001', '00000000-0000-4000-9000-000000000001', '11:00', '17:00');
+
+-- Feiertagswahl: Zürich Bahnhofstrasse ist am Stephanstag verkürzt geöffnet
+insert into public.location_exceptions (id, company_id, location_id, date_from, date_to, kind, label, is_holiday, holiday_key) values
+  ('00000000-0000-4000-9000-000000000002', '00000000-0000-4000-a000-000000000001', '00000000-0000-4000-d000-000000000001', '2026-12-26', '2026-12-26', 'hours', 'Stephanstag', true, 'stephanstag');
+insert into public.location_exception_hours (company_id, exception_id, starts, ends) values
+  ('00000000-0000-4000-a000-000000000001', '00000000-0000-4000-9000-000000000002', '10:00', '17:00');

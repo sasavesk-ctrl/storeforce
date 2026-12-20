@@ -28,5 +28,20 @@ Test „Passwort vergessen“; ihr Passwort wird von den Tests geändert.
 Dazu kommen 80 Mitarbeiter ohne Konto (5 pro Filiale, einige im Pool), teils im Stundenlohn und
 teils mit einer Pensumänderung per 01.03.2026.
 
+Standorte (Etappe 4): alle 15 Filialen mit Kanton, Adresse und Öffnungszeiten ab 01.01.2026
+(Standard Mo–Fr 09–19, Sa 09–17; Bahnhof-Filialen Zürich und Bern auch sonntags; Frauenfeld mit
+Mittagspause). Luzern hat Winterzeiten ab 01.11.2026. Ausnahmen: Inventur in Zürich Oerlikon
+(04.01.2027), Sonntagsverkauf in Bern Westside (20.12.2026). Zürich Bahnhofstrasse ist am
+Stephanstag 2026 von 10 bis 17 Uhr geöffnet.
+
 Die Domain `.test` ist reserviert und kann keine echten E-Mails empfangen. Mails erscheinen im
 Testpostfach.
+
+### Einladungsmail kommt auf Englisch
+
+Nach `supabase db reset` findet der lokale Auth-Dienst die eigene Mailvorlage manchmal nicht mehr
+(Meldung `templatemailer … 404` im Log). Dann den lokalen Gateway neu starten:
+
+```bash
+docker restart supabase_kong_storeforce
+```

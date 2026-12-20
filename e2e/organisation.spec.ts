@@ -42,6 +42,7 @@ test("Verkaufsleiter legt Einheit und Standort an und verschiebt den Standort", 
   const locDialog = page.getByRole("dialog");
   await locDialog.getByLabel("Name des Standorts").fill(location);
   await locDialog.getByLabel("Kürzel").fill(`T-${stamp}`);
+  await locDialog.getByLabel("Kanton").selectOption({ label: "Zürich" });
   await locDialog.getByRole("button", { name: "Anlegen" }).click();
   await expect(locDialog).toBeHidden();
 

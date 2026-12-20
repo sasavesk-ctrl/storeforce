@@ -115,6 +115,20 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"holiday_rules": {
+                  Row: {
+                    "cantons": (string)[],"day": number | null,"easter_offset": number | null,"key": string,"month": number | null,"name": string,"rule": string,"sort": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "cantons": (string)[],"day"?: number | null,"easter_offset"?: number | null,"key": string,"month"?: number | null,"name": string,"rule": string,"sort"?: number
+                  }
+                  Update: {
+                    "cantons"?: (string)[],"day"?: number | null,"easter_offset"?: number | null,"key"?: string,"month"?: number | null,"name"?: string,"rule"?: string,"sort"?: number
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"level_types": {
                   Row: {
                     "active": boolean,"company_id": string,"created_at": string,"id": string,"name": string,"sort": number,"updated_at": string
@@ -135,16 +149,74 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
-                },"locations": {
+                },"location_exception_hours": {
                   Row: {
-                    "active": boolean,"company_id": string,"created_at": string,"id": string,"name": string,"org_unit_id": string,"short_code": string,"updated_at": string
+                    "company_id": string,"ends": string,"exception_id": string,"id": string,"starts": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "active"?: boolean,"company_id": string,"created_at"?: string,"id"?: string,"name": string,"org_unit_id": string,"short_code": string,"updated_at"?: string
+                    "company_id": string,"ends": string,"exception_id": string,"id"?: string,"starts": string
                   }
                   Update: {
-                    "active"?: boolean,"company_id"?: string,"created_at"?: string,"id"?: string,"name"?: string,"org_unit_id"?: string,"short_code"?: string,"updated_at"?: string
+                    "company_id"?: string,"ends"?: string,"exception_id"?: string,"id"?: string,"starts"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "location_exception_hours_company_id_fkey"
+      columns: ["company_id"]
+isOneToOne: false
+      referencedRelation: "companies"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "location_exception_hours_exception_id_fkey"
+      columns: ["exception_id"]
+isOneToOne: false
+      referencedRelation: "location_exceptions"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"location_exceptions": {
+                  Row: {
+                    "company_id": string,"created_at": string,"date_from": string,"date_to": string,"holiday_key": string | null,"id": string,"is_holiday": boolean,"kind": Database["public"]['Enums']["exception_kind"],"label": string,"location_id": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "company_id": string,"created_at"?: string,"date_from": string,"date_to": string,"holiday_key"?: string | null,"id"?: string,"is_holiday"?: boolean,"kind": Database["public"]['Enums']["exception_kind"],"label": string,"location_id": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "company_id"?: string,"created_at"?: string,"date_from"?: string,"date_to"?: string,"holiday_key"?: string | null,"id"?: string,"is_holiday"?: boolean,"kind"?: Database["public"]['Enums']["exception_kind"],"label"?: string,"location_id"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "location_exceptions_company_id_fkey"
+      columns: ["company_id"]
+isOneToOne: false
+      referencedRelation: "companies"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "location_exceptions_holiday_key_fkey"
+      columns: ["holiday_key"]
+isOneToOne: false
+      referencedRelation: "holiday_rules"
+      referencedColumns: ["key"]
+    },{
+      foreignKeyName: "location_exceptions_location_id_fkey"
+      columns: ["location_id"]
+isOneToOne: false
+      referencedRelation: "locations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"locations": {
+                  Row: {
+                    "active": boolean,"canton": string,"city": string | null,"company_id": string,"created_at": string,"id": string,"lead_minutes": number,"name": string,"org_unit_id": string,"postal_code": string | null,"short_code": string,"street": string | null,"trail_minutes": number,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "active"?: boolean,"canton": string,"city"?: string | null,"company_id": string,"created_at"?: string,"id"?: string,"lead_minutes"?: number,"name": string,"org_unit_id": string,"postal_code"?: string | null,"short_code": string,"street"?: string | null,"trail_minutes"?: number,"updated_at"?: string
+                  }
+                  Update: {
+                    "active"?: boolean,"canton"?: string,"city"?: string | null,"company_id"?: string,"created_at"?: string,"id"?: string,"lead_minutes"?: number,"name"?: string,"org_unit_id"?: string,"postal_code"?: string | null,"short_code"?: string,"street"?: string | null,"trail_minutes"?: number,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -158,6 +230,58 @@ isOneToOne: false
       columns: ["org_unit_id"]
 isOneToOne: false
       referencedRelation: "org_units"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"opening_hour_sets": {
+                  Row: {
+                    "company_id": string,"created_at": string,"id": string,"location_id": string,"updated_at": string,"valid_from": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "company_id": string,"created_at"?: string,"id"?: string,"location_id": string,"updated_at"?: string,"valid_from": string
+                  }
+                  Update: {
+                    "company_id"?: string,"created_at"?: string,"id"?: string,"location_id"?: string,"updated_at"?: string,"valid_from"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "opening_hour_sets_company_id_fkey"
+      columns: ["company_id"]
+isOneToOne: false
+      referencedRelation: "companies"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "opening_hour_sets_location_id_fkey"
+      columns: ["location_id"]
+isOneToOne: false
+      referencedRelation: "locations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"opening_hours": {
+                  Row: {
+                    "company_id": string,"ends": string,"id": string,"set_id": string,"starts": string,"weekday": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "company_id": string,"ends": string,"id"?: string,"set_id": string,"starts": string,"weekday": number
+                  }
+                  Update: {
+                    "company_id"?: string,"ends"?: string,"id"?: string,"set_id"?: string,"starts"?: string,"weekday"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "opening_hours_company_id_fkey"
+      columns: ["company_id"]
+isOneToOne: false
+      referencedRelation: "companies"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "opening_hours_set_id_fkey"
+      columns: ["set_id"]
+isOneToOne: false
+      referencedRelation: "opening_hour_sets"
       referencedColumns: ["id"]
     }
                   ]
@@ -399,6 +523,11 @@ isOneToOne: false
         isOneToOne: true
         isSetofReturn: false
       } },
+"canton_holidays":
+{ Args: { "p_canton": string,"p_year": number }; Returns: {
+              "day": string,"holiday_key": string,"name": string
+            }[]
+                           },
 "check_account_create":
 { Args: { "p_employee": string,"p_location": string,"p_role": Database["public"]['Enums']["app_role"],"p_unit": string }; Returns: undefined
                            },
@@ -430,14 +559,20 @@ isOneToOne: false
         isSetofReturn: false
       } },
 "create_location":
-{ Args: { "p_name": string,"p_short_code": string,"p_unit": string }; Returns: {
+{ Args: { "p_canton": string,"p_name": string,"p_short_code": string,"p_unit": string }; Returns: {
               "active": boolean,
+"canton": string,
+"city": string | null,
 "company_id": string,
 "created_at": string,
 "id": string,
+"lead_minutes": number,
 "name": string,
 "org_unit_id": string,
+"postal_code": string | null,
 "short_code": string,
+"street": string | null,
+"trail_minutes": number,
 "updated_at": string
             }
                           SetofOptions: {
@@ -467,6 +602,12 @@ isOneToOne: false
 "delete_employment_term":
 { Args: { "p_term": string }; Returns: undefined
                            },
+"delete_location_exception":
+{ Args: { "p_id": string }; Returns: undefined
+                           },
+"delete_opening_hours":
+{ Args: { "p_set": string }; Returns: undefined
+                           },
 "end_support_session":
 { Args: Record<PropertyKey, never>; Returns: undefined
                            },
@@ -488,6 +629,11 @@ isOneToOne: false
         isOneToOne: true
         isSetofReturn: false
       } },
+"location_days":
+{ Args: { "p_from": string,"p_location": string,"p_to": string }; Returns: {
+              "day": string,"exception_id": string,"holiday_key": string,"is_open": boolean,"label": string,"source": string,"spans": Json
+            }[]
+                           },
 "move_location":
 { Args: { "p_location": string,"p_new_unit": string }; Returns: undefined
                            },
@@ -510,8 +656,17 @@ isOneToOne: false
 "revoke_support_grant":
 { Args: { "p_grant": string }; Returns: undefined
                            },
+"save_location_exception":
+{ Args: { "p_date_from": string,"p_date_to": string,"p_id": string,"p_is_holiday": boolean,"p_kind": Database["public"]['Enums']["exception_kind"],"p_label": string,"p_location": string,"p_spans": Json }; Returns: string
+                           },
+"save_opening_hours":
+{ Args: { "p_location": string,"p_set": string,"p_valid_from": string,"p_week": Json }; Returns: string
+                           },
 "set_employee_active":
 { Args: { "p_active": boolean,"p_employee": string }; Returns: undefined
+                           },
+"set_holiday_choice":
+{ Args: { "p_choice": string,"p_day": string,"p_holiday_key": string,"p_location": string,"p_spans": Json }; Returns: undefined
                            },
 "set_location_active":
 { Args: { "p_active": boolean,"p_location": string }; Returns: undefined
@@ -570,12 +725,15 @@ isOneToOne: false
 "update_location":
 { Args: { "p_location": string,"p_name": string,"p_short_code": string }; Returns: undefined
                            },
+"update_location_details":
+{ Args: { "p_canton": string,"p_city": string,"p_lead_minutes": number,"p_location": string,"p_name": string,"p_postal_code": string,"p_short_code": string,"p_street": string,"p_trail_minutes": number }; Returns: undefined
+                           },
 "update_org_unit":
 { Args: { "p_level_type"?: string,"p_name": string,"p_unit": string }; Returns: undefined
                            }
           }
           Enums: {
-            "account_status": "active"|"deactivated","app_role": "company_admin"|"sales_manager"|"regional_manager"|"shop_manager"|"shop_employee","company_status": "active"|"suspended","employment_kind": "salaried"|"hourly"
+            "account_status": "active"|"deactivated","app_role": "company_admin"|"sales_manager"|"regional_manager"|"shop_manager"|"shop_employee","company_status": "active"|"suspended","employment_kind": "salaried"|"hourly","exception_kind": "closed"|"hours"|"regular"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -695,7 +853,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "account_status": ["active", "deactivated"],"app_role": ["company_admin", "sales_manager", "regional_manager", "shop_manager", "shop_employee"],"company_status": ["active", "suspended"],"employment_kind": ["salaried", "hourly"]
+            "account_status": ["active", "deactivated"],"app_role": ["company_admin", "sales_manager", "regional_manager", "shop_manager", "shop_employee"],"company_status": ["active", "suspended"],"employment_kind": ["salaried", "hourly"],"exception_kind": ["closed", "hours", "regular"]
           }
         }
 } as const

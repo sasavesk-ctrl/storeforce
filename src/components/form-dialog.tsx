@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { FormMessage } from "@/components/form-message";
 import { SubmitButton } from "@/components/submit-button";
+import { cn } from "@/lib/utils";
 export type DialogFormState = { error?: string; success?: string } | undefined;
 type Action = (prev: DialogFormState, formData: FormData) => Promise<DialogFormState>;
 
@@ -43,7 +44,7 @@ export function FormDialog({
       }}
     >
       <DialogTrigger render={<Button variant={variant} size={size} />}>{trigger}</DialogTrigger>
-      <DialogContent className={wide ? "sm:max-w-2xl" : "sm:max-w-lg"}>
+      <DialogContent className={cn("max-h-[calc(100dvh-2rem)] overflow-y-auto", wide ? "sm:max-w-2xl" : "sm:max-w-lg")}>
         <DialogForm key={formKey} title={title} description={description} submit={submit} action={action} onDone={() => setOpen(false)}>
           {children}
         </DialogForm>

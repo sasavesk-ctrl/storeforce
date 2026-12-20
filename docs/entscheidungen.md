@@ -421,3 +421,36 @@ verknüpfte Konto automatisch. Eine Reaktivierung gibt es wieder frei.
 **Datum:** 2026-12-20 · **Etappe:** 3
 **Entscheidung:** Wer einen Mitarbeiter neu verankert, braucht das Recht „Mitarbeiter verwalten“
 am alten und am neuen Knoten.
+
+### E71 – Feiertage automatisch wirksam
+**Datum:** 2026-12-20 · **Etappe:** 4
+**Entscheidung:** Die Feiertage des Kantons gelten ohne Bestätigung als geschlossen. Pro Filiale
+und Datum kann man sie mit abweichenden Zeiten öffnen oder auf reguläre Zeiten setzen. Das
+präzisiert „bestätigen“ aus Block 4.
+**Verworfen:** Wirkung erst nach Bestätigung (unbestätigte Feiertage wären planbar).
+
+### E72 – Feiertagsregeln fest im System
+**Datum:** 2026-12-20 · **Etappe:** 4
+**Entscheidung:** Die Regeln für die 26 Kantone liegen als Referenzdaten in der Datenbank und
+werden vom Entwickler per Update gepflegt. Lokale Abweichungen pflegt das Unternehmen pro Filiale.
+**Verworfen:** Bearbeitungsseite für den Platform Admin in v1.
+
+### E73 – Eigenes Modul Standorte
+**Datum:** 2026-12-20 · **Etappe:** 4
+**Entscheidung:** Stammdaten, Öffnungszeiten, Ausnahmen und Feiertage werden im Modul Standorte
+gepflegt. Anlegen, Verschieben und Deaktivieren bleiben in der Organisation, mit Links hin und her.
+**Verworfen:** alles in der Organisation.
+
+### E74 – Öffnungszeiten nur fortschreiben
+**Datum:** 2026-12-20 · **Etappe:** 4
+**Entscheidung:** Neue Öffnungszeiten sind ein neuer Satz ab Datum. Nur der jüngste Satz lässt
+sich korrigieren oder löschen, wie bei der Anstellung (E68).
+**Verworfen:** alle künftigen Sätze änderbar.
+
+### E75 – Feiertage werden berechnet, nicht kopiert
+**Datum:** 2026-12-20 · **Etappe:** 4
+**Entscheidung:** Die Feiertage einer Filiale entstehen bei jeder Abfrage aus den Kantonsregeln.
+Gespeichert wird nur eine abweichende Wahl, und zwar als Ausnahme mit Verweis auf den Feiertag.
+Für die Planung gibt es eine einzige Logik (`public.location_days`).
+**Begründung:** kein Job zum Jahreswechsel; eine korrigierte Regel wirkt sofort überall.
+
