@@ -33,6 +33,7 @@ export async function CompanyDetail({ params }: { params: PageProps<"/plattform/
         <ArrowLeft className="size-4" />
         {t("platform.detail.back")}
       </Link>
+      <p className="mb-1 text-xs font-semibold tracking-wide text-ink-muted uppercase">{t("platform.detail.eyebrow")}</p>
       <PageHeader
         title={
           <span className="flex flex-wrap items-center gap-3">
@@ -45,24 +46,6 @@ export async function CompanyDetail({ params }: { params: PageProps<"/plattform/
       />
 
       <div className="grid gap-5 lg:grid-cols-2">
-        <Section title={t("platform.detail.master")}>
-          <RenameCompanyForm id={company.id} name={company.name} />
-        </Section>
-
-        <Section title={t("support.title")} description={t("platform.detail.supportText")}>
-          {activeGrant ? (
-            <div className="grid gap-3">
-              <StatusBadge tone="info" className="w-fit">
-                {t("platform.list.grantUntil", { until: formatDateTime(activeGrant.valid_until) })}
-              </StatusBadge>
-              {activeGrant.reason ? <p className="text-sm text-ink-muted">{t("support.reason")}: {activeGrant.reason}</p> : null}
-              {company.status === "active" ? <StartSupportButton companyId={company.id} /> : null}
-            </div>
-          ) : (
-            <p className="text-sm text-ink-muted">{t("platform.detail.noGrant")}</p>
-          )}
-        </Section>
-
         <Section title={t("platform.detail.admins")} description={t("platform.detail.adminsText")}>
           <ul className="divide-y divide-line">
             {admins.map((a) => (
@@ -89,6 +72,24 @@ export async function CompanyDetail({ params }: { params: PageProps<"/plattform/
               </li>
             ))}
           </ul>
+        </Section>
+
+        <Section title={t("support.title")} description={t("platform.detail.supportText")}>
+          {activeGrant ? (
+            <div className="grid gap-3">
+              <StatusBadge tone="info" className="w-fit">
+                {t("platform.list.grantUntil", { until: formatDateTime(activeGrant.valid_until) })}
+              </StatusBadge>
+              {activeGrant.reason ? <p className="text-sm text-ink-muted">{t("support.reason")}: {activeGrant.reason}</p> : null}
+              {company.status === "active" ? <StartSupportButton companyId={company.id} /> : null}
+            </div>
+          ) : (
+            <p className="text-sm text-ink-muted">{t("platform.detail.noGrant")}</p>
+          )}
+        </Section>
+
+        <Section title={t("platform.detail.master")} description={t("platform.detail.masterText")}>
+          <RenameCompanyForm id={company.id} name={company.name} />
         </Section>
 
         <Section title={t("support.history")}>

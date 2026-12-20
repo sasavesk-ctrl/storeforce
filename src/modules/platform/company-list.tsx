@@ -68,30 +68,46 @@ export async function CompanyList({ searchParams }: { searchParams: PageProps<"/
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
-              {shown.map((c) => (
-                <tr key={c.id} className="relative flex flex-col gap-1 px-4 py-3 hover:bg-surface-sunken md:table-row md:p-0">
-                  <td className="font-medium text-ink md:px-4 md:py-3">
-                    <Link href={`/plattform/mandanten/${c.id}`} className="after:absolute after:inset-0 focus-visible:outline-none">
-                      {c.name}
-                    </Link>
-                  </td>
-                  <td className="md:px-4 md:py-3">
-                    <StatusBadge tone={c.status === "active" ? "success" : "danger"}>{t(`status.${c.status}`)}</StatusBadge>
-                  </td>
-                  <td className="tabular text-ink-muted md:px-4 md:py-3 md:text-right">
-                    <span className="md:hidden">{t("columns.users")}: </span>
-                    {c.activeUsers}
-                  </td>
-                  <td className="truncate text-ink-muted md:hidden lg:table-cell lg:max-w-56 lg:px-4 lg:py-3">{c.firstAdmin ?? "–"}</td>
-                  <td className="md:px-4 md:py-3">
-                    {c.grantUntil ? <StatusBadge tone="info">{t("grantUntil", { until: formatDateTime(c.grantUntil) })}</StatusBadge> : <span className="text-ink-muted">–</span>}
-                  </td>
-                  <td className="tabular text-ink-muted md:hidden xl:table-cell xl:px-4 xl:py-3">{formatDate(c.created_at)}</td>
-                  <td className="hidden text-ink-muted md:table-cell md:pr-3">
-                    <ChevronRight className="size-4" />
-                  </td>
-                </tr>
-              ))}
+              {shown.map((c) => {
+                const href = `/plattform/mandanten/${c.id}`;
+                // Jede Zelle ist selbst ein Link. Eine Klickfläche über die ganze Zeile (position: relative auf <tr>)
+                // unterstützen nicht alle Browser; dort landete jeder Klick beim letzten Mandanten.
+                const cell = (content: React.ReactNode, className = "") => (
+                  <Link href={href} tabIndex={-1} aria-hidden className={`block md:px-4 md:py-3 ${className}`}>
+                    {content}
+                  </Link>
+                );
+                return (
+                  <tr key={c.id} data-testid="company-row" className="flex flex-col gap-1 px-4 py-3 hover:bg-surface-sunken md:table-row md:p-0">
+                    <td className="font-medium text-ink">
+                      <Link href={href} className="block focus-visible:underline focus-visible:outline-none md:px-4 md:py-3">
+                        {c.name}
+                      </Link>
+                    </td>
+                    <td>{cell(<StatusBadge tone={c.status === "active" ? "success" : "danger"}>{t(`status.${c.status}`)}</StatusBadge>)}</td>
+                    <td className="tabular text-ink-muted md:text-right">
+                      {cell(
+                        <>
+                          <span className="md:hidden">{t("columns.users")}: </span>
+                          {c.activeUsers}
+                        </>,
+                      )}
+                    </td>
+                    <td className="text-ink-muted md:hidden lg:table-cell lg:max-w-56">{cell(c.firstAdmin ?? "–", "truncate")}</td>
+                    <td>
+                      {cell(
+                        c.grantUntil ? (
+                          <StatusBadge tone="info">{t("grantUntil", { until: formatDateTime(c.grantUntil) })}</StatusBadge>
+                        ) : (
+                          <span className="text-ink-muted">–</span>
+                        ),
+                      )}
+                    </td>
+                    <td className="tabular text-ink-muted md:hidden xl:table-cell">{cell(formatDate(c.created_at))}</td>
+                    <td className="hidden text-ink-muted md:table-cell">{cell(<ChevronRight className="size-4" />, "md:pr-3 md:pl-0")}</td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>

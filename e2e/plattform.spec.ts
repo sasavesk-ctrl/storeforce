@@ -122,3 +122,14 @@ test("Company Admin der Muster Retail AG kommt nicht in den Plattformbereich", a
   await page.goto("/plattform/mandanten/00000000-0000-4000-a000-000000000001");
   await expectOnPath(page, "/kein-zugriff");
 });
+
+test("Mandantenliste: jede Zeile öffnet ihren eigenen Mandanten, egal welche Spalte", async ({ page }) => {
+  await login(page, accounts.platform.email, accounts.platform.password);
+  await expectOnPath(page, "/plattform");
+  const row = page.getByTestId("company-row").filter({ hasText: "Muster Retail AG" });
+  // bewusst nicht der Name, sondern die Spalte „Aktive Benutzer“
+  await row.locator("td").nth(2).click();
+  await expectOnPath(page, "/plattform/mandanten/00000000-0000-4000-a000-000000000001");
+  await expect(page.getByRole("heading", { name: /Muster Retail AG/ })).toBeVisible();
+  await expect(page.getByText("Mandant", { exact: true })).toBeVisible();
+});

@@ -164,9 +164,9 @@
     "detail": {
       "back": "Alle Mandanten",
       "meta": "Erstellt am {created} · {users, plural, one {# aktiver Benutzer} other {# aktive Benutzer}}",
-      "master": "Stammdaten",
+      "master": "Firmenname ändern",
       "name": "Firmenname",
-      "save": "Speichern",
+      "save": "Namen speichern",
       "nameInvalid": "Bitte einen Firmennamen eingeben (max. 200 Zeichen).",
       "supportText": "Auf die Daten des Unternehmens greifst du nur mit Freigabe des Company Admins zu, und nur lesend.",
       "noGrant": "Keine aktive Freigabe. Der Company Admin kann sie in der Administration erteilen.",
@@ -187,7 +187,9 @@
       "suspendConfirm": "Jetzt sperren",
       "reactivateConfirm": "Freischalten",
       "suspended": "Unternehmen gesperrt.",
-      "reactivated": "Unternehmen freigeschaltet."
+      "reactivated": "Unternehmen freigeschaltet.",
+      "eyebrow": "Mandant",
+      "masterText": "Ändert nur den Namen dieses Mandats. Ein neues Unternehmen legst du in der Mandantenliste mit „Unternehmen anlegen“ an."
     }
   },
   "support": {

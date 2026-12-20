@@ -51,3 +51,16 @@ Nach `supabase db reset` findet der lokale Auth-Dienst die eigene Mailvorlage ma
 ```bash
 docker restart supabase_kong_storeforce
 ```
+
+## Testmandate aufräumen
+
+Der Browser-Test `e2e/plattform.spec.ts` legt bei jedem Lauf ein Mandat „Test Mode AG …“
+an (Company Admin mit E-Mail `@testmode.test`). Nach allen Playwright-Tests entfernt
+`e2e/global-teardown.ts` diese Mandate automatisch. Von Hand geht es so:
+
+```bash
+docker exec -i supabase_db_storeforce psql -U postgres -v ON_ERROR_STOP=1 < supabase/scripts/remove-test-companies.sql
+```
+
+Das Skript ist nur für die lokale Entwicklung gedacht. In der App werden Mandate nie gelöscht,
+nur gesperrt.
