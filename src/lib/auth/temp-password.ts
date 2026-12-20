@@ -37,3 +37,14 @@ export type SupportGrantHours = (typeof SUPPORT_GRANT_HOURS)[number];
 export function isSupportGrantHours(value: number): value is SupportGrantHours {
   return (SUPPORT_GRANT_HOURS as readonly number[]).includes(value);
 }
+
+/**
+ * Sperrt der Mitarbeiter den Login? Deaktiviert oder Austrittsdatum vorbei (E69).
+ * Gleiche Regel wie app.employee_blocks_login in der Datenbank (Datum in Zürcher Zeit).
+ */
+export function employeeBlocksLogin(active: boolean, exitDate: string | null | undefined, now: Date = new Date()) {
+  if (!active) return true;
+  if (!exitDate) return false;
+  const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Zurich" }).format(now);
+  return exitDate < today;
+}

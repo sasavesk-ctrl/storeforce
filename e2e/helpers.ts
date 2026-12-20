@@ -9,6 +9,7 @@ export const accounts = {
   regionalManager: { email: "region-ost@muster-retail.test", password: "Region-Demo-2026" },
   shopManager: { email: "shopleiter@muster-retail.test", password: "Shop-Demo-2026" },
   shopEmployee: { email: "mitarbeiter@muster-retail.test", password: "Team-Demo-2026" },
+  exited: { email: "ausgetreten@muster-retail.test", password: "Weg-Demo-2026" },
 };
 
 // Feste Knoten aus seed.sql
@@ -32,7 +33,7 @@ export async function expectOnPath(page: Page, path: string) {
 }
 
 export async function signOutVia(page: Page) {
-  await page.getByRole("button", { name: "Konto" }).click();
+  await page.getByRole("button", { name: "Konto", exact: true }).click();
   await page.getByRole("menuitem", { name: "Abmelden" }).click();
   await expectOnPath(page, "/login");
 }
@@ -40,4 +41,25 @@ export async function signOutVia(page: Page) {
 /** Auf einer der rollenabhängigen Startseiten angekommen */
 export async function expectSignedInHome(page: Page) {
   await expect(page).toHaveURL((url) => ["/dashboard", "/planung", "/meine-schichten"].includes(url.pathname));
+}
+
+export const mailpit = "http://127.0.0.1:54324/api/v1";
+
+/** Ersten Link aus der neuesten E-Mail an diese Adresse im lokalen Testpostfach (Mailpit) */
+export async function mailLink(request: import("@playwright/test").APIRequestContext, to: string) {
+  let link: string | undefined;
+  await expect
+    .poll(
+      async () => {
+        const list = await (await request.get(`${mailpit}/search?query=${encodeURIComponent(`to:${to}`)}`)).json();
+        const id = list.messages?.[0]?.ID;
+        if (!id) return undefined;
+        const message = await (await request.get(`${mailpit}/message/${id}`)).json();
+        link = String(message.HTML ?? message.Text).match(/href="([^"]+)"/)?.[1]?.replaceAll("&amp;", "&");
+        return link;
+      },
+      { timeout: 15_000 },
+    )
+    .toBeTruthy();
+  return link!;
 }

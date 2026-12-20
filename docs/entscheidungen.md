@@ -392,3 +392,32 @@ Verkaufsleiter an einer Einheit; Shopleiter und Shop-Mitarbeiter an einem Stando
 Damit ist jeder Knoten eine Einheit oder ein Standort, und die Rechteprüfung bleibt einheitlich.
 **Hinweis:** Zuständigkeiten werden per Pfadvergleich (`ltree` mit Index) geprüft statt
 vorberechnet. Eine Zwischenspeicherung folgt nur, wenn der Lasttest (Etappe 8) sie verlangt.
+
+### E66 – Shop-Mitarbeiter-Rolle aus der Verankerung
+**Datum:** 2026-12-20 · **Etappe:** 3
+**Entscheidung:** Die Rolle Shop-Mitarbeiter wird automatisch am Hauptstandort vergeben, wandert
+bei einem Filialwechsel mit und endet mit Pool, Deaktivierung oder Austritt.
+**Verworfen:** Vergabe von Hand.
+
+### E67 – Eine Personenliste
+**Datum:** 2026-12-20 · **Etappe:** 3
+**Entscheidung:** Konten ohne Mitarbeiter stehen im Modul Mitarbeiter, mit Filter. Sie brauchen
+mindestens eine Rolle.
+**Verworfen:** separater Bereich unter Administration.
+
+### E68 – Anstellung nur fortschreiben
+**Datum:** 2026-12-20 · **Etappe:** 3
+**Entscheidung:** Jede Änderung von Art oder Pensum ist ein neuer Eintrag ab einem Datum. Nur der
+jüngste Eintrag lässt sich korrigieren oder löschen; ältere sind gesperrt.
+**Verworfen:** alle Einträge änderbar.
+
+### E69 – Login endet mit dem Austritt
+**Datum:** 2026-12-20 · **Etappe:** 3
+**Entscheidung:** Austritt (ab dem Tag nach dem Austrittsdatum) oder Deaktivierung sperren das
+verknüpfte Konto automatisch. Eine Reaktivierung gibt es wieder frei.
+**Verworfen:** Konto separat sperren.
+
+### E70 – Verschieben nur innerhalb der eigenen Rechte
+**Datum:** 2026-12-20 · **Etappe:** 3
+**Entscheidung:** Wer einen Mitarbeiter neu verankert, braucht das Recht „Mitarbeiter verwalten“
+am alten und am neuen Knoten.

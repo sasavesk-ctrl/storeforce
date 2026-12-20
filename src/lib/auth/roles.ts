@@ -14,13 +14,30 @@ export const ROLE_RANK: Record<Role, number> = {
   shop_employee: 10,
 };
 
-export type Action = "org.view" | "org.manage" | "location.manage" | "roles.assign" | "settings.manage";
+export type Action =
+  | "org.view"
+  | "org.manage"
+  | "location.manage"
+  | "roles.assign"
+  | "settings.manage"
+  | "employee.view"
+  | "employee.manage"
+  | "account.manage";
 
 export const ROLE_PERMISSIONS: Record<Role, readonly Action[]> = {
-  company_admin: ["org.view", "org.manage", "location.manage", "roles.assign", "settings.manage"],
-  sales_manager: ["org.view", "org.manage", "location.manage", "roles.assign"],
-  regional_manager: ["org.view", "roles.assign"],
-  shop_manager: ["org.view"],
+  company_admin: [
+    "org.view",
+    "org.manage",
+    "location.manage",
+    "roles.assign",
+    "settings.manage",
+    "employee.view",
+    "employee.manage",
+    "account.manage",
+  ],
+  sales_manager: ["org.view", "org.manage", "location.manage", "roles.assign", "employee.view", "employee.manage", "account.manage"],
+  regional_manager: ["org.view", "roles.assign", "employee.view", "employee.manage", "account.manage"],
+  shop_manager: ["org.view", "employee.view"],
   shop_employee: [],
 };
 
@@ -70,11 +87,19 @@ export function rankAt(assignments: readonly Assignment[], path: string) {
   return Math.max(0, ...assignments.filter((a) => isWithin(path, a.path)).map((a) => ROLE_RANK[a.role]));
 }
 
-/** Rollen, die ich an diesem Knoten vergeben darf (nur unterhalb der eigenen; Company Admin alle) */
+/** Shop-Mitarbeiter ergibt sich aus der Verankerung und wird nie von Hand vergeben (E66). */
+export const AUTO_ROLES: readonly Role[] = ["shop_employee"];
+
+/** Darf ich eine Rolle dieses Rangs vergeben oder entziehen? (nur unterhalb der eigenen; Company Admin alle) */
+export function outranks(assignments: readonly Assignment[], path: string, role: Role) {
+  const rank = rankAt(assignments, path);
+  return rank === ROLE_RANK.company_admin || ROLE_RANK[role] < rank;
+}
+
+/** Rollen, die ich an diesem Knoten vergeben darf */
 export function assignableRoles(assignments: readonly Assignment[], path: string, kind: NodeKind): Role[] {
   if (!can(assignments, "roles.assign", path)) return [];
-  const rank = rankAt(assignments, path);
-  return ROLES.filter((r) => (rank === ROLE_RANK.company_admin || ROLE_RANK[r] < rank) && roleFitsNode(r, kind));
+  return ROLES.filter((r) => !AUTO_ROLES.includes(r) && outranks(assignments, path, r) && roleFitsNode(r, kind));
 }
 
 export function highestRole(assignments: readonly Assignment[]): Role | null {
@@ -90,7 +115,7 @@ export function nodeLabel(id: string) {
  * Sichtbarkeit der Module (Block 5): „lead“ = Shopleiter und höher, „always“ = alle.
  * Der Support-Zugriff sieht alles (nur lesen, E55).
  */
-export type ModulePermission = "always" | "lead" | "org.view" | "settings.manage" | "platform.admin";
+export type ModulePermission = "always" | "lead" | "org.view" | "employee.view" | "settings.manage" | "platform.admin";
 
 export function canSeeModule(permission: ModulePermission, assignments: readonly Assignment[], support = false) {
   if (permission === "platform.admin") return false;

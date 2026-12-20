@@ -9,7 +9,7 @@ import { requireUser } from "@/lib/auth/session";
 import { writeAudit } from "@/lib/audit";
 import { safeInternalPath } from "@/lib/safe-redirect";
 import { MIN_PASSWORD_LENGTH } from "@/lib/auth/password";
-import { isTempPasswordExpired } from "@/lib/auth/temp-password";
+import { employeeBlocksLogin, isTempPasswordExpired } from "@/lib/auth/temp-password";
 
 export type FormState = { error?: string; success?: string; email?: string } | undefined;
 
@@ -25,18 +25,28 @@ export async function signIn(_prev: FormState, formData: FormData): Promise<Form
 
   const supabase = await createClient();
   const { data, error } = await supabase.auth.signInWithPassword(parsed.data);
+  // Gesperrte Konten (Etappe 3) lehnt Supabase Auth selbst ab
+  if (error?.code === "user_banned") return { error: "auth.login.deactivated", email };
   if (error || !data.user) return { error: "auth.login.invalid", email };
 
-  // Zugang prüfen: Profil vorhanden, Konto und Mandant aktiv.
-  const { data: profile } = await createAdminClient()
-    .from("profiles")
-    .select("status, is_platform_admin, company_id, must_change_password, temp_password_expires_at, companies(status)")
-    .eq("id", data.user.id)
-    .maybeSingle();
+  // Zugang prüfen: Profil vorhanden, Konto und Mandant aktiv, Mitarbeiter nicht ausgetreten (E69).
+  const admin = createAdminClient();
+  const [{ data: profile }, { data: employee }] = await Promise.all([
+    admin
+      .from("profiles")
+      .select("status, is_platform_admin, company_id, must_change_password, temp_password_expires_at, companies(status)")
+      .eq("id", data.user.id)
+      .maybeSingle(),
+    admin.from("employees").select("active, exit_date").eq("profile_id", data.user.id).maybeSingle(),
+  ]);
 
   let blocked: string | null = null;
   if (!profile) blocked = "auth.login.noProfile";
-  else if (profile.status !== "active" || (!profile.is_platform_admin && profile.companies?.status !== "active"))
+  else if (
+    profile.status !== "active" ||
+    (!profile.is_platform_admin && profile.companies?.status !== "active") ||
+    (employee && employeeBlocksLogin(employee.active, employee.exit_date))
+  )
     blocked = "auth.login.deactivated";
   else if (profile.must_change_password && isTempPasswordExpired(profile.temp_password_expires_at))
     blocked = "auth.login.tempExpired";

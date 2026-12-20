@@ -100,5 +100,81 @@ insert into public.role_assignments (company_id, profile_id, role, org_unit_id, 
   ('00000000-0000-4000-a000-000000000001', '00000000-0000-4000-b000-000000000004', 'sales_manager', pg_temp.root(), null),
   ('00000000-0000-4000-a000-000000000001', '00000000-0000-4000-b000-000000000005', 'regional_manager', '00000000-0000-4000-c000-000000000001', null),
   ('00000000-0000-4000-a000-000000000001', '00000000-0000-4000-b000-000000000006', 'shop_manager', null, '00000000-0000-4000-d000-000000000001'),
-  ('00000000-0000-4000-a000-000000000001', '00000000-0000-4000-b000-000000000006', 'shop_manager', null, '00000000-0000-4000-d000-000000000002'),
-  ('00000000-0000-4000-a000-000000000001', '00000000-0000-4000-b000-000000000007', 'shop_employee', null, '00000000-0000-4000-d000-000000000001');
+  ('00000000-0000-4000-a000-000000000001', '00000000-0000-4000-b000-000000000006', 'shop_manager', null, '00000000-0000-4000-d000-000000000002');
+-- Shop-Mitarbeiter ergibt sich ab Etappe 3 aus der Verankerung (E66), siehe unten.
+
+-- Mitarbeiter (Etappe 3, frei erfunden) -------------------------------------------------
+-- Konto eines ausgetretenen Mitarbeiters: Login ist gesperrt (E69)
+select pg_temp.seed_user('00000000-0000-4000-b000-000000000009', 'ausgetreten@muster-retail.test', 'Weg-Demo-2026', 'Otto Ausgetreten');
+insert into public.profiles (id, company_id, full_name, email) values
+  ('00000000-0000-4000-b000-000000000009', '00000000-0000-4000-a000-000000000001', 'Otto Ausgetreten', 'ausgetreten@muster-retail.test');
+
+-- Mitarbeiter mit Demo-Konto. Admin, Verkaufsleiter und Regionalleiter bleiben „nur Konto“ (E67).
+insert into public.employees (id, company_id, profile_id, first_name, last_name, personnel_number, email, entry_date, exit_date, location_id, org_unit_id) values
+  ('00000000-0000-4000-f000-000000000901', '00000000-0000-4000-a000-000000000001', '00000000-0000-4000-b000-000000000006', 'Sandra', 'Shop', 'P0901', 'shopleiter@muster-retail.test', '2019-04-01', null, '00000000-0000-4000-d000-000000000001', null),
+  ('00000000-0000-4000-f000-000000000902', '00000000-0000-4000-a000-000000000001', '00000000-0000-4000-b000-000000000007', 'Mia', 'Mitarbeiterin', 'P0902', 'mitarbeiter@muster-retail.test', '2022-08-15', null, '00000000-0000-4000-d000-000000000001', null),
+  ('00000000-0000-4000-f000-000000000903', '00000000-0000-4000-a000-000000000001', '00000000-0000-4000-b000-000000000008', 'Nico', 'Neu', 'P0903', 'neu@muster-retail.test', '2026-11-01', null, null, '00000000-0000-4000-c000-000000000001'),
+  ('00000000-0000-4000-f000-000000000904', '00000000-0000-4000-a000-000000000001', '00000000-0000-4000-b000-000000000003', 'Rita', 'Reset', 'P0904', 'reset@muster-retail.test', '2021-02-01', null, null, '00000000-0000-4000-c000-000000000002'),
+  ('00000000-0000-4000-f000-000000000905', '00000000-0000-4000-a000-000000000001', '00000000-0000-4000-b000-000000000009', 'Otto', 'Ausgetreten', 'P0905', 'ausgetreten@muster-retail.test', '2020-05-01', '2026-11-30', '00000000-0000-4000-d000-000000000002', null);
+
+-- 75 Filialmitarbeiter (5 pro Filiale) und 5 Springer (3 Pool Region Ost, 2 Pool Region West)
+create function pg_temp.seed_employees() returns void language plpgsql as $$
+declare
+  first_names text[] := array['Laura','Jonas','Sara','Luca','Lea','Noah','Nina','Elias','Anna','David',
+    'Julia','Levin','Lara','Nils','Mila','Tim','Selina','Fabian','Alina','Marco','Chiara','Simon','Elena',
+    'Matteo','Jana','Yannick','Amélie','Lukas','Céline','Remo','Zoé','Adrian','Leonie','Gian','Valentina','Samuel',
+    'Aline','Dario','Ronja','Florian'];
+  last_names text[] := array['Meier','Keller','Brunner','Steiner','Baumann','Huber','Frei','Gerber','Moser','Widmer',
+    'Zimmermann','Fischer','Schmid','Weber','Graf','Wyss','Roth','Bühler','Suter','Hofmann','Rochat','Favre',
+    'Bonvin','Rossi','Bernasconi','Lehmann','Kunz','Lüthi','Imhof','Marti','Egli','Arnold','Vogel','Bachmann',
+    'Hess','Ammann','Zürcher','Kälin','Odermatt','Christen'];
+  n integer;
+  v_id uuid;
+  v_loc uuid;
+  v_unit uuid;
+  v_entry date;
+begin
+  for n in 1..80 loop
+    v_id := ('00000000-0000-4000-f000-' || lpad(n::text, 12, '0'))::uuid;
+    v_loc := null;
+    v_unit := null;
+    if n <= 75 then
+      v_loc := ('00000000-0000-4000-d000-' || lpad((((n - 1) / 5) + 1)::text, 12, '0'))::uuid;
+    elsif n <= 78 then
+      v_unit := '00000000-0000-4000-c000-000000000001';
+    else
+      v_unit := '00000000-0000-4000-c000-000000000003';
+    end if;
+    v_entry := make_date(2017 + (n % 9), 1 + (n % 12), 1);
+    insert into public.employees (id, company_id, first_name, last_name, personnel_number, email, phone, entry_date, location_id, org_unit_id)
+    values (v_id, '00000000-0000-4000-a000-000000000001',
+            first_names[1 + (n * 7) % 40], last_names[1 + (n * 11) % 40],
+            'P' || lpad((1000 + n)::text, 4, '0'),
+            case when n % 3 = 0 then null else lower(first_names[1 + (n * 7) % 40] || '.' || last_names[1 + (n * 11) % 40] || n) || '@beispiel.test' end,
+            case when n % 2 = 0 then '+41 79 555 ' || lpad(n::text, 2, '0') || ' ' || lpad((n * 3 % 100)::text, 2, '0') end,
+            v_entry, v_loc, v_unit);
+    if n % 4 = 0 then
+      -- Stundenlohn
+      insert into public.employment_terms (company_id, employee_id, valid_from, kind, min_hours_month, max_hours_month)
+      values ('00000000-0000-4000-a000-000000000001', v_id, v_entry, 'hourly', case when n % 8 = 0 then 20 end, 80);
+    elsif n % 7 = 0 then
+      -- Historie: zuerst 100 %, ab März 2026 80 %
+      insert into public.employment_terms (company_id, employee_id, valid_from, kind, pensum_pct)
+      values ('00000000-0000-4000-a000-000000000001', v_id, v_entry, 'salaried', 100),
+             ('00000000-0000-4000-a000-000000000001', v_id, '2026-03-01', 'salaried', 80);
+    else
+      insert into public.employment_terms (company_id, employee_id, valid_from, kind, pensum_pct)
+      values ('00000000-0000-4000-a000-000000000001', v_id, v_entry, 'salaried',
+              (array[100, 80, 60, 100, 90, 40, 70, 50])[1 + n % 8]);
+    end if;
+  end loop;
+end $$;
+select pg_temp.seed_employees();
+
+insert into public.employment_terms (company_id, employee_id, valid_from, kind, pensum_pct, max_hours_month) values
+  ('00000000-0000-4000-a000-000000000001', '00000000-0000-4000-f000-000000000901', '2019-04-01', 'salaried', 100, null),
+  ('00000000-0000-4000-a000-000000000001', '00000000-0000-4000-f000-000000000902', '2022-08-15', 'salaried', 60, null),
+  ('00000000-0000-4000-a000-000000000001', '00000000-0000-4000-f000-000000000904', '2021-02-01', 'salaried', 80, null),
+  ('00000000-0000-4000-a000-000000000001', '00000000-0000-4000-f000-000000000905', '2020-05-01', 'salaried', 100, null);
+insert into public.employment_terms (company_id, employee_id, valid_from, kind, max_hours_month) values
+  ('00000000-0000-4000-a000-000000000001', '00000000-0000-4000-f000-000000000903', '2026-11-01', 'hourly', 60);

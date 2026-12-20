@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { generateTempPassword, isSupportGrantHours, isTempPasswordExpired } from "./temp-password";
+import { employeeBlocksLogin, generateTempPassword, isSupportGrantHours, isTempPasswordExpired } from "./temp-password";
 
 describe("temporäres Passwort", () => {
   it("hat 14 Zeichen in Vierergruppen und erfüllt die Mindestlänge", () => {
@@ -35,5 +35,15 @@ describe("Freigabedauer", () => {
   it("erlaubt nur 1 Stunde, 1 Tag oder 7 Tage", () => {
     expect([1, 24, 168].every(isSupportGrantHours)).toBe(true);
     expect([0, 2, 48, 720].some(isSupportGrantHours)).toBe(false);
+  });
+});
+
+describe("Login nach Austritt (E69)", () => {
+  const now = new Date("2026-12-20T23:30:00Z"); // in Zürich bereits der 21.12.
+  it("sperrt deaktivierte und ausgetretene Mitarbeiter", () => {
+    expect(employeeBlocksLogin(false, null, now)).toBe(true);
+    expect(employeeBlocksLogin(true, "2026-12-20", now)).toBe(true);
+    expect(employeeBlocksLogin(true, "2026-12-21", now)).toBe(false);
+    expect(employeeBlocksLogin(true, null, now)).toBe(false);
   });
 });

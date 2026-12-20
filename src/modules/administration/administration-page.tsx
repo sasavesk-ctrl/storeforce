@@ -7,7 +7,7 @@ import { ROLES } from "@/lib/auth/roles";
 import { createClient } from "@/lib/supabase/server";
 import { formatDateTime } from "@/lib/format";
 import { logoUrl } from "@/lib/logo";
-import { CompanyNameForm, GrantSupportForm, LogoForm, RevokeSupportButton } from "./admin-forms";
+import { CompanyNameForm, GrantSupportForm, LogoForm, RevokeSupportButton, WeeklyHoursForm } from "./admin-forms";
 import { LevelTypesForm, RoleLabelsForm } from "./structure-forms";
 
 function Section({ title, description, children }: { title: string; description?: string; children: React.ReactNode }) {
@@ -25,7 +25,7 @@ export async function AdministrationPage() {
   const t = await getTranslations();
   const supabase = await createClient();
 
-  const [{ data: grants }, { data: sessions }, url, { data: levelTypes }, labels] = await Promise.all([
+  const [{ data: grants }, { data: sessions }, url, { data: levelTypes }, labels, { data: company }] = await Promise.all([
     supabase
       .from("support_grants")
       .select("id, valid_from, valid_until, reason, revoked_at, granted_by:profiles!support_grants_granted_by_fkey(full_name)")
@@ -41,7 +41,9 @@ export async function AdministrationPage() {
     logoUrl(ctx.logoPath),
     supabase.from("level_types").select("id, name, active").eq("company_id", ctx.companyId).order("sort"),
     getRoleLabels(ctx.companyId),
+    supabase.from("companies").select("weekly_hours").eq("id", ctx.companyId).single(),
   ]);
+  const weeklyHours = Number(company?.weekly_hours ?? 42);
 
   const now = new Date();
   const active = (grants ?? []).find((g) => !g.revoked_at && new Date(g.valid_from) <= now && new Date(g.valid_until) > now);
@@ -73,6 +75,7 @@ export async function AdministrationPage() {
         <Section title={t("administration.company.title")}>
           <div className="grid gap-6">
             <CompanyNameForm name={ctx.companyName} readOnly={ctx.readOnly} />
+            <WeeklyHoursForm hours={weeklyHours} readOnly={ctx.readOnly} />
             <div className="grid gap-1.5">
               <p className="text-sm font-medium text-ink">{t("administration.logo.title")}</p>
               <LogoForm logoUrl={url} readOnly={ctx.readOnly} />

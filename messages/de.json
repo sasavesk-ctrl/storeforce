@@ -2,7 +2,8 @@
   "common": {
     "unexpectedError": "Etwas ist schiefgelaufen. Bitte versuche es nochmals.",
     "cancel": "Abbrechen",
-    "saved": "Gespeichert."
+    "saved": "Gespeichert.",
+    "save": "Speichern"
   },
   "auth": {
     "invalidEmail": "Bitte eine gültige E-Mail-Adresse eingeben.",
@@ -74,7 +75,8 @@
     "locations": "Filialen mit Stammdaten, Öffnungszeiten und Feiertagen.",
     "organisation": "Organisationsbaum mit Regionen, Teams und Zuständigkeiten.",
     "administration": "Einstellungen des Unternehmens, Rollenbezeichnungen und Audit-Log.",
-    "companies": "Unternehmen auf der Plattform verwalten."
+    "companies": "Unternehmen auf der Plattform verwalten.",
+    "profile": "Eigene Daten und Passwort."
   },
   "placeholder": {
     "comingIn": "Dieses Modul folgt in Etappe {stage}.",
@@ -267,6 +269,11 @@
       "title": "Rollenbezeichnungen",
       "description": "Eigene Namen für die Rollen, z. B. „Filialleiter“ statt „Shopleiter“. Leer lassen für die Standardbezeichnung.",
       "tooLong": "Höchstens 60 Zeichen pro Bezeichnung."
+    },
+    "weeklyHours": {
+      "label": "Sollarbeitszeit pro Woche (100 %)",
+      "hint": "In Stunden, z. B. 42. Daraus ergibt sich die Sollzeit pro Mitarbeiter (Pensum × Sollarbeitszeit).",
+      "invalid": "Bitte eine Zahl zwischen 1 und 60 eingeben."
     }
   },
   "scope": {
@@ -352,6 +359,191 @@
       "assignHint": "Du vergibst nur Rollen unterhalb deiner eigenen. Neue Konten folgen mit dem Modul Mitarbeiter.",
       "assigned": "Rolle vergeben.",
       "revoked": "Rolle entzogen."
+    }
+  },
+  "employees": {
+    "description": "Mitarbeiter und Benutzerkonten deines Bereichs.",
+    "new": "Mitarbeiter erfassen",
+    "newDescription": "Stammdaten, Verankerung und erste Anstellung. Ein Konto kannst du danach erstellen.",
+    "create": "Mitarbeiter erfassen",
+    "createdHint": "Mitarbeiter erfasst. Hier kannst du bei Bedarf ein Benutzerkonto erstellen.",
+    "newAccountOnly": "Konto ohne Mitarbeiter",
+    "newAccountOnlyDescription": "Für Personen mit Login, die nicht eingeplant werden (z. B. aus der IT). Sie brauchen mindestens eine Rolle.",
+    "accountOnly": "Nur Konto",
+    "accountOnlyDescription": "Konto ohne Mitarbeiter: hat ein Login, wird aber nicht eingeplant.",
+    "backToList": "Zur Personenliste",
+    "poolAt": "Pool {name}",
+    "count": "{count, plural, =0 {Keine Personen} one {# Person} other {# Personen}}",
+    "empty": "Keine Personen gefunden. Passe die Suche oder den Filter an.",
+    "pensumValue": "{pensum} %",
+    "weeklyTarget": "{pensum} % = {hours} h pro Woche",
+    "weeklyHoursValue": "{hours} h pro Woche",
+    "minHoursValue": "min. {hours} h/Monat",
+    "maxHoursValue": "max. {hours} h/Monat",
+    "kind": {
+      "salaried": "Festanstellung",
+      "hourly": "Stundenlohn"
+    },
+    "columns": {
+      "name": "Name",
+      "number": "Pers.-Nr.",
+      "anchor": "Verankerung",
+      "employment": "Anstellung",
+      "account": "Konto"
+    },
+    "accountStatus": {
+      "none": "Kein Konto",
+      "unknown": "Konto",
+      "invited": "Eingeladen",
+      "temp": "Temporäres Passwort",
+      "expired": "Passwort abgelaufen",
+      "active": "Aktiv",
+      "locked": "Gesperrt"
+    },
+    "filter": {
+      "search": "Name oder Personalnummer",
+      "art": "Art",
+      "artAll": "Alle Personen",
+      "artEmployees": "Nur Mitarbeiter",
+      "artAccounts": "Nur Konten",
+      "status": "Status",
+      "statusActive": "Aktiv",
+      "statusInactive": "Ausgetreten oder deaktiviert",
+      "apply": "Suchen"
+    },
+    "fields": {
+      "firstName": "Vorname",
+      "lastName": "Nachname",
+      "personnelNumber": "Personalnummer",
+      "personnelNumberHint": "Optional, eindeutig im Unternehmen.",
+      "email": "E-Mail",
+      "phone": "Telefon",
+      "entryDate": "Eintritt",
+      "exitDate": "Austritt",
+      "exitDateHint": "Ab dem Tag danach ist die Person nicht mehr einplanbar, und ihr Login endet.",
+      "anchor": "Verankerung",
+      "anchorHint": "Hauptstandort oder Pool (Springer) an einer Einheit.",
+      "anchorChoose": "Bitte wählen",
+      "anchorLocations": "Standorte",
+      "anchorPools": "Pools",
+      "kind": "Anstellungsart",
+      "pensum": "Pensum in %",
+      "minHours": "Min. Stunden/Monat",
+      "maxHours": "Max. Stunden/Monat",
+      "validFrom": "Gültig ab"
+    },
+    "status": {
+      "active": "Aktiv",
+      "deactivated": "Deaktiviert",
+      "exited": "Ausgetreten"
+    },
+    "detail": {
+      "master": "Stammdaten",
+      "employment": "Anstellung",
+      "account": "Benutzerkonto",
+      "roles": "Rollen",
+      "deactivate": "Deaktivieren",
+      "reactivate": "Reaktivieren",
+      "deactivated": "Mitarbeiter deaktiviert.",
+      "reactivated": "Mitarbeiter reaktiviert.",
+      "deactivateConfirm": "Mitarbeiter deaktivieren? Er ist danach nicht mehr einplanbar. Du kannst ihn jederzeit reaktivieren.",
+      "deactivateConfirmAccount": "Mitarbeiter deaktivieren? Er ist danach nicht mehr einplanbar, und sein Login ist gesperrt. Du kannst ihn jederzeit reaktivieren."
+    },
+    "terms": {
+      "firstTitle": "Anstellung ab Eintritt",
+      "description": "Änderungen werden als neuer Eintrag ab einem Datum erfasst. Nur der jüngste lässt sich korrigieren. Sollarbeitszeit: {hours} h pro Woche.",
+      "range": "{from} bis {until}",
+      "since": "ab {from}",
+      "current": "Aktuell",
+      "locked": "Gesperrt",
+      "lockedHint": "Ältere Einträge bleiben unverändert (Grundlage für spätere Salden).",
+      "edit": "Anstellung korrigieren",
+      "save": "Speichern",
+      "delete": "Anstellung löschen",
+      "deleteConfirm": "Diesen Eintrag löschen? Dann gilt wieder der vorherige.",
+      "add": "Neue Anstellung ab Datum",
+      "addHint": "Zum Beispiel eine Pensumänderung. Der bisherige Eintrag gilt bis zum Vortag.",
+      "added": "Neue Anstellung erfasst.",
+      "deleted": "Eintrag gelöscht."
+    },
+    "account": {
+      "noneYet": "Diese Person hat noch kein Benutzerkonto und sieht den Plan nicht online.",
+      "hidden": "Das Konto gehört zu einem Bereich ausserhalb deiner Zuständigkeit.",
+      "email": "E-Mail für das Login",
+      "emailHint": "Auch private Adressen sind erlaubt.",
+      "method": "Erster Login",
+      "methodTemp": "Temporäres Passwort",
+      "methodTempHint": "Wird einmal angezeigt, du gibst es persönlich weiter. 7 Tage gültig.",
+      "methodInvite": "Einladung per E-Mail",
+      "methodInviteHint": "Die Person setzt ihr Passwort über einen Link selbst. Der Link ist 24 Stunden gültig.",
+      "create": "Konto erstellen",
+      "created": "Konto erstellt.",
+      "invited": "Einladung an {email} gesendet.",
+      "tempIssued": "Neues temporäres Passwort erstellt.",
+      "tempConfirm": "Neues temporäres Passwort erstellen? Das bisherige Passwort gilt dann nicht mehr.",
+      "issueTemp": "Neues temporäres Passwort",
+      "resendInvite": "Einladung erneut senden",
+      "lock": "Konto sperren",
+      "unlock": "Konto entsperren",
+      "lockConfirm": "Konto sperren? Die Person verliert sofort jeden Zugriff. Rollen und Historie bleiben erhalten.",
+      "locked": "Konto gesperrt.",
+      "unlocked": "Konto entsperrt.",
+      "lockedByEmployee": "Das Login ist gesperrt, weil der Mitarbeiter ausgetreten oder deaktiviert ist. Mit der Reaktivierung wird es wieder frei."
+    },
+    "roles": {
+      "description": "Zuständigkeiten als Rolle + Knoten. Shop-Mitarbeiter ergibt sich automatisch aus der Verankerung.",
+      "node": "Knoten",
+      "role": "Rolle",
+      "none": "Keine Rollen. Die Person sieht nur „Meine Schichten“ und ihr Profil.",
+      "auto": "automatisch aus der Verankerung",
+      "add": "Rolle vergeben",
+      "assign": "Vergeben",
+      "revoke": "Rolle {role} entziehen",
+      "needsAccount": "Rollen setzen ein Benutzerkonto voraus.",
+      "wholeCompany": "{company} (ganzes Unternehmen)"
+    },
+    "errors": {
+      "numberTaken": "Diese Personalnummer ist bereits vergeben.",
+      "nodeInactive": "Dieser Standort oder diese Einheit ist deaktiviert.",
+      "anchorRequired": "Bitte einen Standort oder Pool wählen.",
+      "termLocked": "Ältere Anstellungen sind gesperrt. Erfasse stattdessen einen neuen Eintrag.",
+      "termNotLatest": "Eine neue Anstellung muss nach der letzten beginnen.",
+      "termBeforeEntry": "Eine Anstellung kann nicht vor dem Eintritt beginnen.",
+      "lastTerm": "Der erste Eintrag bleibt bestehen.",
+      "entryAfterTerm": "Der Eintritt muss vor der nächsten Anstellung liegen.",
+      "lastAdmin": "Der letzte aktive Company Admin kann nicht gesperrt oder deaktiviert werden.",
+      "hasAccount": "Diese Person hat bereits ein Konto.",
+      "employeeInactive": "Für ausgetretene oder deaktivierte Mitarbeiter wird kein Konto erstellt.",
+      "roleRequired": "Ein Konto ohne Mitarbeiter braucht eine Rolle.",
+      "autoRole": "Shop-Mitarbeiter ergibt sich automatisch aus der Verankerung.",
+      "rank": "Diese Rolle darfst du nicht vergeben.",
+      "forbidden": "Dafür fehlt dir die Berechtigung in diesem Bereich.",
+      "invalid": "Bitte die Eingaben prüfen.",
+      "readOnly": "Im Support-Zugriff kann nichts geändert werden.",
+      "emailExists": "Für diese E-Mail-Adresse gibt es bereits ein Konto.",
+      "rateLimited": "Zu viele E-Mails in kurzer Zeit. Bitte später erneut versuchen.",
+      "notInvited": "Diese Einladung wurde bereits angenommen."
+    }
+  },
+  "profile": {
+    "title": "Mein Profil",
+    "description": "Deine Daten in storeforce und dein Passwort.",
+    "data": "Meine Daten",
+    "name": "Name",
+    "loginEmail": "Login-E-Mail",
+    "roles": "Rollen",
+    "employment": "Anstellung",
+    "noEmployee": "Du bist nicht als Mitarbeiter erfasst und wirst nicht eingeplant.",
+    "changeHint": "Stimmt etwas nicht? Deine Führungskraft kann die Angaben ändern.",
+    "password": {
+      "title": "Passwort ändern",
+      "current": "Bisheriges Passwort",
+      "new": "Neues Passwort",
+      "confirm": "Neues Passwort bestätigen",
+      "hint": "Mindestens {min} Zeichen.",
+      "submit": "Passwort ändern",
+      "changed": "Dein Passwort wurde geändert.",
+      "currentWrong": "Das bisherige Passwort stimmt nicht."
     }
   }
 }

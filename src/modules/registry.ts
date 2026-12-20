@@ -7,6 +7,7 @@ import {
   Network,
   Settings,
   Store,
+  UserRound,
   Users,
   type LucideIcon,
 } from "lucide-react";
@@ -37,10 +38,11 @@ export const companyModules: ModuleEntry[] = [
   { id: "dashboard", labelKey: "dashboard", href: "/dashboard", icon: LayoutDashboard, permission: "lead", mobile: true, group: "main" },
   { id: "planung", labelKey: "planning", shortLabelKey: "planningShort", href: "/planung", icon: CalendarRange, permission: "lead", mobile: true, group: "main" },
   { id: "meine-schichten", labelKey: "myShifts", shortLabelKey: "myShiftsShort", href: "/meine-schichten", icon: CalendarCheck, permission: "always", mobile: true, group: "main" },
-  { id: "mitarbeiter", labelKey: "employees", shortLabelKey: "employeesShort", href: "/mitarbeiter", icon: Users, permission: "lead", mobile: true, group: "main" },
+  { id: "mitarbeiter", labelKey: "employees", shortLabelKey: "employeesShort", href: "/mitarbeiter", icon: Users, permission: "employee.view", mobile: true, group: "main" },
   { id: "standorte", labelKey: "locations", href: "/standorte", icon: Store, permission: "lead", group: "manage" },
   { id: "organisation", labelKey: "organisation", href: "/organisation", icon: Network, permission: "org.view", group: "manage" },
   { id: "administration", labelKey: "administration", href: "/administration", icon: Settings, permission: "settings.manage", group: "manage" },
+  { id: "profil", labelKey: "profile", href: "/profil", icon: UserRound, permission: "always", mobile: true, group: "manage" },
 ];
 
 export const platformModules: ModuleEntry[] = [
@@ -56,6 +58,7 @@ export const moduleStage: Record<string, number> = {
   standorte: 4,
   organisation: 2,
   administration: 1,
+  profil: 3,
   mandanten: 1,
 };
 

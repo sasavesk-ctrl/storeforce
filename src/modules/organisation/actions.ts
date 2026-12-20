@@ -35,6 +35,7 @@ const HINTS: Record<string, string> = {
   exists: "organisation.errors.exists",
   last_company_admin: "organisation.errors.lastAdmin",
   root: "organisation.errors.root",
+  auto_role: "employees.errors.autoRole",
 };
 
 function mapError(error: { code?: string; hint?: string | null; message: string }) {
@@ -56,6 +57,8 @@ async function run(call: (db: Awaited<ReturnType<typeof createClient>>) => Promi
   const { error } = await call(db);
   if (error) return { error: mapError(error) };
   revalidatePath("/organisation");
+  // Rollen erscheinen auch auf den Personenseiten (Etappe 3)
+  revalidatePath("/mitarbeiter", "layout");
   return { success };
 }
 
