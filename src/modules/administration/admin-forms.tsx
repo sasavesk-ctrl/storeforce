@@ -11,6 +11,7 @@ import { Field } from "@/components/field";
 import { FormMessage } from "@/components/form-message";
 import { SubmitButton } from "@/components/submit-button";
 import { grantSupport, removeLogo, revokeSupport, saveWeeklyHours, updateCompanyName, uploadLogo } from "./actions";
+import { savePlanningRules } from "@/modules/planung/actions";
 
 export function CompanyNameForm({ name, readOnly }: { name: string; readOnly: boolean }) {
   const t = useTranslations();
@@ -157,5 +158,45 @@ export function RevokeSupportButton({ grantId }: { grantId: string }) {
       <ShieldOff />
       {t("support.revoke")}
     </Button>
+  );
+}
+
+export type PlanningRules = { restHours: number; maxDays: number; maxWeeklyHours: number; deviationPct: number };
+
+/** Grenzwerte der Konfliktprüfung (E42, E77) */
+export function PlanningRulesForm({ rules, readOnly }: { rules: PlanningRules; readOnly: boolean }) {
+  const t = useTranslations("administration.planningRules");
+  const tc = useTranslations();
+  const [state, action] = useActionState(savePlanningRules, undefined);
+  const fields = [
+    { name: "restHours", label: t("restHours"), value: rules.restHours, mode: "decimal" as const },
+    { name: "maxDays", label: t("maxDays"), value: rules.maxDays, mode: "numeric" as const },
+    { name: "maxWeeklyHours", label: t("maxWeeklyHours"), value: rules.maxWeeklyHours, mode: "decimal" as const },
+    { name: "deviationPct", label: t("deviationPct"), value: rules.deviationPct, mode: "numeric" as const, hint: t("deviationHint") },
+  ];
+  return (
+    <form action={action} className="grid gap-4" data-testid="planning-rules">
+      <FormMessage error={state?.error} success={state?.success} />
+      <div className="grid gap-4 sm:grid-cols-2">
+        {fields.map((f) => (
+          <Field key={f.name} label={f.label} htmlFor={`rule-${f.name}`} hint={f.hint}>
+            <Input
+              id={`rule-${f.name}`}
+              name={f.name}
+              inputMode={f.mode}
+              defaultValue={String(f.value)}
+              required
+              disabled={readOnly}
+              className="h-10 w-28"
+            />
+          </Field>
+        ))}
+      </div>
+      {readOnly ? null : (
+        <div>
+          <SubmitButton variant="outline">{tc("platform.detail.save")}</SubmitButton>
+        </div>
+      )}
+    </form>
   );
 }

@@ -24,7 +24,9 @@ export type Action =
   | "settings.manage"
   | "employee.view"
   | "employee.manage"
-  | "account.manage";
+  | "account.manage"
+  | "plan.view"
+  | "plan.edit";
 
 export const ROLE_PERMISSIONS: Record<Role, readonly Action[]> = {
   company_admin: [
@@ -38,10 +40,34 @@ export const ROLE_PERMISSIONS: Record<Role, readonly Action[]> = {
     "employee.view",
     "employee.manage",
     "account.manage",
+    "plan.view",
+    "plan.edit",
   ],
-  sales_manager: ["org.view", "org.manage", "location.manage", "location.view", "location.edit", "roles.assign", "employee.view", "employee.manage", "account.manage"],
-  regional_manager: ["org.view", "location.view", "location.edit", "roles.assign", "employee.view", "employee.manage", "account.manage"],
-  shop_manager: ["org.view", "location.view", "employee.view"],
+  sales_manager: [
+    "org.view",
+    "org.manage",
+    "location.manage",
+    "location.view",
+    "location.edit",
+    "roles.assign",
+    "employee.view",
+    "employee.manage",
+    "account.manage",
+    "plan.view",
+    "plan.edit",
+  ],
+  regional_manager: [
+    "org.view",
+    "location.view",
+    "location.edit",
+    "roles.assign",
+    "employee.view",
+    "employee.manage",
+    "account.manage",
+    "plan.view",
+    "plan.edit",
+  ],
+  shop_manager: ["org.view", "location.view", "employee.view", "plan.view", "plan.edit"],
   shop_employee: [],
 };
 
@@ -119,7 +145,15 @@ export function nodeLabel(id: string) {
  * Sichtbarkeit der Module (Block 5): „lead“ = Shopleiter und höher, „always“ = alle.
  * Der Support-Zugriff sieht alles (nur lesen, E55).
  */
-export type ModulePermission = "always" | "lead" | "org.view" | "employee.view" | "location.view" | "settings.manage" | "platform.admin";
+export type ModulePermission =
+  | "always"
+  | "lead"
+  | "org.view"
+  | "employee.view"
+  | "location.view"
+  | "plan.view"
+  | "settings.manage"
+  | "platform.admin";
 
 export function canSeeModule(permission: ModulePermission, assignments: readonly Assignment[], support = false) {
   if (permission === "platform.admin") return false;

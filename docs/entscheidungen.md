@@ -454,3 +454,44 @@ Gespeichert wird nur eine abweichende Wahl, und zwar als Ausnahme mit Verweis au
 Für die Planung gibt es eine einzige Logik (`public.location_days`).
 **Begründung:** kein Job zum Jahreswechsel; eine korrigierte Regel wirkt sofort überall.
 
+### E76 – Warnungen beim Speichern
+**Datum:** 2026-12-20 · **Etappe:** 5
+**Entscheidung:** Der Schicht-Dialog zeigt Konflikte schon während der Eingabe. Speichern geht
+ohne Rückfrage, die Schicht trägt danach ein Warnzeichen mit Text. Nur eine Doppelbuchung sperrt
+das Speichern (E38).
+**Verworfen:** Bestätigung „Trotzdem speichern“ bei jeder Warnung.
+
+### E77 – Planungsregeln in der Administration
+**Datum:** 2026-12-20 · **Etappe:** 5
+**Entscheidung:** Ruhezeit (8–24 h), Arbeitstage am Stück (1–13), wöchentliche
+Höchstarbeitszeit (1–80 h) und die Schwelle für Stundenabweichungen (0–100 %) stellt der Company
+Admin unter Administration ein. Standard: 11 h, 6 Tage, 50 h, 10 %.
+**Verworfen:** vorerst nur Standardwerte.
+
+### E78 – Keine Schichten über Mitternacht in v1
+**Datum:** 2026-12-20 · **Etappe:** 5
+**Entscheidung:** Eine Schicht beginnt und endet am selben Tag, spätestens um 24:00. Im Zeitfeld
+steht 00:00 für Mitternacht.
+**Verworfen:** Schichten in den Folgetag.
+
+### E79 – Vorlagen nach Ebene, ohne Farbe
+**Datum:** 2026-12-20 · **Etappe:** 5
+**Entscheidung:** Unternehmensvorlagen pflegt der Company Admin (Administration), Filialvorlagen
+pflegt, wer die Filiale planen darf (Einsatzplanung → Vorlagen verwalten). Vorlagen werden nur
+deaktiviert. Sie haben keine Farbe, weil das Designsystem dekorative Farbe ausschliesst; die
+Schichtkarte zeigt den Namen der Vorlage.
+**Verworfen:** nur Company Admin; alle Planer alles; Farbe pro Vorlage.
+
+### E80 – Sollzeit anteilig pro Kalendertag
+**Datum:** 2026-12-20 · **Etappe:** 5
+**Entscheidung:** Die Wochensollzeit (Pensum × Sollarbeitszeit) wird zu je 1/7 auf die
+Kalendertage mit Anstellung verteilt. So stimmen Wochen- und Monatswerte auch bei Eintritt,
+Austritt und Pensumwechsel mitten in der Periode. Der Monat im Wochenplan ist der Monat des
+Donnerstags der Woche.
+
+### E81 – Konflikte werden berechnet, nicht gespeichert
+**Datum:** 2026-12-20 · **Etappe:** 5
+**Entscheidung:** Warnungen entstehen bei jeder Anzeige neu aus den aktuellen Schichten
+(`public.check_shift`, `public.week_conflicts`). Ändert sich eine andere Schicht, stimmt die
+Warnung trotzdem. Nur die Doppelbuchung sichert zusätzlich eine Datenbankregel.
+

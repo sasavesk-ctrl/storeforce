@@ -39,14 +39,14 @@ export type Database = {
                   ]
                 },"companies": {
                   Row: {
-                    "created_at": string,"id": string,"logo_path": string | null,"name": string,"status": Database["public"]['Enums']["company_status"],"updated_at": string,"weekly_hours": number
+                    "created_at": string,"hours_deviation_pct": number,"id": string,"logo_path": string | null,"max_consecutive_days": number,"max_weekly_hours": number,"name": string,"rest_hours": number,"status": Database["public"]['Enums']["company_status"],"updated_at": string,"weekly_hours": number
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"id"?: string,"logo_path"?: string | null,"name": string,"status"?: Database["public"]['Enums']["company_status"],"updated_at"?: string,"weekly_hours"?: number
+                    "created_at"?: string,"hours_deviation_pct"?: number,"id"?: string,"logo_path"?: string | null,"max_consecutive_days"?: number,"max_weekly_hours"?: number,"name": string,"rest_hours"?: number,"status"?: Database["public"]['Enums']["company_status"],"updated_at"?: string,"weekly_hours"?: number
                   }
                   Update: {
-                    "created_at"?: string,"id"?: string,"logo_path"?: string | null,"name"?: string,"status"?: Database["public"]['Enums']["company_status"],"updated_at"?: string,"weekly_hours"?: number
+                    "created_at"?: string,"hours_deviation_pct"?: number,"id"?: string,"logo_path"?: string | null,"max_consecutive_days"?: number,"max_weekly_hours"?: number,"name"?: string,"rest_hours"?: number,"status"?: Database["public"]['Enums']["company_status"],"updated_at"?: string,"weekly_hours"?: number
                   }
                   Relationships: [
                     
@@ -317,6 +317,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"plan_weeks": {
+                  Row: {
+                    "company_id": string,"created_at": string,"id": string,"location_id": string,"status": Database["public"]['Enums']["plan_status"],"updated_at": string,"version": number,"week_start": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "company_id": string,"created_at"?: string,"id"?: string,"location_id": string,"status"?: Database["public"]['Enums']["plan_status"],"updated_at"?: string,"version"?: number,"week_start": string
+                  }
+                  Update: {
+                    "company_id"?: string,"created_at"?: string,"id"?: string,"location_id"?: string,"status"?: Database["public"]['Enums']["plan_status"],"updated_at"?: string,"version"?: number,"week_start"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "plan_weeks_company_id_fkey"
+      columns: ["company_id"]
+isOneToOne: false
+      referencedRelation: "companies"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "plan_weeks_location_id_fkey"
+      columns: ["location_id"]
+isOneToOne: false
+      referencedRelation: "locations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"profiles": {
                   Row: {
                     "company_id": string | null,"created_at": string,"email": string,"full_name": string,"id": string,"invited_at": string | null,"is_platform_admin": boolean,"locale": string,"must_change_password": boolean,"scope_location_id": string | null,"scope_unit_id": string | null,"status": Database["public"]['Enums']["account_status"],"temp_password_expires_at": string | null,"updated_at": string
@@ -410,6 +436,88 @@ isOneToOne: false
       columns: ["company_id"]
 isOneToOne: false
       referencedRelation: "companies"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"shift_templates": {
+                  Row: {
+                    "active": boolean,"break_minutes": number,"company_id": string,"created_at": string,"ends": string,"id": string,"location_id": string | null,"name": string,"sort": number,"starts": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "active"?: boolean,"break_minutes"?: number,"company_id": string,"created_at"?: string,"ends": string,"id"?: string,"location_id"?: string | null,"name": string,"sort"?: number,"starts": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "active"?: boolean,"break_minutes"?: number,"company_id"?: string,"created_at"?: string,"ends"?: string,"id"?: string,"location_id"?: string | null,"name"?: string,"sort"?: number,"starts"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "shift_templates_company_id_fkey"
+      columns: ["company_id"]
+isOneToOne: false
+      referencedRelation: "companies"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "shift_templates_location_id_fkey"
+      columns: ["location_id"]
+isOneToOne: false
+      referencedRelation: "locations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"shifts": {
+                  Row: {
+                    "break_minutes": number,"company_id": string,"created_at": string,"created_by": string | null,"day": string,"employee_id": string | null,"ends": string,"id": string,"location_id": string,"plan_week_id": string,"starts": string,"template_id": string | null,"updated_at": string,"updated_by": string | null,"version": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "break_minutes"?: number,"company_id": string,"created_at"?: string,"created_by"?: string | null,"day": string,"employee_id"?: string | null,"ends": string,"id"?: string,"location_id": string,"plan_week_id": string,"starts": string,"template_id"?: string | null,"updated_at"?: string,"updated_by"?: string | null,"version"?: number
+                  }
+                  Update: {
+                    "break_minutes"?: number,"company_id"?: string,"created_at"?: string,"created_by"?: string | null,"day"?: string,"employee_id"?: string | null,"ends"?: string,"id"?: string,"location_id"?: string,"plan_week_id"?: string,"starts"?: string,"template_id"?: string | null,"updated_at"?: string,"updated_by"?: string | null,"version"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "shifts_company_id_fkey"
+      columns: ["company_id"]
+isOneToOne: false
+      referencedRelation: "companies"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "shifts_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "shifts_employee_id_fkey"
+      columns: ["employee_id"]
+isOneToOne: false
+      referencedRelation: "employees"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "shifts_location_id_fkey"
+      columns: ["location_id"]
+isOneToOne: false
+      referencedRelation: "locations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "shifts_plan_week_id_fkey"
+      columns: ["plan_week_id"]
+isOneToOne: false
+      referencedRelation: "plan_weeks"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "shifts_template_id_fkey"
+      columns: ["template_id"]
+isOneToOne: false
+      referencedRelation: "shift_templates"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "shifts_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
       referencedColumns: ["id"]
     }
                   ]
@@ -534,6 +642,11 @@ isOneToOne: false
 "check_account_manage":
 { Args: { "p_profile": string }; Returns: undefined
                            },
+"check_shift":
+{ Args: { "p_break": number,"p_day": string,"p_employee"?: string,"p_ends": string,"p_location": string,"p_shift"?: string,"p_starts": string }; Returns: {
+              "code": string,"detail": Json,"severity": string
+            }[]
+                           },
 "create_employee":
 { Args: { "p_email": string,"p_entry_date": string,"p_exit_date": string,"p_first_name": string,"p_kind": Database["public"]['Enums']["employment_kind"],"p_last_name": string,"p_location": string,"p_max_hours": number,"p_min_hours": number,"p_pensum": number,"p_personnel_number": string,"p_phone": string,"p_unit": string }; Returns: {
               "active": boolean,
@@ -608,6 +721,9 @@ isOneToOne: false
 "delete_opening_hours":
 { Args: { "p_set": string }; Returns: undefined
                            },
+"delete_shift":
+{ Args: { "p_id": string,"p_version": number }; Returns: undefined
+                           },
 "end_support_session":
 { Args: Record<PropertyKey, never>; Returns: undefined
                            },
@@ -650,6 +766,11 @@ isOneToOne: false
               "account_status": string,"anchor_path": string,"display_name": string,"email": string,"employee_active": boolean,"employee_id": string,"entry_date": string,"exit_date": string,"first_name": string,"last_name": string,"location_id": string,"org_unit_id": string,"pensum_pct": number,"personnel_number": string,"profile_id": string,"term_kind": Database["public"]['Enums']["employment_kind"]
             }[]
                            },
+"plan_hours":
+{ Args: { "p_location": string,"p_week_start": string }; Returns: {
+              "employee_id": string,"first_name": string,"home": boolean,"kind": Database["public"]['Enums']["employment_kind"],"last_name": string,"max_hours_month": number,"min_hours_month": number,"month_planned": number,"month_start": string,"month_target": number,"pensum_pct": number,"week_planned": number,"week_target": number
+            }[]
+                           },
 "revoke_role":
 { Args: { "p_assignment": string }; Returns: undefined
                            },
@@ -662,6 +783,50 @@ isOneToOne: false
 "save_opening_hours":
 { Args: { "p_location": string,"p_set": string,"p_valid_from": string,"p_week": Json }; Returns: string
                            },
+"save_shift":
+{ Args: { "p_break": number,"p_day": string,"p_employee": string,"p_ends": string,"p_id": string,"p_location": string,"p_starts": string,"p_template": string,"p_version": number }; Returns: {
+              "break_minutes": number,
+"company_id": string,
+"created_at": string,
+"created_by": string | null,
+"day": string,
+"employee_id": string | null,
+"ends": string,
+"id": string,
+"location_id": string,
+"plan_week_id": string,
+"starts": string,
+"template_id": string | null,
+"updated_at": string,
+"updated_by": string | null,
+"version": number
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "shifts"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
+"save_shift_template":
+{ Args: { "p_active": boolean,"p_break": number,"p_ends": string,"p_id": string,"p_location": string,"p_name": string,"p_starts": string }; Returns: {
+              "active": boolean,
+"break_minutes": number,
+"company_id": string,
+"created_at": string,
+"ends": string,
+"id": string,
+"location_id": string | null,
+"name": string,
+"sort": number,
+"starts": string,
+"updated_at": string
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "shift_templates"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
 "set_employee_active":
 { Args: { "p_active": boolean,"p_employee": string }; Returns: undefined
                            },
@@ -676,6 +841,9 @@ isOneToOne: false
                            },
 "set_org_unit_active":
 { Args: { "p_active": boolean,"p_unit": string }; Returns: undefined
+                           },
+"set_planning_rules":
+{ Args: { "p_hours_deviation_pct": number,"p_max_consecutive_days": number,"p_max_weekly_hours": number,"p_rest_hours": number }; Returns: undefined
                            },
 "set_weekly_hours":
 { Args: { "p_hours": number }; Returns: undefined
@@ -695,6 +863,9 @@ isOneToOne: false
         isOneToOne: true
         isSetofReturn: false
       } },
+"suggest_break":
+{ Args: { "p_ends": string,"p_starts": string }; Returns: number
+                           },
 "svc_clear_temp_password":
 { Args: { "p_profile": string }; Returns: undefined
                            },
@@ -730,10 +901,15 @@ isOneToOne: false
                            },
 "update_org_unit":
 { Args: { "p_level_type"?: string,"p_name": string,"p_unit": string }; Returns: undefined
+                           },
+"week_conflicts":
+{ Args: { "p_location": string,"p_week_start": string }; Returns: {
+              "code": string,"detail": Json,"severity": string,"shift_id": string
+            }[]
                            }
           }
           Enums: {
-            "account_status": "active"|"deactivated","app_role": "company_admin"|"sales_manager"|"regional_manager"|"shop_manager"|"shop_employee","company_status": "active"|"suspended","employment_kind": "salaried"|"hourly","exception_kind": "closed"|"hours"|"regular"
+            "account_status": "active"|"deactivated","app_role": "company_admin"|"sales_manager"|"regional_manager"|"shop_manager"|"shop_employee","company_status": "active"|"suspended","employment_kind": "salaried"|"hourly","exception_kind": "closed"|"hours"|"regular","plan_status": "draft"|"published"|"changed"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -853,7 +1029,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "account_status": ["active", "deactivated"],"app_role": ["company_admin", "sales_manager", "regional_manager", "shop_manager", "shop_employee"],"company_status": ["active", "suspended"],"employment_kind": ["salaried", "hourly"],"exception_kind": ["closed", "hours", "regular"]
+            "account_status": ["active", "deactivated"],"app_role": ["company_admin", "sales_manager", "regional_manager", "shop_manager", "shop_employee"],"company_status": ["active", "suspended"],"employment_kind": ["salaried", "hourly"],"exception_kind": ["closed", "hours", "regular"],"plan_status": ["draft", "published", "changed"]
           }
         }
 } as const

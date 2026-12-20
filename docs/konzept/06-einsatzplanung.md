@@ -9,7 +9,7 @@ Zugehörige Entscheidungen: E34–E42 in [../entscheidungen.md](../entscheidunge
   Ohne Mitarbeiter ist sie eine **offene Schicht** (unbesetzt).
 - **Wochenplan:** alle Schichten einer Filiale in einer Kalenderwoche (Mo–So). Er ist die Einheit für
   Entwurf und Veröffentlichung.
-- **Schichtvorlage:** Name (z. B. „Früh“), Beginn, Ende, Pause, Farbe. Sie dient als Schnellauswahl
+- **Schichtvorlage:** Name (z. B. „Früh“), Beginn, Ende, Pause (ohne Farbe, siehe Etappe 5). Sie dient als Schnellauswahl
   beim Planen.
 
 Schichten haben in v1 **keine Tätigkeit/Funktion**, nur Zeiten und Person (E37).

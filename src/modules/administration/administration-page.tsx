@@ -7,7 +7,9 @@ import { ROLES } from "@/lib/auth/roles";
 import { createClient } from "@/lib/supabase/server";
 import { formatDateTime } from "@/lib/format";
 import { logoUrl } from "@/lib/logo";
-import { CompanyNameForm, GrantSupportForm, LogoForm, RevokeSupportButton, WeeklyHoursForm } from "./admin-forms";
+import { hhmm } from "@/modules/planung/plan";
+import { TemplatesList } from "@/modules/planung/templates-list";
+import { CompanyNameForm, GrantSupportForm, LogoForm, PlanningRulesForm, RevokeSupportButton, WeeklyHoursForm } from "./admin-forms";
 import { LevelTypesForm, RoleLabelsForm } from "./structure-forms";
 
 function Section({ title, description, children }: { title: string; description?: string; children: React.ReactNode }) {
@@ -25,7 +27,7 @@ export async function AdministrationPage() {
   const t = await getTranslations();
   const supabase = await createClient();
 
-  const [{ data: grants }, { data: sessions }, url, { data: levelTypes }, labels, { data: company }] = await Promise.all([
+  const [{ data: grants }, { data: sessions }, url, { data: levelTypes }, labels, { data: company }, { data: templates }] = await Promise.all([
     supabase
       .from("support_grants")
       .select("id, valid_from, valid_until, reason, revoked_at, granted_by:profiles!support_grants_granted_by_fkey(full_name)")
@@ -41,7 +43,12 @@ export async function AdministrationPage() {
     logoUrl(ctx.logoPath),
     supabase.from("level_types").select("id, name, active").eq("company_id", ctx.companyId).order("sort"),
     getRoleLabels(ctx.companyId),
-    supabase.from("companies").select("weekly_hours").eq("id", ctx.companyId).single(),
+    supabase
+      .from("companies")
+      .select("weekly_hours, rest_hours, max_consecutive_days, max_weekly_hours, hours_deviation_pct")
+      .eq("id", ctx.companyId)
+      .single(),
+    supabase.from("shift_templates").select("id, name, starts, ends, break_minutes, active").eq("company_id", ctx.companyId).is("location_id", null).order("sort"),
   ]);
   const weeklyHours = Number(company?.weekly_hours ?? 42);
 
@@ -124,6 +131,34 @@ export async function AdministrationPage() {
           <RoleLabelsForm
             roles={ROLES.map((role) => ({ role, label: labels[role] ?? "", fallback: t(`roles.${role}`) }))}
             readOnly={ctx.readOnly}
+          />
+        </Section>
+
+        <Section title={t("administration.planningRules.title")} description={t("administration.planningRules.description")}>
+          <PlanningRulesForm
+            readOnly={ctx.readOnly}
+            rules={{
+              restHours: Number(company?.rest_hours ?? 11),
+              maxDays: company?.max_consecutive_days ?? 6,
+              maxWeeklyHours: Number(company?.max_weekly_hours ?? 50),
+              deviationPct: company?.hours_deviation_pct ?? 10,
+            }}
+          />
+        </Section>
+
+        <Section title={t("planning.templates.companyTitle")} description={t("planning.templates.description")}>
+          <TemplatesList
+            rows={(templates ?? []).map((x) => ({
+              id: x.id,
+              name: x.name,
+              starts: hhmm(x.starts),
+              ends: hhmm(x.ends),
+              breakMinutes: x.break_minutes,
+              active: x.active,
+            }))}
+            locationId={null}
+            canEdit={!ctx.readOnly}
+            testId="company-templates"
           />
         </Section>
 
