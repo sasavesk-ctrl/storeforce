@@ -323,3 +323,101 @@ dann die Abnahme durch den Nutzer. Erst danach wird committet und die nächste E
 **Datum:** 2026-12-19 · **Block:** 9
 **Entscheidung:** Der Code liegt in einem privaten GitHub-Repository, mit CI über GitHub Actions
 und späterem Deployment über Vercel.
+
+### E55 – Support-Zugriff nur lesend
+**Datum:** 2026-12-19 · **Etappe:** 1
+**Entscheidung:** Während einer Support-Freigabe sieht der Platform Admin die Daten des
+Unternehmens wie ein Company Admin, kann aber nichts ändern. Die Datenbank verweigert jede
+Änderung.
+**Verworfen:** lesen und ändern; Wahl pro Freigabe.
+
+### E56 – Feste Freigabedauer
+**Datum:** 2026-12-19 · **Etappe:** 1
+**Entscheidung:** Eine Support-Freigabe dauert 1 Stunde, 1 Tag oder 7 Tage und ist jederzeit
+widerrufbar.
+**Verworfen:** freies Enddatum bis 30 Tage.
+
+### E57 – Rollen-Tabelle ab Etappe 1
+**Datum:** 2026-12-19 · **Etappe:** 1
+**Entscheidung:** `role_assignments` entsteht in Etappe 1 mit der Rolle Company Admin und wird in
+Etappe 2 um Organisationsknoten und weitere Rollen erweitert.
+**Verworfen:** vorläufiges Merkmal im Profil (hätte eine spätere Überführung gebraucht).
+
+### E58 – Platform Admin nur fürs Onboarding
+**Datum:** 2026-12-19 · **Etappe:** 1
+**Entscheidung:** Der Platform Admin legt den ersten Company Admin an und kann dessen temporäres
+Passwort nur bis zur ersten Anmeldung erneuern. Weitere Company Admins legt das Unternehmen
+selbst an. Ein Notfallablauf folgt später als eigener, protokollierter Prozess.
+**Begründung:** Sonst könnte sich der Platform Admin selbst Zugang verschaffen und die
+Support-Freigabe (E6) umgehen.
+
+### E59 – Logo ohne SVG
+**Datum:** 2026-12-19 · **Etappe:** 1
+**Entscheidung:** Logos als PNG, JPG oder WebP bis 1 MB, im privaten Speicher pro Unternehmen.
+**Begründung:** SVG-Dateien können Skripte enthalten.
+
+### E60 – Schlanke Standorte ab Etappe 2
+**Datum:** 2026-12-19 · **Etappe:** 2
+**Entscheidung:** Standorte entstehen in Etappe 2 mit Name, Kürzel, Einheit und aktiv/inaktiv,
+damit Shopleiter-Rollen von Anfang an echt sind. Etappe 4 ergänzt Stammdaten, Öffnungszeiten
+und Feiertage.
+**Verworfen:** Standorte erst in Etappe 4.
+
+### E61 – Zuständige am Knoten ab Etappe 2
+**Datum:** 2026-12-19 · **Etappe:** 2
+**Entscheidung:** Rollen werden an Einheiten und Standorten an bestehende Konten vergeben und
+entzogen. „Konto anlegen mit Rolle“ folgt in Etappe 3.
+**Verworfen:** Rollenvergabe erst mit den Konten in Etappe 3.
+
+### E62 – Verschieben per Dialog
+**Datum:** 2026-12-19 · **Etappe:** 2
+**Entscheidung:** Einheiten und Standorte werden über einen Dialog „Verschieben nach …“ mit
+Vorschau der Folgen verschoben.
+**Verworfen:** Ziehen und Ablegen im Baum (fehleranfällig, schwierig auf Touch-Geräten).
+
+### E63 – Deaktivieren nur ohne Aktives darunter
+**Datum:** 2026-12-19 · **Etappe:** 2
+**Entscheidung:** Eine Einheit lässt sich nur deaktivieren, wenn darunter keine aktiven
+Einheiten oder Standorte mehr hängen.
+**Verworfen:** alles darunter mitdeaktivieren.
+
+### E64 – Rolle passt zur Knotenart
+**Datum:** 2026-12-19 · **Etappe:** 2
+**Entscheidung:** Company Admin an der Wurzel; Verkaufsleiter an Wurzel oder Einheit; Regionaler
+Verkaufsleiter an einer Einheit; Shopleiter und Shop-Mitarbeiter an einem Standort.
+
+### E65 – Wurzel-Einheit pro Unternehmen
+**Datum:** 2026-12-19 · **Etappe:** 2
+**Entscheidung:** Jedes Unternehmen hat genau eine Wurzel-Einheit, die automatisch entsteht.
+Damit ist jeder Knoten eine Einheit oder ein Standort, und die Rechteprüfung bleibt einheitlich.
+**Hinweis:** Zuständigkeiten werden per Pfadvergleich (`ltree` mit Index) geprüft statt
+vorberechnet. Eine Zwischenspeicherung folgt nur, wenn der Lasttest (Etappe 8) sie verlangt.
+
+### E66 – Shop-Mitarbeiter-Rolle aus der Verankerung
+**Datum:** 2026-12-20 · **Etappe:** 3
+**Entscheidung:** Die Rolle Shop-Mitarbeiter wird automatisch am Hauptstandort vergeben, wandert
+bei einem Filialwechsel mit und endet mit Pool, Deaktivierung oder Austritt.
+**Verworfen:** Vergabe von Hand.
+
+### E67 – Eine Personenliste
+**Datum:** 2026-12-20 · **Etappe:** 3
+**Entscheidung:** Konten ohne Mitarbeiter stehen im Modul Mitarbeiter, mit Filter. Sie brauchen
+mindestens eine Rolle.
+**Verworfen:** separater Bereich unter Administration.
+
+### E68 – Anstellung nur fortschreiben
+**Datum:** 2026-12-20 · **Etappe:** 3
+**Entscheidung:** Jede Änderung von Art oder Pensum ist ein neuer Eintrag ab einem Datum. Nur der
+jüngste Eintrag lässt sich korrigieren oder löschen; ältere sind gesperrt.
+**Verworfen:** alle Einträge änderbar.
+
+### E69 – Login endet mit dem Austritt
+**Datum:** 2026-12-20 · **Etappe:** 3
+**Entscheidung:** Austritt (ab dem Tag nach dem Austrittsdatum) oder Deaktivierung sperren das
+verknüpfte Konto automatisch. Eine Reaktivierung gibt es wieder frei.
+**Verworfen:** Konto separat sperren.
+
+### E70 – Verschieben nur innerhalb der eigenen Rechte
+**Datum:** 2026-12-20 · **Etappe:** 3
+**Entscheidung:** Wer einen Mitarbeiter neu verankert, braucht das Recht „Mitarbeiter verwalten“
+am alten und am neuen Knoten.
